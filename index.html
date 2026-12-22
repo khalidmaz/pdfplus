@@ -87,7 +87,7 @@ h1,h2,h3,p{margin:0}.hide{display:none!important}
 .savebtn:active:not(:disabled){transform:scale(.95);background:#F6DEDD}
 .savebtn:disabled{opacity:.55}
 .full{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column}.full.on{display:flex}
-#v-guide{z-index:34}#pagesV,#mergeV{z-index:36}#sigV{z-index:62}
+#v-guide{z-index:34}#pagesV,#mergeV{z-index:36}#sigV{z-index:62}#scanV{z-index:36}
 .scr{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .scr .body{padding-bottom:24px}
 .vhd{padding-inline:calc(16px + var(--sar)) calc(16px + var(--sal))}
@@ -184,6 +184,13 @@ label.row{cursor:pointer}.setl{min-height:56px}.setl .i:first-child{color:var(--
 .crop .shade{position:absolute;box-shadow:0 0 0 2000px rgba(0,0,0,.45)}.crop .cr{position:absolute;border:2px solid var(--org);cursor:move}
 .crop .cr i{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;background:var(--org);border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45);transition:transform .1s}.crop .cr i.e{width:26px;height:10px;margin:-5px -13px;border-radius:5px;border-width:2px}.crop .cr i.v{width:10px;height:26px;margin:-13px -5px}
 .crop .cr i.on{transform:scale(1.3)}
+.quad{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;direction:ltr;margin:14px auto 0;width:fit-content;max-width:100%}
+.quad canvas.q{display:block;max-width:100%;max-height:max(calc(100dvh - 290px),260px);border-radius:6px}.quad svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.loupe{position:absolute;top:6px;width:112px;height:112px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.5);background:#000;pointer-events:none;z-index:2}
+.two{display:flex;gap:8px;margin-top:12px}.two .btn{flex:1;min-width:0;padding:8px 6px;margin:0!important}
+.edtop .chs{display:flex;gap:6px;overflow-x:auto;flex:0 1 auto;max-width:74%;scrollbar-width:none}.edtop .chs .chip{flex:none;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.edtop #edLbl{flex:1 1 70px}
+.badge{display:inline-block;background:var(--soft);color:var(--acc);border-radius:8px;padding:2px 8px;font-size:.8125rem;font-weight:600}
 /* الرسائل */
 .toast{position:fixed;left:50%;bottom:calc(5.8rem + var(--sab));transform:translate(-50%,20px);width:max-content;max-width:min(92vw,460px);background:#26262B;color:#fff;border-radius:14px;padding:12px 16px;font-size:1rem;line-height:1.5;z-index:90;opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s;display:flex;align-items:center;gap:12px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 .toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}.toast button{color:#FFB65C;font-weight:600;min-height:44px;margin:-10px 0;padding:0 6px;white-space:nowrap}
@@ -253,6 +260,12 @@ label.row{cursor:pointer}.setl{min-height:56px}.setl .i:first-child{color:var(--
 <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol>
 <symbol id="i-dn" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5A1.5 1.5 0 0 1 18.5 20H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M8 8.5h8M8 12h8M8 15.5h5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/></symbol>
+<symbol id="i-hide" viewBox="0 0 24 24"><path d="M4 6h16M4 18h9"/><rect x="4" y="9.5" width="16" height="5" rx="1" fill="currentColor"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5c3.5 4 5.5 6.8 5.5 9.7a5.5 5.5 0 0 1-11 0c0-2.9 2-5.7 5.5-9.7z"/><path d="M9.5 14a2.6 2.6 0 0 0 2.5 2.3"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 16c.5-1.4 1.5-2 2.7-2s2.2.6 2.7 2M14 10h4M14 14h4"/></symbol>
+<symbol id="i-all" viewBox="0 0 24 24"><circle cx="6" cy="6" r="1.8"/><circle cx="12" cy="6" r="1.8"/><circle cx="18" cy="6" r="1.8"/><circle cx="6" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/><circle cx="6" cy="18" r="1.8"/><circle cx="12" cy="18" r="1.8"/><circle cx="18" cy="18" r="1.8"/></symbol>
 <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/></symbol>
 </defs></svg>
 
@@ -317,7 +330,12 @@ label.row{cursor:pointer}.setl{min-height:56px}.setl .i:first-child{color:var(--
   <div class="scr" id="sgS"><div class="in body" id="sgB"></div></div>
 </div>
 
-<div class="edbar" id="edBar"><div class="edtop"><span id="edLbl"></span><button class="chip" id="edFont" style="display:inline-flex;align-items:center;gap:6px"></button><button class="chip" id="edDate">تاريخ اليوم</button></div>
+<div class="full" id="scanV" role="dialog" aria-modal="true" aria-label="مسح ورقة">
+  <header class="hd"><div class="hrow vhd"><button class="ib" data-back aria-label="رجوع"><svg class="i"><use href="#i-back"/></svg></button><h1 class="t" id="scT"></h1><button class="savebtn" id="scOk"></button></div></header>
+  <div class="scr" id="scS"><div class="in body" id="scB"></div></div>
+</div>
+
+<div class="edbar" id="edBar"><div class="edtop"><span id="edLbl"></span><div class="chs"><button class="chip" id="edMe"></button><button class="chip" id="edDate">تاريخ اليوم</button><button class="chip" id="edFont" style="display:inline-flex;align-items:center;gap:6px"></button></div></div>
   <div class="edrow"><textarea id="edTx" rows="1" dir="auto" aria-label="النص" autocomplete="off"></textarea><button class="ib ed" id="edPrev" aria-label="الخانة السابقة"><svg class="i"><use href="#i-up"/></svg></button><button class="ib ed" id="edNext" aria-label="الخانة التالية"><svg class="i"><use href="#i-dn"/></svg></button><button class="btn" id="edOk">تم</button></div><p class="ederr hide" id="edErr"></p></div>
 
 <div id="sheets"></div>
@@ -326,6 +344,7 @@ label.row{cursor:pointer}.setl{min-height:56px}.setl .i:first-child{color:var(--
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastT"></span><button id="toastB" class="hide"></button></div>
 <input type="file" id="pickPdf" class="hide" accept="application/pdf,.pdf">
 <input type="file" id="pickImg" class="hide" accept="image/*">
+<input type="file" id="pickCam" class="hide" accept="image/*" capture="environment">
 <input type="file" id="pickAny" class="hide" accept="application/pdf,.pdf,image/*" multiple>
 <input type="file" id="pickZip" class="hide" accept=".zip,application/zip">
 <script>
@@ -661,11 +680,13 @@ const Core = (() => {
   let uid = 0;
   /* اسم غير مستخدم في الصفحة: الملف قد يكون خارجاً من التطبيق من قبل وفيه أسماؤه */
   const fresh = (node, kind, base) => { const d = node.normalizedEntries()[kind]; let n; do n = N(base + (++uid)); while (d && d.has(n)); return n; };
-  function stamp(doc, page, ops, xref, fontRef) {
+  function stamp(doc, page, ops, xref, fontRef, gs) {
     const node = page.node;
     if (!page._wrapped) { node.normalize(); const c = doc.context; node.wrapContentStreams(c.register(c.stream('q\n')), c.register(c.stream('\nQ\n'))); page._wrapped = true; }
     if (xref) { const nm = fresh(node, 'XObject', 'PpX'); node.setXObject(nm, xref); ops = ops.replace('{X}', nm.decodeText()); }
     if (fontRef) { const m = page._pf || (page._pf = new Map()); let nm = m.get(fontRef); if (!nm) { nm = fresh(node, 'Font', 'PpF'); m.set(fontRef, nm); node.setFontDictionary(nm, fontRef); } ops = ops.split('/{F} ').join('/' + nm.decodeText() + ' '); }
+    /* gs: شفافية {ca, BM} */
+    if (gs) { const nm = fresh(node, 'ExtGState', 'PpG'); node.setExtGState(nm, doc.context.register(doc.context.obj({ Type: 'ExtGState', ca: gs.ca, CA: gs.ca, ...(gs.BM ? { BM: gs.BM } : {}) }))); ops = '/' + nm.decodeText() + ' gs\n' + ops; }
     node.addContentStream(doc.context.register(doc.context.flateStream('q\n' + ops + 'Q\n')));
   }
   /* الإحداثيات كما تظهر على الشاشة (بعد تدوير الصفحة وقصها)، ومحور y للأعلى */
@@ -686,6 +707,14 @@ const Core = (() => {
     const w = Math.max(s * 0.6, ...ls.map(l => l.w)); ls.forEach(l => { l.x = right ? it.x - l.w : it.x; });
     return { lines: ls, box: { x: right ? it.x - w : it.x, y: it.y - s * 1.05, w, h: s * (LH * ls.length) } };
   }
+  /* أماكن العلامة المائية في الصفحة: x,y وسط النص من الأعلى، وrot بالدرجات عكس عقارب الساعة */
+  function wmPlaces(it, W, H, measure) {
+    const text = TextEngine.clean(it.text || '').replace(/\s*\n\s*/g, ' '), dir = TextEngine.baseDir(text), u = Math.max(.01, measure(text, 1, dir));
+    if (it.mode === 'foot') { const size = Math.min(12, W * .9 / u); return { text, dir, size, w: u * size, at: [{ x: W / 2, y: H - Math.max(16, H * .025), rot: 0 }] }; }
+    const deg = Math.atan2(H, W) * 180 / Math.PI * .8, a = deg * Math.PI / 180;
+    if (it.mode === 'tile') { const size = Math.max(9, Math.min(W / 26, 24, W * .62 / u)), w = u * size, dx = w + size * 3.2, dy = size * 6.5, at = []; let r = 0; for (let y = dy / 2; y < H + dy; y += dy, r++) for (let x = (r % 2 ? dx / 2 : 0); x < W + dx; x += dx) at.push({ x, y, rot: 28 }); return { text, dir, size, w, at }; }
+    const size = Math.min(Math.hypot(W, H) * .72 / u, Math.min(W, H) * .17), w = u * size; return { text, dir, size, w, at: [{ x: W / 2, y: H / 2, rot: deg }] };
+  }
   async function draw(doc, items, imgs, fid) {
     const pages = doc.getPages(), cache = {};
     for (const it of items) {
@@ -698,6 +727,11 @@ const Core = (() => {
         const im = imgs[it.src]; if (!im) continue;
         const e = cache[it.src] = cache[it.src] || (im.type === 'image/jpeg' ? await doc.embedJpg(im.bytes) : await doc.embedPng(im.bytes));
         stamp(doc, page, f.M + `${num(it.w)} 0 0 ${num(it.h)} ${num(it.x)} ${num(H - it.y - it.h)} cm /{X} Do\n`, e.ref);
+      } else if (it.type === 'redact') stamp(doc, page, f.M + `0 g ${num(it.x)} ${num(H - it.y - it.h)} ${num(it.w)} ${num(it.h)} re f\n`);
+      else if (it.type === 'wm') {
+        const F = await font(doc, fid), p = wmPlaces(it, f.W, H, (t, s, d) => F.width(t, s, d)), sh = F.shape(p.text, p.dir); let ops = f.M + rgb(it.color || '#B4201B') + '\n';
+        p.at.forEach(q => { const a = q.rot * Math.PI / 180, c = num(Math.cos(a)), s = num(Math.sin(a)); ops += `q ${c} ${s} ${num(-Math.sin(a))} ${c} ${num(q.x)} ${num(H - q.y)} cm\n` + F.ops(sh, p.size, -p.w / 2, -p.size * .3, '{F}') + 'Q\n'; });
+        stamp(doc, page, ops, null, F.ref, { ca: it.alpha || .2 });
       } else stamp(doc, page, f.M + rgb(it.color || '#000000', true) + (it.type === 'cross' ? CROSS : CHECK)(it.x, H - it.y - it.h, it.w, it.h));
     }
   }
@@ -731,6 +765,18 @@ const Core = (() => {
     const kids = doc.context.obj([]); list.forEach(x => kids.push(pages[x.i].ref)); root.set(N('Kids'), kids); root.set(N('Count'), L.PDFNumber.of(list.length));
     gc(doc); return save(doc);
   }
+  /* تستبدل صفحات بصورها، وتحذف نصها الأصلي وخاناتها وكل ما يشير إليه في الملف. L: [{i, bytes, type}] */
+  async function flatten(bytes, list, scrub) {
+    const doc = await open(bytes), pages = doc.getPages(), dead = new Set();
+    for (const x of list) {
+      const p = pages[x.i], f = frame(p), n = p.node, an = n.lookup(N('Annots')); if (an instanceof L.PDFArray) for (let k = 0; k < an.size(); k++) { const d = doc.context.lookup(an.get(k)); if (d) dead.add(d); }
+      const e = x.type === 'image/png' ? await doc.embedPng(x.bytes) : await doc.embedJpg(x.bytes), keep = new Set(['Type', 'Parent']); n.keys().forEach(k => { if (!keep.has(k.decodeText())) n.delete(k); });
+      n.set(N('MediaBox'), doc.context.obj([0, 0, num(f.W), num(f.H)])); n.set(N('CropBox'), doc.context.obj([0, 0, num(f.W), num(f.H)])); n.set(N('Rotate'), L.PDFNumber.of(0)); n.set(N('Resources'), doc.context.obj({ XObject: { Im0: e.ref } })); n.set(N('Contents'), doc.context.register(doc.context.flateStream(`q ${num(f.W)} 0 0 ${num(f.H)} 0 0 cm /Im0 Do Q\n`)));
+    }
+    prune(doc, dead);
+    if (scrub) { ['StructTreeRoot', 'MarkInfo', 'Metadata', 'Outlines', 'Names', 'Dests', 'PieceInfo', 'OpenAction', 'AA', 'Threads', 'Collection', 'AF'].forEach(k => doc.catalog.delete(N(k))); const af = doc.catalog.lookup(N('AcroForm')); if (isDict(af)) af.delete(N('XFA')); delete doc.context.trailerInfo.Info; pages.forEach(p => { p.node.delete(N('Metadata')); p.node.delete(N('PieceInfo')); p.node.delete(N('Thumb')); }); }
+    await doc.flush(); gc(doc); return save(doc);
+  }
   /* parts: [{bytes}] ملف كامل، أو [{img:{bytes,type,w,h}}] صورة. page: 'a4' أو 'img' */
   async function merge(parts, opt) {
     const out = await L.PDFDocument.create(); out.setProducer('PDF+'); out.setCreator('PDF+');
@@ -758,13 +804,13 @@ const Core = (() => {
     return save(out);
   }
   const count = async bytes => (await open(bytes)).getPageCount();
-  return { init, open, save, fill, draw, bake, arrange, merge, count, signed, layoutBox, layoutText, fieldMap, kind, LH };
+  return { init, open, save, fill, draw, bake, flatten, wmPlaces, frame, arrange, merge, count, signed, layoutBox, layoutText, fieldMap, kind, LH };
 })();
 
 'use strict';
-const APP_VERSION = '1.1';
+const APP_VERSION = '1.2';
 /* نفس رقم الكاش في sw.js */
-const APP_BUILD = 2;
+const APP_BUILD = 3;
 const APP_URL = 'https://khalidmaz.github.io/pdfplus/';
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -948,7 +994,7 @@ async function pickOne(title) {
 }
 
 /* ===== الرئيسية وملفاتي ===== */
-const TOOLS = [['form', 'تعبئة نموذج', () => toolOpen('اختر النموذج', 'form')], ['sign', 'توقيع', () => toolOpen('اختر الملف الذي ستوقّعه', 'sign')], ['merge', 'دمج', () => startMerge('merge')], ['split', 'فصل', () => toolSplit()], ['pages', 'ترتيب الصفحات', () => toolOpen('اختر الملف', 'pages')], ['image', 'صور و<bdi>PDF</bdi>', () => toolImages()]];
+const TOOLS = [['form', 'تعبئة نموذج', () => toolOpen('اختر النموذج', 'form')], ['sign', 'توقيع', () => toolOpen('اختر الملف الذي ستوقّعه', 'sign')], ['merge', 'دمج', () => startMerge('merge')], ['split', 'فصل', () => toolSplit()], ['pages', 'ترتيب الصفحات', () => toolOpen('اختر الملف', 'pages')], ['image', 'صور و<bdi>PDF</bdi>', () => toolImages()], ['scan', 'مسح بالكاميرا', () => toolScan()], ['hide', 'حجب نهائي', () => toolOpen('اختر الملف', 'redact')], ['drop', 'علامة مائية', () => toolOpen('اختر الملف', 'wm')]];
 $('tools').innerHTML = TOOLS.map((t, i) => `<button data-t="${i}">${ic(t[0])}<span>${t[1]}</span></button>`).join('');
 $('tools').onclick = e => { const b = e.target.closest('[data-t]'); if (b) TOOLS[+b.dataset.t][2](); };
 const thumb = f => `<span class="th" ${f.thumb ? `style="background-image:url('${esc(f.thumb)}')"` : ''}>${f.thumb ? '' : ic(f.locked ? 'lock' : 'pdf')}</span>`;
@@ -1004,10 +1050,10 @@ async function deliver(list, zipName) {
 }
 async function sendRec(rec, pw) {
   if (!rec) return; let ready = null, ver = 0; const lockable = rec.form || Object.keys(rec.values).length;
-  const l = openSheet({ title: SEND_WORD === 'إرسال' ? 'إرسال الملف' : 'تنزيل الملف', html: `<label class="lab" for="sdN" style="padding-top:0">اسم الملف</label><input class="inp" id="sdN" dir="auto" autocomplete="off" value="${esc(rec.meta.name)}">${lockable ? `<div class="grp" style="margin-top:12px"><label class="row setl"><span class="mn"><span class="nm">تثبيت الكتابة في النموذج</span><small>يظهر النص بالشكل نفسه في كل الأجهزة، ولا يمكن للمستلم تغييره. الخانات الفارغة تبقى قابلة للتعبئة.</small></span><input type="checkbox" class="swi" id="sdL" ${LS.get('lock', true) ? 'checked' : ''}></label></div>` : ''}<p class="err hide" id="sdE"></p>`,
+  const l = openSheet({ title: SEND_WORD === 'إرسال' ? 'إرسال الملف' : 'تنزيل الملف', html: `<label class="lab" for="sdN" style="padding-top:0">اسم الملف</label><input class="inp" id="sdN" dir="auto" autocomplete="off" value="${esc(rec.meta.name)}">${rec.items.some(i => i.type === 'redact') ? '<p class="note">ما حجبته يُحذف نهائياً من النسخة المرسلة، والصفحة التي فيها حجب تتحول إلى صورة.</p>' : ''}${lockable ? `<div class="grp" style="margin-top:12px"><label class="row setl"><span class="mn"><span class="nm">تثبيت الكتابة في النموذج</span><small>يظهر النص بالشكل نفسه في كل الأجهزة، ولا يمكن للمستلم تغييره. الخانات الفارغة تبقى قابلة للتعبئة.</small></span><input type="checkbox" class="swi" id="sdL" ${LS.get('lock', true) ? 'checked' : ''}></label></div>` : ''}<p class="err hide" id="sdE"></p>`,
     foot: `<button class="btn" id="sdGo" disabled>جارٍ التجهيز…</button><button class="btn ghost" id="sdImg">تحويل الصفحات إلى صور</button>`, onClose: () => { ver++; } });
   const go = l.q('#sdGo'), prep = async () => { const me = ++ver; ready = null; go.disabled = true; go.textContent = 'جارٍ التجهيز…'; l.q('#sdE').classList.add('hide');
-    try { let b = rec.bytes; const lock = !!(l.q('#sdL') && l.q('#sdL').checked); if (rec.items.length || Object.keys(rec.values).length || (lock && rec.form && !rec.meta.locked)) { await loadCore(); await frames(); b = await Core.bake(rec, { lock, rtl: rec.rtl }); } if (me !== ver) return; ready = b; go.disabled = false; go.textContent = SEND_WORD; }
+    try { let b = rec.bytes; const lock = !!(l.q('#sdL') && l.q('#sdL').checked); if (rec.items.length || Object.keys(rec.values).length || (lock && rec.form && !rec.meta.locked)) { await loadCore(); await frames(); b = await Bake(rec, { lock, rtl: rec.rtl }); } if (me !== ver) return; ready = b; go.disabled = false; go.textContent = SEND_WORD; }
     catch (e) { if (me !== ver) return; console.warn('bake', e); l.q('#sdE').textContent = errText(e).replace(/<[^>]+>/g, ''); l.q('#sdE').classList.remove('hide'); go.textContent = SEND_WORD; } };
   if (l.q('#sdL')) l.q('#sdL').onchange = e => { LS.set('lock', e.target.checked); prep(); };
   go.onclick = async () => { if (!ready) return; const r = await deliver([new File([ready], cleanName(l.q('#sdN').value) + '.pdf', { type: 'application/pdf' })]); if (r === 'cancel') return; await Nav.close(l); toast(r === 'down' ? 'نزل الملف في جهازك' : 'أُرسل الملف'); };
@@ -1086,7 +1132,7 @@ async function saveFile(quiet) {
 }
 $('vSave').onclick = () => saveFile();
 const recOf = me => ({ id: me.id, meta: me.meta, bytes: me.bytes, items: me.items, values: me.values, imgs: me.imgs, font: me.font, form: me.form, rtl: me.rtl });
-async function retumb(me) { try { const rec = recOf(me); let b = rec.bytes; if (!me.locked && (rec.items.some(i => i.p === 0) || Object.keys(rec.values).length)) { await loadCore(); b = await Core.bake({ ...rec, items: rec.items.filter(i => i.p === 0) }, { rtl: rec.rtl }); } const d = await pdfOpen(b, { password: me.pw, silent: true }); me.meta.thumb = await thumbOf(d); pdfClose(d); await DB.put('files', me.meta); drawHome(); drawFiles(); } catch (e) { console.warn('thumb', e && e.message); } }
+async function retumb(me) { try { const rec = recOf(me); let b = rec.bytes; if (!me.locked && (rec.items.some(i => i.p === 0) || Object.keys(rec.values).length)) { await loadCore(); b = await Bake({ ...rec, items: rec.items.filter(i => i.p === 0) }, { rtl: rec.rtl }); } const d = await pdfOpen(b, { password: me.pw, silent: true }); me.meta.thumb = await thumbOf(d); pdfClose(d); await DB.put('files', me.meta); drawHome(); drawFiles(); } catch (e) { console.warn('thumb', e && e.message); } }
 
 /* ---- العرض والتكبير ---- */
 const vBase = () => Math.min($('vwS').clientWidth, 900);
@@ -1171,7 +1217,7 @@ const ED = {
     $('edLbl').innerHTML = `<b>${esc(fName(f))}</b>${n > 1 ? ` (<bdi>${i + 1}</bdi> من <bdi>${n}</bdi>)` : ''}`; this.nav(n > 1); $('edTx').maxLength = f.max > 0 ? f.max : 100000; this.show(fVal(f)); f.ws.forEach(drawField); },
   item(it) { if (this.on) this.end(); this.on = true; this.f = null; this.it = it; this.w = null; $('edLbl').textContent = 'اكتب ثم اضغط «تم»'; this.nav(false); $('edTx').maxLength = 5000; this.show(it.text); },
   nav(b) { $('edPrev').classList.toggle('hide', !b); $('edNext').classList.toggle('hide', !b); },
-  show(v) { const t = $('edTx'); $('edErr').classList.add('hide'); t.value = v || ''; $('edBar').classList.add('on'); fontChip(); $('subBar').classList.add('hide'); this.grow(); t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); hideToast(); this.follow(); },
+  show(v) { const t = $('edTx'); $('edErr').classList.add('hide'); t.value = v || ''; $('edBar').classList.add('on'); fontChip(); meChip(); $('subBar').classList.add('hide'); this.grow(); t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); hideToast(); this.follow(); },
   grow() { const t = $('edTx'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 3, window.innerHeight * .3) + 'px'; },
   input() { const v = $('edTx').value; this.grow(); this.warn(v); if (this.f) setVal(this.f, v); else if (this.it) { this.it.text = v; drawItems(V.pages[this.it.p]); touch(); } this.place(); },
   /* حروف ليست في الخط لا تظهر في الملف */
@@ -1190,7 +1236,7 @@ function scrollToEl(g) { const S = $('vwS'), s = S.getBoundingClientRect(), r = 
 $('edTx').addEventListener('input', () => ED.input());
 $('edTx').addEventListener('keydown', e => { if (e.isComposing || !ED.on) return; if (e.key === 'Tab' && ED.f && V.order.length > 1) { e.preventDefault(); ED.step(e.shiftKey ? -1 : 1); } else if (e.key === 'Enter' && !e.shiftKey && ED.f && !ED.f.multi) { e.preventDefault(); const i = V.order.indexOf(ED.f); if (i < V.order.length - 1) ED.step(1); else ED.close(); } else if (e.key === 'Escape') { e.stopPropagation(); ED.close(); } });
 /* الأزرار لا تسحب المؤشر من الخانة، فلا تختفي لوحة المفاتيح */
-['edPrev', 'edNext', 'edDate', 'edFont'].forEach(i => $(i).addEventListener('pointerdown', e => e.preventDefault())); ['edPrev', 'edNext', 'edDate', 'edFont'].forEach(i => $(i).addEventListener('mousedown', e => e.preventDefault()));
+['edPrev', 'edNext', 'edDate', 'edFont', 'edMe'].forEach(i => ['pointerdown', 'mousedown'].forEach(n => $(i).addEventListener(n, e => e.preventDefault())));
 const fontChip = () => { if (!V) return; const n = FONTS[fontId(V.font)][0]; $('edFont').innerHTML = ic('aa', 'sm') + n; $('edFont').setAttribute('aria-label', 'الخط: ' + n + '. اضغط للتغيير'); };
 $('edFont').onclick = async () => { const me = V; if (!me) return; const f = me.font === 'naskh' ? 'sans' : 'naskh'; await loadFont(f); if (V !== me) return; me.font = f; LS.set('font', f); $('vwP').classList.toggle('naskh', f === 'naskh'); fontChip(); me.pages.forEach(p => { drawFields(p); drawItems(p); }); touch(); ED.place(); toast(f === 'naskh' ? 'الخط الرسمي لكل ما تكتبه في هذا الملف' : 'الخط العادي لكل ما تكتبه في هذا الملف'); };
 $('edPrev').onclick = () => ED.step(-1); $('edNext').onclick = () => ED.step(1); $('edOk').onclick = () => ED.close();
@@ -1198,11 +1244,13 @@ $('edDate').onclick = () => { const t = $('edTx'), a = t.selectionStart, b = t.s
 if (window.visualViewport) ['resize', 'scroll'].forEach(n => visualViewport.addEventListener(n, () => { ED.place(); fitSheets(); if ($('toast').classList.contains('on')) placeToast(); }));
 
 /* ---- الكتابة الحرة والعلامات والصور ---- */
+/* عناصر لها رسم خاص على الشاشة، وعناصر يتغير طولها وعرضها بحرية */
+const SHOW = {}, FREE = { redact: 1 };
 const imgUrl = k => { const m = V.imgs[k]; if (!m) return ''; return m.url || (m.url = URL.createObjectURL(new Blob([m.bytes], { type: m.type }))); };
 function boxOf(it) { if (it.type !== 'text') return { x: it.x, y: it.y, w: it.w, h: it.h }; return Core.layoutText(it, V.pages[it.p].w, measure).box; }
 function drawItems(p) {
   p.ov.querySelector('.is').innerHTML = V.items.filter(i => i.p === p.n).map(it => { const b = boxOf(it), m = 5; let s = `<rect x="${b.x - m}" y="${b.y - m}" width="${b.w + m * 2}" height="${b.h + m * 2}" fill="none" pointer-events="all"/>`;
-    if (it.type === 'text') s += Core.layoutText(it, p.w, measure).lines.map(l => txt(l, it.size, it.color)).join(''); else if (it.type === 'img') s += `<image href="${imgUrl(it.src)}" x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" preserveAspectRatio="none"/>`; else s += markPath(it.type, it.x, it.y, it.w, it.h, it.color); return `<g class="it" data-it="${it.id}">${s}</g>`; }).join('');
+    if (it.type === 'text') s += Core.layoutText(it, p.w, measure).lines.map(l => txt(l, it.size, it.color)).join(''); else if (it.type === 'img') s += `<image href="${imgUrl(it.src)}" x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" preserveAspectRatio="none"/>`; else if (SHOW[it.type]) return SHOW[it.type](it, p); else s += markPath(it.type, it.x, it.y, it.w, it.h, it.color); return `<g class="it" data-it="${it.id}">${s}</g>`; }).join('');
   if (V.sel && V.sel.p === p.n) drawSel(); else p.ov.querySelector('.ss').innerHTML = '';
 }
 function drawSel() { V.pages.forEach(p => { const g = p.ov.querySelector('.ss'); if (!V.sel || V.sel.p !== p.n) { if (g.firstChild) g.innerHTML = ''; return; } const b = boxOf(V.sel), k = p.w / p.el.clientWidth, m = 6 * k;
@@ -1233,29 +1281,30 @@ const TIPS = { text: 'اضغط في الصفحة في مكان الكتابة', 
 function setTool(t) { if (!V) return; V.tool = t; $('viewer').classList.toggle('arm', !!t); drawBar(); }
 function drawBar() {
   const B = $('vBar'), sub = $('subBar'); if (!V) return; const it = V.sel;
-  if (it) { sub.classList.add('hide'); const c = COLORS.find(x => x[0] === it.color); B.innerHTML = (it.type === 'text' ? `<button data-b="edit">${ic('pen')}<span>تعديل</span></button>` : '') + `<button data-b="less">${ic('minus')}<span>تصغير</span></button><button data-b="more">${ic('plus')}<span>تكبير</span></button>` + (it.type !== 'img' ? `<button data-b="color"><span class="sw" style="background:${it.color}"></span><span>${c ? c[1] : 'اللون'}</span></button>` : `<button data-b="dup">${ic('copy')}<span>تكرار</span></button>`) + `<button data-b="del">${ic('trash')}<span>حذف</span></button><button data-b="done">${ic('check')}<span>تم</span></button>`; return; }
-  B.innerHTML = [['write', 'text', 'كتابة'], ['sign', 'sign', 'توقيع'], ['pages', 'pages', 'الصفحات'], ['image', 'image', 'صورة'], ['send', TOUCH ? 'send' : 'down', SEND_WORD]].map(b => `<button data-b="${b[0]}" class="${b[0] === 'write' && V.tool ? 'on' : ''}">${ic(b[1])}<span>${b[2]}</span></button>`).join('');
-  sub.classList.toggle('hide', !V.tool || ED.on); if (V.tool) sub.innerHTML = `<p>${TIPS[V.tool]}</p><div class="seg" style="margin-bottom:6px">${[['text', 'text', 'نص'], ['check', 'check', 'صح'], ['cross', 'x', 'خطأ'], ['date', 'date', 'تاريخ']].map(t => `<button data-s="${t[0]}" class="${V.tool === t[0] ? 'on' : ''}">${ic(t[1])}${t[2]}</button>`).join('')}</div>`;
+  if (it) { sub.classList.add('hide'); const c = COLORS.find(x => x[0] === it.color); B.innerHTML = (it.type === 'text' ? `<button data-b="edit">${ic('pen')}<span>تعديل</span></button>` : '') + (FREE[it.type] ? '' : `<button data-b="less">${ic('minus')}<span>تصغير</span></button><button data-b="more">${ic('plus')}<span>تكبير</span></button>`) + (it.type !== 'img' ? it.type === 'redact' ? '' : `<button data-b="color"><span class="sw" style="background:${it.color}"></span><span>${c ? c[1] : 'اللون'}</span></button>` : `<button data-b="dup">${ic('copy')}<span>تكرار</span></button>` + (V.pages.length > 1 ? `<button data-b="all">${ic('pages')}<span>كل الصفحات</span></button>` : '')) + `<button data-b="del">${ic('trash')}<span>حذف</span></button><button data-b="done">${ic('check')}<span>تم</span></button>`; return; }
+  B.innerHTML = [['write', 'text', 'كتابة'], ['sign', 'sign', 'توقيع'], ['pages', 'pages', 'الصفحات'], ['image', 'image', 'صورة'], ['more', 'more', 'المزيد'], ['send', TOUCH ? 'send' : 'down', SEND_WORD]].map(b => `<button data-b="${b[0]}" class="${(b[0] === 'write' && TIPS[V.tool]) || (b[0] === 'more' && DRAG[V.tool]) ? 'on' : ''}">${ic(b[1])}<span>${b[2]}</span></button>`).join('');
+  sub.classList.toggle('hide', !V.tool || ED.on); if (V.tool && DRAG[V.tool]) sub.innerHTML = DRAG[V.tool].bar(); else if (V.tool) sub.innerHTML = `<p>${TIPS[V.tool]}</p><div class="seg" style="margin-bottom:6px">${[['text', 'text', 'نص'], ['check', 'check', 'صح'], ['cross', 'x', 'خطأ'], ['date', 'date', 'تاريخ']].map(t => `<button data-s="${t[0]}" class="${V.tool === t[0] ? 'on' : ''}">${ic(t[1])}${t[2]}</button>`).join('')}</div>`;
 }
 const lockedMsg = () => tell('الملف محمي', errText({ locked: true }));
-$('subBar').onclick = e => { const b = e.target.closest('[data-s]'); if (b) setTool(b.dataset.s); };
+$('subBar').onclick = e => { const b = e.target.closest('[data-s]'); if (b) return setTool(b.dataset.s || null); const d = V && DRAG[V.tool]; if (d && d.click) d.click(e); };
 $('vBar').onclick = async e => {
   const b = e.target.closest('[data-b]'); if (!b || !V || !V.doc) return; const k = b.dataset.b, it = V.sel; if (ED.on) ED.close();
   if (k === 'send') return sendRec(recOf(V), V.pw); if (V.locked) return lockedMsg();
-  if (k === 'write') return setTool(V.tool ? null : 'text'); if (k === 'sign') return startTool('sign'); if (k === 'pages') return startTool('pages'); if (k === 'image') return placeImage();
+  if (k === 'write') return setTool(V.tool ? null : 'text'); if (k === 'sign') return startTool('sign'); if (k === 'pages') return startTool('pages'); if (k === 'image') return placeImage(); if (k === 'more' && !it) return moreSheet();
   if (!it) return;
   if (k === 'done') return unselect(); if (k === 'edit') return ED.item(it);
   if (k === 'less' || k === 'more') { scaleItem(it, k === 'more' ? 1.12 : 1 / 1.12); remember(it); drawItems(V.pages[it.p]); return touch(); }
   if (k === 'color') { it.color = COLORS[(COLORS.findIndex(c => c[0] === it.color) + 1) % COLORS.length][0]; LS.set('color', it.color); drawItems(V.pages[it.p]); drawBar(); return touch(); }
   if (k === 'dup') { const n = addItem({ ...it, x: Math.min(it.x + 14, V.pages[it.p].w - it.w), y: Math.min(it.y + 14, V.pages[it.p].h - it.h) }); return select(n); }
-  if (k === 'del') { const me = V; V.items = V.items.filter(x => x !== it); V.sel = null; drawItems(V.pages[it.p]); V.pages[it.p].fw.forEach(f => f.f.type === 'sig' && drawField(f)); drawBar(); touch(); toast(it.type === 'img' ? (it.sig ? 'حُذف التوقيع' : 'حُذفت الصورة') : it.type === 'text' ? 'حُذف النص' : 'حُذفت العلامة', 'تراجع', () => { if (V !== me || !V.pages[it.p]) return; V.items.push(it); drawItems(V.pages[it.p]); V.pages[it.p].fw.forEach(f => f.f.type === 'sig' && drawField(f)); select(it); touch(); }); }
+  if (k === 'all') return allPages(it);
+  if (k === 'del') { const me = V; V.items = V.items.filter(x => x !== it); V.sel = null; drawItems(V.pages[it.p]); V.pages[it.p].fw.forEach(f => f.f.type === 'sig' && drawField(f)); drawBar(); touch(); toast(it.type === 'img' ? (it.sig ? 'حُذف التوقيع' : 'حُذفت الصورة') : it.type === 'text' ? 'حُذف النص' : it.type === 'redact' ? 'أُزيل الحجب' : 'حُذفت العلامة', 'تراجع', () => { if (V !== me || !V.pages[it.p]) return; V.items.push(it); drawItems(V.pages[it.p]); V.pages[it.p].fw.forEach(f => f.f.type === 'sig' && drawField(f)); select(it); touch(); }); }
 };
-function remember(it) { if (it.type === 'text') LS.set('size', it.size); else if (it.type !== 'img') LS.set('mark', it.w); }
+function remember(it) { if (it.type === 'text') LS.set('size', it.size); else if (it.type === 'check' || it.type === 'cross') LS.set('mark', it.w); }
 /* لا يكبر العنصر أكثر من الصفحة */
 function scaleItem(it, k) { const p = V.pages[it.p]; if (it.type === 'text') { it.size = +Math.max(6, Math.min(72, it.size * k)).toFixed(1); return; } const lo = 8 / Math.min(it.w, it.h), hi = Math.min(p.w / it.w, p.h / it.h); k = Math.max(Math.min(lo, 1), Math.min(hi, k)); const cx = it.x + it.w / 2, cy = it.y + it.h / 2; it.w *= k; it.h *= k; it.x = cx - it.w / 2; it.y = cy - it.h / 2; }
 function startTool(t) {
-  if (t === 'form') { const L = V.order || []; const free = V.fields.size && [...V.fields.values()].some(f => !f.ro && f.type !== 'sig'); if (free) { const f = L.find(x => !fVal(x)) || L[0]; if (f) scrollToEl(f.ws[0].g); toast('اضغط أي خانة برتقالية للتعبئة'); } else setTool('text'); }
-  else if (t === 'sign') pickSig(s => placeSig(s)); else if (t === 'pages') openPages({ mode: 'order', view: V, rec: recOf(V), pw: V.pw });
+  if (t === 'form') { const L = V.order || []; const free = V.fields.size && [...V.fields.values()].some(f => !f.ro && f.type !== 'sig'); if (free) { const f = L.find(x => !fVal(x)) || L[0]; if (f) scrollToEl(f.ws[0].g); const n = meHits().length; toast('اضغط أي خانة برتقالية للتعبئة', n ? 'تعبئة بياناتي' : '', fillMe); } else setTool('text'); }
+  else if (t === 'sign') pickSig(s => placeSig(s)); else if (DRAG[t]) setTool(t); else if (t === 'wm') wmSheet(); else if (t === 'pages') openPages({ mode: 'order', view: V, rec: recOf(V), pw: V.pw });
 }
 
 /* ---- اللمس والفأرة ---- */
@@ -1266,8 +1315,8 @@ function startTool(t) {
   const pageOf = e => { const el = e.target.closest && e.target.closest('.vpg'); return el && V ? V.pages.find(x => x.el === el) : null; };
   const pt = (pg, e) => { const r = pg.el.getBoundingClientRect(), k = pg.w / r.width; return { x: (e.clientX - r.left) * k, y: (e.clientY - r.top) * k }; };
   S.addEventListener('touchstart', e => { lastTouch = Date.now(); if (!V) return;
-    if (e.touches.length === 2) { e.preventDefault(); if (dr) { dr = null; } const m = mid(e.touches); p = { d: m.d, z: V.z, a: vAnchor(m.x, m.y) }; st = null; tap = null; }
-    else if (e.touches.length === 1 && !p) { const it = itOf(e); if (onHd(e) || (it && it === V.sel)) { e.preventDefault(); st = null; return; } st = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now(), z: !e.target.closest('.fld:not(.ro),.it') && !V.tool }; } }, { passive: false });
+    if (e.touches.length === 2) { e.preventDefault(); if (dr) { dr = null; } dragStop(false); const m = mid(e.touches); p = { d: m.d, z: V.z, a: vAnchor(m.x, m.y) }; st = null; tap = null; }
+    else if (e.touches.length === 1 && !p) { const it = itOf(e); if (onHd(e) || (it && it === V.sel)) { e.preventDefault(); st = null; return; } if (DRAG[V.tool]) { e.preventDefault(); st = null; return; } st = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now(), z: !e.target.closest('.fld:not(.ro),.it') && !V.tool }; } }, { passive: false });
   S.addEventListener('touchmove', e => { if (p && e.touches.length >= 2) { if (e.cancelable) e.preventDefault(); const m = mid(e.touches); vZoom(p.z * m.d / p.d, p.a, m.x, m.y); } else if (dr) { if (e.cancelable) e.preventDefault(); } else if (st && Math.hypot(e.touches[0].clientX - st.x, e.touches[0].clientY - st.y) > 12) { st = null; tap = null; } }, { passive: false });
   S.addEventListener('touchend', e => { lastTouch = Date.now(); if (e.touches.length) return; if (p) { p = null; st = null; return; } if (!st || !st.z || Date.now() - st.t > 300) { st = null; return; } const c = { x: st.x, y: st.y, t: Date.now() }; st = null; if (tap && c.t - tap.t < 350 && Math.hypot(c.x - tap.x, c.y - tap.y) < 40) { e.preventDefault(); tap = null; vToggle(c.x, c.y); } else tap = c; }, { passive: false });
   S.addEventListener('touchcancel', () => { p = st = tap = null; });
@@ -1276,19 +1325,20 @@ function startTool(t) {
   ['gesturestart', 'gesturechange'].forEach(n => S.addEventListener(n, e => e.preventDefault()));
   S.addEventListener('scroll', () => { if (V && !p) { vSoon(80); vPos(); } }, { passive: true });
   /* سحب العنصر المحدد أو دائرة الحجم */
-  P.addEventListener('pointerdown', e => { if (!V || V.locked || (e.pointerType === 'mouse' && e.button)) return; const h = onHd(e), it = h ? V.sel : itOf(e); if (!it) return; const touchy = e.pointerType !== 'mouse'; if (touchy && it !== V.sel && !h) return;
+  P.addEventListener('pointerdown', e => { if (!V || V.locked || (e.pointerType === 'mouse' && e.button)) return; const h = onHd(e), it = h ? V.sel : itOf(e); if (DRAG[V.tool] && !h && !(it && it === V.sel)) { const pg = pageOf(e); if (pg && !p) dragStart(pg, e, ev => pt(pg, ev), it); return; } if (!it) return; const touchy = e.pointerType !== 'mouse'; if (touchy && it !== V.sel && !h) return;
     const pg = V.pages[it.p], q = pt(pg, e), b = boxOf(it); if (!touchy) e.preventDefault(); dr = { id: e.pointerId, it, h, pg, q, x0: it.x, y0: it.y, w0: it.w, h0: it.h, s0: it.size, b, cx: e.clientX, cy: e.clientY, moved: false, was: V.sel === it };
     window.addEventListener('pointermove', mv, { capture: true, passive: false }); window.addEventListener('pointerup', up, true); window.addEventListener('pointercancel', up, true); });
   function mv(e) { if (!dr || e.pointerId !== dr.id || !V) return; if (!dr.moved && Math.hypot(e.clientX - dr.cx, e.clientY - dr.cy) < 5) return; dr.moved = true; e.preventDefault(); const it = dr.it, q = pt(dr.pg, e), dx = q.x - dr.q.x, dy = q.y - dr.q.y, b = dr.b; if (V.sel !== it) select(it); if (ED.on) ED.close();
     if (dr.h) { const k = Math.max(.1, ((b.w - dx) / b.w + (b.h + dy) / b.h) / 2);
       if (it.type === 'text') { it.size = +Math.max(6, Math.min(72, dr.s0 * k)).toFixed(1); }
+      else if (FREE[it.type]) { it.w = Math.max(6, Math.min(dr.x0 + dr.w0, dr.w0 - dx)); it.x = dr.x0 + dr.w0 - it.w; it.h = Math.max(6, Math.min(dr.pg.h - dr.y0, dr.h0 + dy)); }
       else { const kk = Math.max(8 / Math.min(dr.w0, dr.h0), Math.min(k, (dr.x0 + dr.w0) / dr.w0, (dr.pg.h - dr.y0) / dr.h0)); it.w = dr.w0 * kk; it.h = dr.h0 * kk; it.x = dr.x0 + dr.w0 - it.w; it.y = dr.y0; } }
     else { const nx = Math.max(-b.w * .5, Math.min(dr.pg.w - b.w * .5, b.x + dx)) - b.x, ny = Math.max(-b.h * .3, Math.min(dr.pg.h - b.h * .7, b.y + dy)) - b.y; it.x = dr.x0 + nx; it.y = dr.y0 + ny; }
     drawItems(dr.pg); }
   function up(e) { if (dr && e.pointerId !== dr.id) return; window.removeEventListener('pointermove', mv, { capture: true }); window.removeEventListener('pointerup', up, true); window.removeEventListener('pointercancel', up, true); const d = dr; dr = null; if (!d || !V) return; if (d.moved) { if (d.h) remember(d.it); d.pg.fw.forEach(f => f.f.type === 'sig' && drawField(f)); touch(); S._skip = Date.now(); return; }
     if (e.type === 'pointercancel' || d.h) return; S._skip = Date.now(); if (d.was && d.it.type === 'text') ED.item(d.it); else { if (ED.on) ED.close(); select(d.it); } }
   /* الضغط */
-  P.addEventListener('click', e => { if (!V || Date.now() - (S._skip || 0) < 80) return; const it = itOf(e); if (it) { if (V.locked) return; if (ED.on) ED.close(); return select(it); }
+  P.addEventListener('click', e => { if (!V || Date.now() - (S._skip || 0) < 80 || DRAG[V.tool]) return; const it = itOf(e); if (it) { if (V.locked) return; if (ED.on) ED.close(); return select(it); }
     const pg = pageOf(e); if (!pg) return; const g = e.target.closest('.fld'); if (g && !g.classList.contains('ro') && !V.tool) return tapField(pg.fw[+g.dataset.i]);
     if (ED.on) { ED.close(); unselect(); return; } if (V.sel) return unselect(); if (g && !g.classList.contains('ro') && V.tool === 'text') return tapField(pg.fw[+g.dataset.i]); if (V.tool && !V.locked) { const q = pt(pg, e); placeAt(pg, q.x, q.y); } });
   P.addEventListener('keydown', e => { const g = e.target.closest('.fld'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); const pg = pageOf(e); tapField(pg.fw[+g.dataset.i]); } });
@@ -1357,7 +1407,7 @@ async function openPages(o) {
   $('pgT').textContent = { order: 'ترتيب الصفحات', split: 'فصل الصفحات', img: 'PDF إلى صور' }[o.mode]; $('pgOk').classList.toggle('hide', o.mode !== 'order'); $('pgOk').disabled = true; $('pgG').innerHTML = ''; $('pgTop').innerHTML = '<div class="empty"><span class="spin"></span>جارٍ تجهيز الصفحات…</div>'; $('pgBar').innerHTML = ''; $('pgS').scrollTop = 0;
   me.layer = openFull($('pagesV'), { guard: () => PG === me && o.mode === 'order' && me.changed, ask: async () => { if (await ask('الخروج بدون تطبيق؟', 'ستضيع التغييرات التي أجريتها على ترتيب الصفحات.', [['البقاء', null], ['الخروج بدون تطبيق', true, 'danger']])) Nav.close(me.layer); }, onClose: () => { PG = null; pdfClose(me.doc); $('pgG').innerHTML = ''; } });
   try {
-    let b = o.rec.bytes; if (o.rec.items.length || Object.keys(o.rec.values).length) { await loadCore(); b = await Core.bake(o.rec, { rtl: o.rec.rtl }); } me.baked = b; me.doc = await pdfOpen(b, { password: o.pw }); if (PG !== me) return pdfClose(me.doc);
+    let b = o.rec.bytes; if (o.rec.items.length || Object.keys(o.rec.values).length) { await loadCore(); b = await Bake(o.rec, { rtl: o.rec.rtl }); } me.baked = b; me.doc = await pdfOpen(b, { password: o.pw }); if (PG !== me) return pdfClose(me.doc);
     if (me.doc._locked && o.mode !== 'img') { await Nav.close(me.layer); return lockedMsg(); }
     me.pw = me.doc._pw; me.list = Array.from({ length: me.doc.numPages }, (_, i) => ({ i, rot: 0, k: 'p' + i })); if (o.mode === 'img') me.list.forEach(x => me.sel.add(x.k)); drawPages(); pageThumbs(me);
   } catch (e) { if (PG !== me) return; if (e && e.cancel) return Nav.close(me.layer); console.warn('pages', e); $('pgTop').innerHTML = `<div class="empty">${errText(e)}</div>`; }
@@ -1391,7 +1441,7 @@ swapSort($('pgG'), '.pc', $('pgS'), (from, to) => { const me = PG, old = me.list
 $('pgTop').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || !PG) return; if (b.dataset.tb) PG.tab = b.dataset.tb; if (b.dataset.fm) PG.fmt = b.dataset.fm; if (b.dataset.st) PG.every = Math.max(1, Math.min(Math.max(1, PG.list.length - 1), PG.every + +b.dataset.st)); drawPages(); });
 /* نسخة من الملف بالترتيب المطلوب. الكتابة على صفحة مُدوّرة تُثبت فيها */
 async function arranged(rec, list) {
-  await loadCore(); const rot = new Set(list.filter(x => x.rot % 360).map(x => x.i)), fix = rec.items.filter(i => rot.has(i.p)); let b = rec.bytes; if (fix.length) { const d = await Core.open(b); await Core.draw(d, fix, rec.imgs, rec.font); b = await Core.save(d); }
+  await loadCore(); const rot = new Set(list.filter(x => x.rot % 360).map(x => x.i)), fix = rec.items.filter(i => rot.has(i.p)); let b = rec.bytes; if (fix.length) { const d = await Core.open(b); await Core.draw(d, fix, rec.imgs, rec.font); b = await Core.save(d); const rd = fix.filter(i => i.type === 'redact'); if (rd.length) b = await rasterPages(b, rd); }
   const at = new Map(list.map((x, k) => [x.i, k])); return { bytes: await Core.arrange(b, list.map(x => ({ i: x.i, rot: x.rot }))), items: rec.items.filter(i => !rot.has(i.p) && at.has(i.p)).map(i => ({ ...i, p: at.get(i.p) })) };
 }
 $('pgOk').onclick = async () => {
@@ -1445,7 +1495,7 @@ $('mgOpt').addEventListener('click', e => { const b = e.target.closest('[data-pz
 $('mgAdd').onclick = async () => addParts(await chooseFiles('pickAny'));
 $('mgGo').onclick = async () => {
   const me = MG; try {
-    const m = await busy(me.kind === 'img' ? 'جارٍ إنشاء الملف…' : 'جارٍ الدمج…', async () => { await loadCore(); const L = []; for (const p of me.parts) { if (p.img) L.push({ img: p.img }); else if (p.bytes) L.push({ bytes: p.bytes, name: p.name }); else { const r = await loadRec(p.id); L.push({ name: p.name, bytes: await Core.bake(r, { rtl: r.rtl }) }); } } const only = me.parts.every(p => p.img); return saveNew(only ? 'صور ' + isoDay(new Date()) : me.parts.find(p => !p.img).name + ' - مدموج', await Core.merge(L, { page: me.page })); });
+    const m = await busy(me.kind === 'img' ? 'جارٍ إنشاء الملف…' : 'جارٍ الدمج…', async () => { await loadCore(); const L = []; for (const p of me.parts) { if (p.img) L.push({ img: p.img }); else if (p.bytes) L.push({ bytes: p.bytes, name: p.name }); else { const r = await loadRec(p.id); L.push({ name: p.name, bytes: await Bake(r, { rtl: r.rtl }) }); } } const only = me.parts.every(p => p.img); return saveNew(only ? 'صور ' + isoDay(new Date()) : me.parts.find(p => !p.img).name + ' - مدموج', await Core.merge(L, { page: me.page })); });
     me.done = true; await Nav.close(me.layer); await openFile(m.id); toast('حُفظ الملف الجديد في «ملفاتي»');
   } catch (e) { console.warn('merge', e); tell('لم يكتمل الدمج', errText(e, e && e.file)); }
 };
@@ -1569,13 +1619,13 @@ function drawSettings() {
   const bk = LS.get('backup', 0), used = files.reduce((a, f) => a + f.size, 0);
   $('setBody').innerHTML = `<h2 class="h2">العرض</h2><div class="grp">${segRow('theme', 'sun', 'المظهر', [['auto', 'تلقائي'], ['light', 'فاتح'], ['dark', 'داكن']], LS.get('theme', 'auto'))}${segRow('fs', 'aa', 'حجم الخط', [[0, 'عادي'], [1, 'كبير'], [2, 'كبير جداً']], LS.get('fs', 0))}</div>
   <h2 class="h2">الملفات</h2><div class="grp"><label class="row setl">${ic('lock')}<span class="mn"><span class="nm">تثبيت الكتابة عند الإرسال</span><small>يظهر نص النماذج بالشكل نفسه في كل الأجهزة</small></span><input type="checkbox" class="swi" id="stL" ${LS.get('lock', true) ? 'checked' : ''}></label></div>
-  <h2 class="h2">البيانات</h2><div class="grp">${setRow('bk', 'box', 'نسخة احتياطية', bk ? dayName(bk) : 'لم تُصدّر')}${setRow('rs', 'undo', 'استعادة نسخة')}${setRow('use', 'folder', 'المساحة المستخدمة', used ? fmtSize(used) : 'لا ملفات')}${setRow('fix', 'fix', 'إصلاح التطبيق')}</div>
+  <h2 class="h2">البيانات</h2><div class="grp">${setRow('me', 'user', 'بياناتي', meCount() ? 'محفوظة' : 'لم تُدخل', 'لتعبئة النماذج بضغطة واحدة')}${setRow('bk', 'box', 'نسخة احتياطية', bk ? dayName(bk) : 'لم تُصدّر')}${setRow('rs', 'undo', 'استعادة نسخة')}${setRow('use', 'folder', 'المساحة المستخدمة', used ? fmtSize(used) : 'لا ملفات')}${setRow('fix', 'fix', 'إصلاح التطبيق')}</div>
   <h2 class="h2">التطبيق</h2><div class="grp">${setRow('guide', 'book', 'دليل الاستخدام')}${setRow('inst', 'phone', 'طريقة تثبيت التطبيق', isStandalone() ? 'مثبّت' : '')}${setRow('share', 'share', 'مشاركة التطبيق')}${setRow('priv', 'shield', 'الخصوصية والرخص')}</div><p class="ver">PDF+ الإصدار <bdi>${APP_VERSION}</bdi></p>`;
   $('stL').onchange = e => LS.set('lock', e.target.checked);
 }
 $('setBody').onclick = e => {
   const s = e.target.closest('[data-sg]'); if (s) { LS.set(s.dataset.sg, JSON.parse(s.dataset.v)); applyLook(); const y = window.scrollY; drawSettings(); window.scrollTo(0, y); return; }
-  const b = e.target.closest('[data-k]'); if (!b) return; ({ bk: backupSheet, rs: restore, use: useSheet, fix: fixApp, guide: () => { Guide.reset(); openFull($('v-guide')); $('v-guide').querySelector('.scr').scrollTop = 0; }, inst: openInst, share: shareApp, priv: privacy })[b.dataset.k]();
+  const b = e.target.closest('[data-k]'); if (!b) return; ({ me: () => meSheet(), bk: backupSheet, rs: restore, use: useSheet, fix: fixApp, guide: () => { Guide.reset(); openFull($('v-guide')); $('v-guide').querySelector('.scr').scrollTop = 0; }, inst: openInst, share: shareApp, priv: privacy })[b.dataset.k]();
 };
 function privacy() { openSheet({ title: 'الخصوصية والرخص', html: `<p>كل العمل على الملفات يتم داخل جهازك. لا يرسل التطبيق ملفاتك أو تواقيعك إلى أي جهة، ولا يجمع أي معلومات عنك.</p><p>يستخدم التطبيق هذه الأدوات المفتوحة، ونصوص رخصها محفوظة معه:</p><div class="grp">${[['pdf.js', 'Apache 2.0', 'LICENSE-pdfjs.txt'], ['pdf-lib', 'MIT', 'LICENSE-pdf-lib.txt'], ['fontkit', 'MIT', 'LICENSE-fontkit.txt'], ['Noto Sans Arabic', 'SIL OFL 1.1', 'LICENSE-Noto.txt'], ['Noto Naskh Arabic', 'SIL OFL 1.1', 'LICENSE-NotoNaskh.txt'], ['Foxit Fonts', 'BSD', 'LICENSE_FOXIT']].map(x => `<a class="row setl" style="color:inherit;text-decoration:none" href="./lib/${x[2]}" target="_blank" rel="noopener"><span class="mn"><span class="nm" dir="ltr" style="text-align:right">${x[0]}</span></span><span class="st" dir="ltr">${x[1]}</span></a>`).join('')}</div>` }); }
 async function useSheet() { let q = ''; try { const e = await navigator.storage.estimate(); q = `<p>المساحة المتاحة للتطبيق: نحو ${fmtSize(e.quota - e.usage)}.</p>`; } catch (e) {} const L = files.slice().sort((a, b) => b.size - a.size).slice(0, 5); const l = openSheet({ title: 'المساحة المستخدمة', html: `<p>${files.length ? nFiles(files.length) + '، ' + fmtSize(files.reduce((a, f) => a + f.size, 0)) + '.' : 'لا توجد ملفات محفوظة.'}</p>${q}${L.length ? `<span class="lab">أكبر الملفات</span><div class="grp">${L.map(f => `<div class="fr"><span class="row">${thumb(f)}<span class="mn"><span class="nm" dir="auto">${esc(f.name)}</span><small>${fmtSize(f.size)}</small></span></span><button class="ib" data-d="${f.id}" aria-label="حذف ${esc(f.name)}">${ic('trash')}</button></div>`).join('')}</div>` : ''}` });
@@ -1592,21 +1642,27 @@ async function fixApp() {
 }
 
 /* ===== النسخة الاحتياطية ===== */
+/* عنصر من نسخة احتياطية: لا يُقبل إلا المعروف منه */
+const ITEM_X = {};
+function cleanItem(i) {
+  if (!i || !['text', 'check', 'cross', 'img', 'redact', 'wm', ...Object.keys(ITEM_X)].includes(i.type)) return null; const n = v => +v || 0, o = { id: uid(), type: i.type, p: n(i.p), x: n(i.x), y: n(i.y), w: n(i.w), h: n(i.h), size: +i.size || 14, color: /^#[0-9a-f]{6}$/i.test(i.color) ? i.color : '#000000', text: String(i.text || ''), rtl: i.rtl !== false, src: String(i.src || ''), sig: !!i.sig };
+  if (i.type === 'wm') { o.mode = ['diag', 'tile', 'foot'].includes(i.mode) ? i.mode : 'diag'; o.alpha = Math.min(1, Math.max(.05, +i.alpha || .2)); } return ITEM_X[i.type] ? ITEM_X[i.type](o, i) : o;
+}
 function backupSheet() {
-  const l = openSheet({ title: 'نسخة احتياطية', html: `<p>تُحفظ ${files.length ? nFiles(files.length) : 'ملفاتك'} مع ما كتبته فيها في ملف واحد. احفظه في مكان آمن.</p><div class="grp"><label class="row setl"><span class="mn"><span class="nm">إضافة التواقيع (<bdi>${sigs.length}</bdi>)</span><small>من يحصل على النسخة يستطيع استخدام توقيعك</small></span><input type="checkbox" class="swi" id="bkS" ${sigs.length ? '' : 'disabled'}></label></div>`, foot: '<button class="btn" id="bkGo" disabled>جارٍ التجهيز…</button>', onClose: () => { ver++; } }); let ver = 0, file = null, n = 0;
-  const prep = async () => { const me = ++ver, go = l.q('#bkGo'), ws = l.q('#bkS').checked; file = null; go.disabled = true; go.textContent = 'جارٍ التجهيز…'; if (!files.length && !ws) { go.textContent = 'لا توجد ملفات'; return; }
+  const l = openSheet({ title: 'نسخة احتياطية', html: `<p>تُحفظ ${files.length ? nFiles(files.length) : 'ملفاتك'} مع ما كتبته فيها في ملف واحد. احفظه في مكان آمن.</p><div class="grp"><label class="row setl"><span class="mn"><span class="nm">إضافة التواقيع (<bdi>${sigs.length}</bdi>)</span><small>من يحصل على النسخة يستطيع استخدام توقيعك</small></span><input type="checkbox" class="swi" id="bkS" ${sigs.length ? '' : 'disabled'}></label><label class="row setl"><span class="mn"><span class="nm">إضافة بياناتي</span><small>الاسم والهاتف وما كتبته في «بياناتي»</small></span><input type="checkbox" class="swi" id="bkM" ${meCount() ? '' : 'disabled'}></label></div>`, foot: '<button class="btn" id="bkGo" disabled>جارٍ التجهيز…</button>', onClose: () => { ver++; } }); let ver = 0, file = null, n = 0;
+  const prep = async () => { const me = ++ver, go = l.q('#bkGo'), ws = l.q('#bkS').checked, wm = l.q('#bkM').checked; file = null; go.disabled = true; go.textContent = 'جارٍ التجهيز…'; if (!files.length && !ws && !wm) { go.textContent = 'لا توجد ملفات'; return; }
     try { const te = new TextEncoder(), out = [], man = { app: 'pdfplus', v: 1, at: Date.now(), files: [], sigs: [] }; for (const f of files) { const d = await DB.get('data', f.id); if (me !== ver) return; if (!d) continue; const im = {}; Object.keys(d.imgs || {}).forEach(k => { /* توقيع موضوع في ملف يبقى جزءاً من الملف */ im[k] = { type: d.imgs[k].type, file: `images/${f.id}/${k}` }; out.push({ name: im[k].file, bytes: d.imgs[k].bytes }); }); man.files.push({ meta: f, items: d.items, values: d.values, imgs: im, font: fontId(d.font), file: `files/${f.id}.pdf` }); out.push({ name: `files/${f.id}.pdf`, bytes: d.bytes }); }
-      if (ws) sigs.forEach(s => { man.sigs.push({ id: s.id, name: s.name, w: s.w, h: s.h, created: s.created, file: `signatures/${s.id}.png` }); out.push({ name: `signatures/${s.id}.png`, bytes: s.bytes }); }); out.unshift({ name: 'pdfplus.json', bytes: te.encode(JSON.stringify(man)) }); await frames(); const z = Zip.make(out); if (me !== ver) return; n = man.files.length; file = new File([z], `نسخة-احتياطية-pdfplus_${stampName()}.zip`, { type: 'application/zip' }); go.disabled = false; go.textContent = canShare([file]) ? 'تصدير' : 'تنزيل'; } catch (e) { console.warn('backup', e); if (me === ver) go.textContent = 'تعذّر التجهيز'; } };
-  l.q('#bkS').onchange = prep; l.q('#bkGo').onclick = async () => { if (!file) return; const s = l.q('#bkS').checked ? sigs.length : 0, nm = file.name, r = await deliver([file]); if (r === 'cancel') return tell('لم تُحفظ النسخة', 'أُلغي التصدير قبل اكتماله.'); LS.set('backup', Date.now()); await l.go(() => {}); drawSettings(); tell('تم تصدير النسخة', `<span dir="ltr" style="display:block;unicode-bidi:plaintext;overflow-wrap:anywhere">${esc(nm)}</span>${n ? nFiles(n) : 'بدون ملفات'}${s ? '، مع التواقيع (' + s + ')' : '، بدون التواقيع'}.`); }; prep();
+      if (ws) sigs.forEach(s => { man.sigs.push({ id: s.id, name: s.name, w: s.w, h: s.h, created: s.created, file: `signatures/${s.id}.png` }); out.push({ name: `signatures/${s.id}.png`, bytes: s.bytes }); }); if (wm) man.me = LS.get('me', {}); out.unshift({ name: 'pdfplus.json', bytes: te.encode(JSON.stringify(man)) }); await frames(); const z = Zip.make(out); if (me !== ver) return; n = man.files.length; file = new File([z], `نسخة-احتياطية-pdfplus_${stampName()}.zip`, { type: 'application/zip' }); go.disabled = false; go.textContent = canShare([file]) ? 'تصدير' : 'تنزيل'; } catch (e) { console.warn('backup', e); if (me === ver) go.textContent = 'تعذّر التجهيز'; } };
+  l.q('#bkS').onchange = l.q('#bkM').onchange = prep; l.q('#bkGo').onclick = async () => { if (!file) return; const s = l.q('#bkS').checked ? sigs.length : 0, nm = file.name, r = await deliver([file]); if (r === 'cancel') return tell('لم تُحفظ النسخة', 'أُلغي التصدير قبل اكتماله.'); LS.set('backup', Date.now()); await l.go(() => {}); drawSettings(); tell('تم تصدير النسخة', `<span dir="ltr" style="display:block;unicode-bidi:plaintext;overflow-wrap:anywhere">${esc(nm)}</span>${n ? nFiles(n) : 'بدون ملفات'}${s ? '، مع التواقيع (' + s + ')' : '، بدون التواقيع'}.`); }; prep();
 }
 async function restore() {
   const f = await chooseFiles('pickZip'); if (!f.length) return; try {
     const r = await busy('جارٍ استعادة النسخة…', async () => { const z = await Zip.read(await blobBytes(f[0])), j = z.get('pdfplus.json'); if (!j) throw new Error('zip'); const m = JSON.parse(new TextDecoder().decode(j)); if (m.app !== 'pdfplus' || !Array.isArray(m.files)) throw new Error('zip'); let a = 0, s = 0, k = 0;
       for (const x of m.files) { const b = z.get(x.file), t = x.meta; if (!b || !t || typeof t.id !== 'string') continue; if (files.some(q => q.id === t.id)) { k++; continue; } const imgs = {}; Object.keys(x.imgs || {}).forEach(i => { const by = z.get(x.imgs[i].file); if (by) imgs[i] = { type: x.imgs[i].type === 'image/jpeg' ? 'image/jpeg' : 'image/png', bytes: by }; });
         const meta = { id: t.id.replace(/[^\w-]/g, ''), name: cleanName(t.name), size: b.length, pages: +t.pages || 1, created: +t.created || Date.now(), opened: +t.opened || Date.now(), thumb: /^data:image\/jpeg;base64,[\w+/=]+$/.test(t.thumb) ? t.thumb : '', hash: String(t.hash || ''), form: !!t.form, rtl: t.rtl !== false, locked: !!t.locked };
-        const items = (Array.isArray(x.items) ? x.items : []).map(i => ({ id: uid(), type: ['text', 'check', 'cross', 'img'].includes(i.type) ? i.type : 'check', p: +i.p || 0, x: +i.x || 0, y: +i.y || 0, w: +i.w || 0, h: +i.h || 0, size: +i.size || 14, color: /^#[0-9a-f]{6}$/i.test(i.color) ? i.color : '#000000', text: String(i.text || ''), rtl: i.rtl !== false, src: String(i.src || ''), sig: !!i.sig }));
+        const items = (Array.isArray(x.items) ? x.items : []).map(cleanItem).filter(Boolean);
         await DB.tx(['files', 'data'], 'readwrite', q => { q.objectStore('files').put(meta); q.objectStore('data').put({ id: meta.id, bytes: b, items, values: x.values && typeof x.values === 'object' ? x.values : {}, imgs, font: fontId(x.font) }); }); files.push(meta); a++; }
-      for (const x of m.sigs || []) { const b = z.get(x.file); if (!b || sigs.some(q => q.id === x.id)) continue; const g = { id: String(x.id).replace(/[^\w-]/g, ''), name: String(x.name || 'توقيع').slice(0, 60), w: +x.w || 100, h: +x.h || 50, bytes: b, created: +x.created || Date.now() }; await DB.put('sigs', g); sigs.push(g); s++; } return { a, s, k }; });
+      for (const x of m.sigs || []) { const b = z.get(x.file); if (!b || sigs.some(q => q.id === x.id)) continue; const g = { id: String(x.id).replace(/[^\w-]/g, ''), name: String(x.name || 'توقيع').slice(0, 60), w: +x.w || 100, h: +x.h || 50, bytes: b, created: +x.created || Date.now() }; await DB.put('sigs', g); sigs.push(g); s++; } if (m.me && typeof m.me === 'object' && !meCount()) { const o = {}; ME.forEach(k => { if (typeof m.me[k[0]] === 'string') o[k[0]] = m.me[k[0]].slice(0, 300); }); LS.set('me', o); } return { a, s, k }; });
     drawHome(); drawFiles(); drawSigs(); drawSettings(); tell('اكتملت الاستعادة', `أُضيف: ${r.a ? nFiles(r.a) : 'لا ملفات جديدة'}${r.s ? '، والتواقيع (' + r.s + ')' : ''}.${r.k ? ' والموجود من قبل بقي كما هو (' + r.k + ').' : ''}`);
   } catch (e) { console.warn('restore', e); tell('تعذّرت الاستعادة', /quota/i.test(String(e && e.name)) ? dbErr(e) : 'الملف ليس نسخة احتياطية من PDF+، أو أنه غير مكتمل.'); }
 }
@@ -1637,6 +1693,20 @@ const GUIDE = [
     ['اضغط النص لتحديده، ثم اسحبه إلى مكانه. واسحب الدائرة البرتقالية لتغيير حجمه، أو استخدم <b>تكبير</b> و<b>تصغير</b>.', 'نقل تحريك حجم خط'],
     ['عند تحديد النص تظهر أزرار <b>تعديل</b> واللون و<b>حذف</b>. زر اللون ينتقل بين الأسود والأزرق والأحمر.', 'مسح ألوان لون'],
     ['لا يمكن تعديل النص الأصلي المطبوع في الملف.', 'تغيير الأصلي وورد']]],
+  ['بياناتي', [
+    ['من <b>الإعدادات</b> ثم <b>بياناتي</b>: اكتب اسمك ورقم هاتفك وعنوانك وغيرها مرة واحدة. تبقى في هذا الجهاز فقط.', 'معلومات شخصية اسم هاتف عنوان رقم مدني بريد'],
+    ['داخل النموذج اضغط <b>المزيد</b> ثم <b>تعبئة بياناتي</b>، فتُكتب في الخانات التي يتعرّف عليها التطبيق. راجعها قبل الإرسال.', 'تلقائي سريع استمارة'],
+    ['إذا عرف التطبيق نوع الخانة، تظهر القيمة نفسها في زر فوق مكان الكتابة، واضغطه لكتابتها. وإلا فاضغط <b>بياناتي</b> واختر.', 'اقتراح زر شريط']]],
+  ['الحجب والعلامة المائية', [
+    ['<b>حجب نهائي</b>: من الصفحة الرئيسية، أو من <b>المزيد</b> داخل الملف. اسحب فوق المعلومة التي تريد إخفاءها، ثم أرسل الملف.', 'إخفاء تغطية اسود طمس سرية رقم حساب خصوصية'],
+    ['ما حجبته يُحذف من النسخة المرسلة، ولا يمكن استرجاعه منها. والصفحة التي فيها حجب تصبح صورة، فلا يمكن نسخ نصها.', 'أمان طمس استرجاع'],
+    ['ملفك داخل التطبيق يبقى كاملاً، ويمكنك تعديل الحجب أو إزالته منه. لذلك أرسل الملف من زر <b>إرسال</b> دائماً.', 'إزالة تعديل أصل'],
+    ['<b>علامة مائية</b>: اكتب نصاً مثل «نسخة لغرض فتح حساب فقط»، واختر الشكل والوضوح. تظهر في كل الصفحات، ويمكنك إزالتها من المكان نفسه.', 'ختم نسخة شفاف حماية بطاقة']]],
+  ['مسح الأوراق بالكاميرا', [
+    ['من الصفحة الرئيسية اضغط <b>مسح بالكاميرا</b> ثم <b>ورقة أو أكثر</b>، وصوّر الورقة على سطح لونه مختلف عنها.', 'سكان سكانر ماسح تصوير كاميرا مسح ضوئي'],
+    ['تُحدد زوايا الورقة تلقائياً، ويمكنك سحب أي زاوية. بعد <b>اعتماد</b> يُعدَّل الميل ويُزال الظل.', 'قص ميلان ظل إضاءة'],
+    ['اختر شكل الورقة: <b>نظيفة</b>، أو <b>أبيض وأسود</b>، أو <b>الأصلية</b>. واضغط <b>صفحة أخرى</b> لإضافة صفحات، ثم <b>إنشاء PDF</b>.', 'فلتر ألوان إضافة تجميع'],
+    ['<b>بطاقة من الوجهين</b>: صوّر الوجهين، فيظهران في صفحة <bdi>A4</bdi> واحدة، بالحجم الحقيقي أو مكبّرة.', 'هوية مدنية رخصة نسخة وجه']]],
   ['التوقيع', [
     ['من تبويب <b>التواقيع</b> اضغط <b>إضافة توقيع</b>، واختر <b>من صورة</b> أو <b>رسم بالإصبع</b>.', 'امضاء توقيع إمضاء إنشاء جديد'],
     ['للتوقيع من صورة: وقّع على ورقة بيضاء وصوّرها بإضاءة جيدة، ثم اجعل الإطار حول التوقيع: اسحب من الزاوية أو الضلع، ومن وسط الإطار لتحريكه كله. التطبيق يزيل الخلفية والظل.', 'امضاء توقيع كاميرا خلفية شفاف قص'],
@@ -1644,6 +1714,7 @@ const GUIDE = [
     ['للتوقيع بالإصبع: ارسم توقيعك، ثم اختر <b>التحسين</b> (بدون، أو متوسط، أو قوي). يزيل رجفة اليد وينعّم الخطوط، ويمكنك تغييره بعد الرسم ومقارنة النتيجة.', 'امضاء توقيع رسم رجفة تنعيم خط سماكة'],
     ['يمكنك حفظ أكثر من توقيع: كامل، ومختصر، وختم. وللختم اختر اللون <b>الأصلي</b>.', 'امضاء توقيع ختم مختصر'],
     ['لوضع التوقيع: افتح الملف واضغط <b>توقيع</b> واختره، ثم اسحبه إلى مكانه. زر <b>تكرار</b> يضع نسخة ثانية.', 'امضاء توقيع إدراج نقل نسخ'],
+    ['للتوقيع المختصر على كل الصفحات: ضع التوقيع في مكانه، ثم اضغط <b>كل الصفحات</b>، فيظهر في المكان نفسه في كل صفحة. زر <b>تراجع</b> يلغي ذلك.', 'امضاء توقيع حروف مختصر كل الصفحات تكرار عقد'],
     ['هذا توقيع مرسوم، وليس توقيعاً رقمياً معتمداً بشهادة. وتعديل ملف موقّع رقمياً يلغي توقيعه الرقمي.', 'امضاء توقيع هويتي رقمي الكتروني شهادة معتمد']]],
   ['ترتيب الصفحات', [
     ['افتح الملف واضغط <b>الصفحات</b>. ثبّت إصبعك على علامة الخطوط الثلاثة لحظة، ثم اسحب. الصفحات الأخرى تبقى مكانها أثناء السحب.', 'نقل تحريك سحب'],
@@ -1673,7 +1744,7 @@ const GUIDE = [
   ['الإعدادات والبيانات', [
     ['<b>المظهر</b>: تلقائي مع الجهاز، أو فاتح، أو داكن.', 'ليلي أسود وضع'],
     ['<b>حجم الخط</b>: عادي، أو كبير، أو كبير جداً، لنصوص التطبيق فقط.', 'تكبير نظر'],
-    ['<b>النسخة الاحتياطية</b> تحفظ ملفاتك في ملف واحد. التواقيع لا تدخل فيها إلا إذا اخترت ذلك.', 'باك أب تصدير نقل جهاز'],
+    ['<b>النسخة الاحتياطية</b> تحفظ ملفاتك في ملف واحد. التواقيع و«بياناتي» لا تدخل فيها إلا إذا اخترت ذلك.', 'باك أب تصدير نقل جهاز'],
     ['<b>استعادة نسخة</b> تضيف ما في النسخة إلى ما في جهازك، ولا تحذف شيئاً.', 'استرجاع استيراد'],
     ['عند صدور إصدار جديد يظهر شريط فيه رقمه، واضغط <b>تحديث</b>.', 'تحديث إصدار'],
     ['إذا لم يعمل التطبيق كالمعتاد، جرّب <b>إصلاح التطبيق</b> وأنت متصل بالإنترنت. ملفاتك لا تتأثر.', 'مشكلة عطل خطأ بطيء']]]
@@ -1935,6 +2006,198 @@ async function takeShared() {
   const L = []; try { const c = await caches.open('pdfplus-share'); for (const q of await c.keys()) { const r = await c.match(q); L.push(new File([await r.blob()], decodeURIComponent(r.headers.get('x-name') || '') || 'ملف.pdf', { type: 'application/pdf' })); } await caches.delete('pdfplus-share'); } catch (e) { console.warn('share', e); }
   if (!L.length) return tell('لم يصل الملف', 'حاول مشاركته مرة أخرى، أو افتحه من زر «فتح ملف».');
   if (L.length > 1) return startMerge('merge', L); const r = await importPdf(L[0]); if (r) openFile(r.id, { pw: r.pw });
+}
+
+
+/* ===== الملف النهائي: الكتابة والتواقيع، ثم الحجب ===== */
+/* كل ما يخرج من التطبيق يمر من هنا. الصفحة التي فيها حجب تصبح صورة، فلا يبقى النص المحجوب داخل الملف */
+async function Bake(rec, opt) {
+  const b = await Core['bake'](rec, opt), rd = rec.items.filter(i => i.type === 'redact'); return rd.length ? rasterPages(b, rd) : b;
+}
+async function rasterPages(bytes, rd) {
+  const doc = await pdfOpen(bytes, { silent: true }), L = [], pg = [...new Set(rd.map(i => i.p))];
+  try { for (const i of pg) { if (i >= doc.numPages) continue; const p = await doc.getPage(i + 1), v = p.getViewport({ scale: 1 }), c = await renderPage(p, Math.min(2.8, 3400 / Math.max(v.width, v.height)), { intent: 'print' }), g = c.getContext('2d'), k = c.width / v.width; /* السواد آخر ما يُرسم، فوق الخانات والتعليقات أيضاً */ g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; rd.filter(r => r.p === i).forEach(r => g.fillRect(r.x * k, r.y * k, r.w * k, r.h * k)); L.push({ i, type: 'image/jpeg', bytes: await blobBytes(await cvBlob(c, 'image/jpeg', .9)) }); freeCv(c); await wait(0); } } finally { pdfClose(doc); }
+  const out = await Core.flatten(bytes, L, true), chk = await pdfOpen(out, { silent: true });
+  /* تحقق: لا نص ولا خانات في الصفحات المحجوبة */
+  try { for (const x of L) { const p = await chk.getPage(x.i + 1); if ((await p.getTextContent()).items.length || (await p.getAnnotations()).length) throw new Error('redact'); } } finally { pdfClose(chk); }
+  return out;
+}
+
+/* ===== أدوات تعمل بالسحب فوق الصفحة ===== */
+const DRAG = {}; let DG = null;
+const doneBtn = '<button class="chip" data-s="" style="margin-bottom:6px">تم</button>';
+function dragStart(pg, e, at, it) {
+  if (DG) return; e.preventDefault(); const t = DRAG[V.tool], q = at(e); DG = { id: e.pointerId, pg, at, t, q, it, x: e.clientX, y: e.clientY, live: false, pts: [q] }; if (t.live) { DG.live = true; t.start && t.start(DG); }
+  window.addEventListener('pointermove', dragMove, { capture: true, passive: false }); window.addEventListener('pointerup', dragUp, true); window.addEventListener('pointercancel', dragNo, true);
+}
+function dragMove(e) { const d = DG; if (!d || e.pointerId !== d.id || !V) return; e.preventDefault(); if (!d.live) { if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 5) return; d.live = true; if (V.sel) unselect(); d.t.start && d.t.start(d); }
+  const L = e.getCoalescedEvents && d.t.live ? e.getCoalescedEvents() : [e]; (L.length ? L : [e]).forEach(x => d.pts.push(d.at(x))); d.p = d.pts[d.pts.length - 1]; d.t.move(d); }
+const dragUp = e => { if (DG && e.pointerId === DG.id) dragStop(true); }, dragNo = e => { if (DG && e.pointerId === DG.id) dragStop(false); };
+function dragStop(ok) {
+  const d = DG; if (!d) return; DG = null; window.removeEventListener('pointermove', dragMove, { capture: true }); window.removeEventListener('pointerup', dragUp, true); window.removeEventListener('pointercancel', dragNo, true); if (!V) return; const g = d.pg.ov.querySelector('.ss'); if (d.pre) g.innerHTML = '';
+  if (!ok) return; if (d.live) return d.t.end(d); if (d.t.tap && d.t.tap(d)) return; if (d.it) select(d.it); else unselect();
+}
+/* المستطيل المسحوب، داخل حدود الصفحة */
+function dragBox(d) { const c = (v, m) => Math.max(0, Math.min(m, v)), x0 = c(d.q.x, d.pg.w), y0 = c(d.q.y, d.pg.h), x1 = c(d.p.x, d.pg.w), y1 = c(d.p.y, d.pg.h); return { x: Math.min(x0, x1), y: Math.min(y0, y1), w: Math.abs(x1 - x0), h: Math.abs(y1 - y0) }; }
+function dragShow(d, fill, op) { const b = dragBox(d), k = d.pg.w / d.pg.el.clientWidth; d.pre = true; d.pg.ov.querySelector('.ss').innerHTML = `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="${fill}" fill-opacity="${op}" stroke="#FF9D1C" stroke-width="${2 * k}"/>`; }
+
+/* ---- الحجب النهائي ---- */
+SHOW.redact = it => `<g class="it" data-it="${it.id}"><rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" fill="#000"/></g>`;
+DRAG.redact = { bar: () => `<p>اسحب فوق ما تريد حجبه. يُحذف نهائياً من النسخة التي ترسلها.</p>${doneBtn}`, move: d => dragShow(d, '#000', .7), end(d) { const b = dragBox(d); if (b.w < 4 || b.h < 4) return; addItem({ type: 'redact', p: d.pg.n, ...b, color: '#000000' }); } };
+
+/* ---- التوقيع أو الصورة في كل الصفحات ---- */
+function allPages(it) {
+  const me = V, from = V.pages[it.p], L = [], fx = (it.x + it.w / 2) / from.w, fy = (it.y + it.h / 2) / from.h;
+  V.pages.forEach(p => { if (p.n === it.p || V.items.some(i => i.type === 'img' && i.src === it.src && i.p === p.n && Math.abs((i.x + i.w / 2) / p.w - fx) < .04 && Math.abs((i.y + i.h / 2) / p.h - fy) < .04)) return; const n = { ...it, id: uid(), p: p.n, x: fx * p.w - it.w / 2, y: fy * p.h - it.h / 2 }; V.items.push(n); L.push(n); drawItems(p); });
+  if (!L.length) return toast('موجود في كل الصفحات'); unselect(); touch(); toast('وُضع في كل الصفحات', 'تراجع', () => { if (V !== me) return; V.items = V.items.filter(i => !L.includes(i)); V.pages.forEach(drawItems); touch(); });
+}
+
+/* ---- العلامة المائية ---- */
+SHOW.wm = (it, p) => { const m = Core.wmPlaces(it, p.w, p.h, measure); return `<g pointer-events="none" opacity="${it.alpha}">` + m.at.map(q => `<text transform="translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) rotate(${(-q.rot).toFixed(1)})" y="${(m.size * .3).toFixed(1)}" font-size="${m.size.toFixed(2)}" fill="${it.color}" text-anchor="middle" direction="${m.dir}">${esc(m.text)}</text>`).join('') + '</g>'; };
+function wmSheet() {
+  const old = V.items.find(i => i.type === 'wm'), me = V, o = old ? { text: old.text, mode: old.mode, alpha: old.alpha, color: old.color } : { text: LS.get('wmText', 'نسخة لغرض  فقط'), mode: LS.get('wmMode', 'diag'), alpha: LS.get('wmAlpha', .2), color: LS.get('wmCol', '#B4201B') };
+  const seg = (k, L) => `<div class="seg">${L.map(x => `<button data-w="${k}" data-v="${x[0]}" class="${String(o[k]) === String(x[0]) ? 'on' : ''}">${x[1]}</button>`).join('')}</div>`;
+  const l = openSheet({ title: 'علامة مائية', html: `<label class="lab" for="wmT" style="padding-top:0">النص</label><input class="inp" id="wmT" dir="auto" autocomplete="off" enterkeyhint="done" maxlength="120" value="${esc(o.text)}"><p class="err hide" id="wmE">اكتب نص العلامة أولاً.</p><div class="lab">الشكل</div>${seg('mode', [['diag', 'مائلة كبيرة'], ['tile', 'مكررة'], ['foot', 'أسفل الصفحة']])}<div class="lab">الوضوح</div>${seg('alpha', [[.12, 'خفيفة'], [.2, 'متوسطة'], [.4, 'واضحة']])}<div class="lab">اللون</div>${seg('color', [['#B4201B', 'أحمر'], ['#1B2F6B', 'أزرق'], ['#000000', 'أسود']])}`, foot: `<button class="btn" data-ok>وضعها في ${me.pages.length === 1 ? 'الصفحة' : 'كل الصفحات'}</button>${old ? '<button class="btn danger" data-rm>إزالة العلامة</button>' : ''}` });
+  const t = l.q('#wmT'); if (!old && !TOUCH) t.focus(); const at = t.value.indexOf('  '); if (at > 0) t.setSelectionRange(at + 1, at + 1);
+  l.el.addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (b) { o[b.dataset.w] = b.dataset.w === 'alpha' ? +b.dataset.v : b.dataset.v; l.el.querySelectorAll(`[data-w="${b.dataset.w}"]`).forEach(x => x.classList.toggle('on', x === b)); }
+    const clear = () => { V.items = V.items.filter(i => i.type !== 'wm'); };
+    if (e.target.closest('[data-rm]') && V === me) { clear(); V.pages.forEach(drawItems); touch(); Nav.close(l); toast('أُزيلت العلامة المائية'); }
+    if (e.target.closest('[data-ok]') && V === me) { o.text = t.value.replace(/\s+/g, ' ').trim(); if (!o.text) { l.q('#wmE').classList.remove('hide'); return t.focus(); } LS.set('wmText', o.text); LS.set('wmMode', o.mode); LS.set('wmAlpha', o.alpha); LS.set('wmCol', o.color); clear(); V.pages.forEach(p => { V.items.push({ id: uid(), type: 'wm', p: p.n, x: 0, y: 0, w: 0, h: 0, ...o }); drawItems(p); }); touch(); t.blur(); Nav.close(l); toast('وُضعت العلامة المائية'); } });
+}
+
+/* ---- «المزيد» داخل الملف ---- */
+const MORE = [['me', 'user', 'تعبئة بياناتي', 'الاسم والهاتف وغيرها في خانات النموذج', () => fillMe(), () => V.form], ['redact', 'hide', 'حجب نهائي', 'حذف معلومات من الملف قبل إرساله', () => setTool('redact')], ['wm', 'drop', 'علامة مائية', 'مثل: نسخة لغرض كذا فقط', () => wmSheet()]];
+function moreSheet() {
+  setTool(null); const L = MORE.filter(m => !m[5] || m[5]()), l = openSheet({ title: 'المزيد', html: `<div class="grp">${L.map(m => `<button class="row setl" data-k="${m[0]}">${ic(m[1])}<span class="mn"><span class="nm">${m[2]}</span><small>${m[3]}</small></span>${ic('go', 'go')}</button>`).join('')}</div>` });
+  l.el.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) l.go(() => { if (V) L.find(m => m[0] === b.dataset.k)[4](); }); });
+}
+
+/* ===== بياناتي: تعبئة النماذج بضغطة ===== */
+/* [المفتاح، الاسم، نوع لوحة المفاتيح، كلمات تعرف بها الخانة] */
+const ME = [['name', 'الاسم الكامل', 'text', /الاسم(?! ?(المستخدم|الشركه|الجهه|الاب|الام|الزوج|البنك))|اسم (مقدم|صاحب|الموظف|الطالب|العميل|المستفيد|الموقع|المتدرب)|^اسم$/, /\b(full.?name|applicant.?name|your.?name|employee.?name|name)\b/], ['nameEn', 'الاسم بالإنجليزية', 'text', /(الاسم|اسم).*(انجليزي|لاتيني)/, /name.*english|english.*name/], ['civil', 'الرقم المدني', 'numeric', /مدني|هويه|بطاقه/, /civil|national.?id|\bid.?(no|number)\b|identity/], ['phone', 'رقم الهاتف', 'tel', /هاتف|جوال|موبايل|تلفون|نقال|محمول/, /phone|mobile|\btel\b|cell/], ['email', 'البريد الإلكتروني', 'email', /بريد|ايميل/, /e-?mail/], ['address', 'العنوان', 'text', /عنوان|سكن/, /address/], ['nation', 'الجنسية', 'text', /جنسيه/, /nationality/], ['birth', 'تاريخ الميلاد', 'text', /ميلاد/, /birth|\bdob\b/], ['job', 'الوظيفة', 'text', /وظيفه|مهنه|مسمي/, /job|position|occupation|profession|title/], ['org', 'جهة العمل', 'text', /جهه|عمل|شركه|مدرسه/, /employer|company|organi[sz]ation|work.?place/]];
+const meVals = () => { const o = LS.get('me', {}); return o && typeof o === 'object' ? o : {}; }, meCount = () => { const o = meVals(); return ME.filter(k => o[k[0]]).length; };
+function meKey(f) { if (f.type !== 'text') return null; const raw = (f.alt + ' ' + f.name.split('.').pop()).replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[_\-.]+/g, ' ').replace(/\d+/g, ' ').replace(/\s+/g, ' ').trim(), a = normAr(raw), o = meVals(); if (/انجليزي|english/.test(a) && /اسم|name/.test(a)) return o.nameEn ? ME[1] : null; if (/file ?name|user ?name|company|اسم (الشركه|الجهه|البنك|الاب|الام|الزوج)/.test(a) && !/employer|جهه العمل/.test(a)) return /company|الشركه|الجهه/.test(a) && o.org ? ME[9] : null; return ME.slice().sort((x, y) => (x[0] === 'name') - (y[0] === 'name')).find(k => o[k[0]] && (k[3].test(a) || k[4].test(a))) || null; }
+const meHits = () => V ? (V.order || []).filter(f => !fVal(f) && meKey(f)) : [];
+const meFit = (f, v) => { v = v.replace(/\s*\n\s*/g, '، '); return f.max > 0 ? (v.length > f.max ? v.replace(/[\s\-+]/g, '') : v).slice(0, f.max) : v; };
+function fillMe() {
+  const me = V; if (!me) return; if (!meCount()) return meSheet(() => fillMe()); const L = meHits(); if (!L.length) return tell('لا توجد خانات مطابقة', 'لم نتعرّف على خانات فارغة تناسب بياناتك. اضغط أي خانة، ثم «بياناتي» في شريط الكتابة لاختيار ما تكتبه فيها.');
+  const o = meVals(), vals = L.map(f => meFit(f, o[meKey(f)[0]])); L.forEach((f, i) => setVal(f, vals[i])); toast('الخانات التي عُبّئت: ' + L.length, 'تراجع', () => { if (V === me) L.forEach(f => setVal(f, f.init)); });
+}
+/* زر «بياناتي» في شريط الكتابة: إذا عُرفت الخانة فالضغط يكتب القيمة مباشرة */
+function meChip() { const b = $('edMe'), k = ED.f && meKey(ED.f), v = k && meVals()[k[0]]; b.hidden = false; b.dataset.v = k ? k[0] : ''; if (k && !$('edTx').value) b.innerHTML = `<bdi>${esc(v.length > 16 ? v.slice(0, 15) + '…' : v)}</bdi>`; else { b.dataset.v = ''; b.textContent = 'بياناتي'; } b.setAttribute('aria-label', k && b.dataset.v ? 'كتابة ' + k[1] : 'اختيار من بياناتي'); }
+function putText(v) { const t = $('edTx'), a = t.selectionStart, b = t.selectionEnd; if (ED.f) v = meFit(ED.f, v); let s = t.value.slice(0, a) + v + t.value.slice(b); if (t.maxLength > 0) s = s.slice(0, t.maxLength); t.value = s; t.focus({ preventScroll: true }); t.setSelectionRange(a + v.length, a + v.length); ED.input(); meChip(); }
+$('edMe').onclick = () => {
+  const o = meVals(), k = $('edMe').dataset.v; if (k) return putText(o[k]); const f = ED.f, it = ED.it, w = ED.w, back = fn => { if (!V) return; if (!ED.on) { if (f) ED.field(f, w); else if (it && V.items.includes(it)) ED.item(it); else return; } fn && fn(); ED.follow(); };
+  if (!meCount()) return meSheet(() => back()); let v = null; const l = openSheet({ title: 'بياناتي', html: `<div class="grp">${ME.filter(x => o[x[0]]).map(x => `<button class="row setl" data-k="${x[0]}"><span class="mn"><span class="nm" dir="auto">${esc(o[x[0]])}</span><small>${x[1]}</small></span></button>`).join('')}</div>`, foot: '<button class="btn ghost" data-ed>تعديل بياناتي</button>', onClose: () => { if (v) back(() => putText(v)); } });
+  l.el.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { v = o[b.dataset.k]; l.fast = true; Nav.close(l); } else if (e.target.closest('[data-ed]')) l.go(() => meSheet(() => back())); });
+};
+function meSheet(then) {
+  const o = meVals(); let ok = false; const l = openSheet({ title: 'بياناتي', html: `<p class="note" style="padding-top:0">اكتب ما تحتاجه فقط. تبقى في هذا الجهاز، وتُكتب في النماذج بضغطة واحدة.</p>${ME.map(k => `<label class="lab" for="me_${k[0]}">${k[1]}</label><input class="inp" id="me_${k[0]}" data-k="${k[0]}" dir="auto" inputmode="${k[2]}" autocomplete="off" enterkeyhint="next" maxlength="300" value="${esc(o[k[0]] || '')}" ${k[0] === 'birth' ? 'placeholder="1990/01/31"' : ''}>`).join('')}`, foot: '<button class="btn" data-ok>حفظ</button>', onClose: () => { if (ok && then) then(); } });
+  const I = [...l.el.querySelectorAll('[data-k]')]; I.forEach((x, i) => x.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); I[i + 1] ? I[i + 1].focus() : x.blur(); } }));
+  l.q('[data-ok]').onclick = () => { const n = {}; I.forEach(x => { const v = x.value.trim(); if (v) n[x.dataset.k] = v; }); LS.set('me', n); ok = meCount() > 0; if (tab === 'settings') drawSettings(); toast('حُفظت بياناتك'); Nav.close(l); };
+}
+
+/* ===== مسح الأوراق بالكاميرا ===== */
+const Scan = {
+  /* زوايا الورقة: نجرّب عدة فواصل بين الورقة وما حولها، ونأخذ أفضل شكل رباعي */
+  find(cv) {
+    const k = 260 / Math.max(cv.width, cv.height), W = Math.max(16, Math.round(cv.width * k)), H = Math.max(16, Math.round(cv.height * k)), c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); g.filter = 'blur(1px)'; g.drawImage(cv, 0, 0, W, H); const d = g.getImageData(0, 0, W, H).data, n = W * H, lum = new Float32Array(n), dist = new Float32Array(n);
+    const ed = [[], [], []]; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (x < 4 || y < 4 || x >= W - 4 || y >= H - 4) for (let q = 0; q < 3; q++) ed[q].push(d[(y * W + x) * 4 + q]); const bg = ed.map(a => a.sort((p, q) => p - q)[a.length >> 1]);
+    for (let i = 0; i < n; i++) { const r = d[i * 4], G = d[i * 4 + 1], b = d[i * 4 + 2], mx = Math.max(r, G, b), mn = Math.min(r, G, b); lum[i] = Math.max(0, .3 * r + .59 * G + .11 * b - (mx - mn) * .5); dist[i] = Math.min(255, Math.hypot(r - bg[0], G - bg[1], b - bg[2])); }
+    let best = null; const go = (a, t) => { const r = this.quad(a, t, W, H); if (r && (!best || r.s > best.s)) best = r; };
+    [lum, dist].forEach(a => { const o = this.otsu(a); [-30, -15, 0, 15, 30].forEach(v => go(a, o + v)); });
+    /* لون الورقة مقابل لون الطاولة، بغض النظر عن الظل */
+    const chr = new Float32Array(n), bs = bg[0] + bg[1] + bg[2] + 1; for (let i = 0; i < n; i++) { const s = d[i * 4] + d[i * 4 + 1] + d[i * 4 + 2] + 1; chr[i] = Math.min(255, Math.hypot(d[i * 4] / s - bg[0] / bs, d[i * 4 + 1] / s - bg[1] / bs, d[i * 4 + 2] / s - bg[2] / bs) * 2600); } const oc = this.otsu(chr); [-12, 0, 12].forEach(v => go(chr, oc + v));
+    /* الطاولة تنتشر من أطراف الصورة عبر التدرج الناعم، وتقف عند حافة الورقة */
+    [2.5, 4, 6, 9, 14].forEach(t => { const m = new Float32Array(n).fill(255), st = new Int32Array(n); let e = 0; const put = i => { if (m[i]) { m[i] = 0; st[e++] = i; } }, near = (i, j) => { const a = i * 4, b = j * 4; return Math.max(Math.abs(d[a] - d[b]), Math.abs(d[a + 1] - d[b + 1]), Math.abs(d[a + 2] - d[b + 2])) <= t; }; for (let x = 0; x < W; x++) { put(x); put(n - 1 - x); } for (let y = 0; y < H; y++) { put(y * W); put(y * W + W - 1); } for (let s = 0; s < e; s++) { const p = st[s], x = p % W; if (x && near(p, p - 1)) put(p - 1); if (x < W - 1 && near(p, p + 1)) put(p + 1); if (p >= W && near(p, p - W)) put(p - W); if (p < n - W && near(p, p + W)) put(p + W); } go(m, 128); });
+    const q = best && best.s > .12 ? best.q.map(p => ({ x: Math.max(0, Math.min(1, p[0] / W)), y: Math.max(0, Math.min(1, p[1] / H)) })) : null; if (!q) return null; const cx = q.reduce((s, p) => s + p.x, 0) / 4, cy = q.reduce((s, p) => s + p.y, 0) / 4; /* للداخل قليلاً حتى لا تظهر حافة الطاولة */ return this.order(q.map(p => ({ x: cx + (p.x - cx) * .968, y: cy + (p.y - cy) * .968 })));
+  },
+  otsu(a) { const h = new Float64Array(256); for (let i = 0; i < a.length; i++) h[a[i] | 0]++; let sum = 0; for (let i = 0; i < 256; i++) sum += i * h[i]; let wB = 0, sB = 0, m = 0, t = 127; for (let i = 0; i < 256; i++) { wB += h[i]; if (!wB) continue; const wF = a.length - wB; if (!wF) break; sB += i * h[i]; const v = wB * wF * (sB / wB - (sum - sB) / wF) ** 2; if (v > m) { m = v; t = i; } } return t; },
+  /* أكبر كتلة فوق الحد، ثم أقرب شكل رباعي لها */
+  quad(a, t, W, H) {
+    const n = W * H, seen = new Uint8Array(n), st = new Int32Array(n); let big = null; for (let i = 0; i < n; i++) { if (seen[i] || a[i] < t) continue; let s = 0, e = 0; st[e++] = i; seen[i] = 1; while (s < e) { const p = st[s++], x = p % W; if (x && !seen[p - 1] && a[p - 1] >= t) { seen[p - 1] = 1; st[e++] = p - 1; } if (x < W - 1 && !seen[p + 1] && a[p + 1] >= t) { seen[p + 1] = 1; st[e++] = p + 1; } if (p >= W && !seen[p - W] && a[p - W] >= t) { seen[p - W] = 1; st[e++] = p - W; } if (p < n - W && !seen[p + W] && a[p + W] >= t) { seen[p + W] = 1; st[e++] = p + W; } } if (!big || e > big.length) big = st.slice(0, e); }
+    if (!big || big.length < n * .1) return null; const lo = new Int32Array(H).fill(1e9), hi = new Int32Array(H).fill(-1); big.forEach(p => { const y = (p / W) | 0, x = p % W; if (x < lo[y]) lo[y] = x; if (x > hi[y]) hi[y] = x; });
+    const P = []; for (let y = 0; y < H; y++) if (hi[y] >= 0) { P.push([lo[y], y], [hi[y] + 1, y], [lo[y], y + 1], [hi[y] + 1, y + 1]); } P.sort((p, q) => p[0] - q[0] || p[1] - q[1]); const cr = (o, p, q) => (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]), half = L => { const h = []; L.forEach(p => { while (h.length > 1 && cr(h[h.length - 2], h[h.length - 1], p) <= 0) h.pop(); h.push(p); }); h.pop(); return h; };
+    let h = [...half(P), ...half(P.slice().reverse())]; const area = L => Math.abs(L.reduce((s, p, i) => { const q = L[(i + 1) % L.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2, A = area(h); if (h.length < 4) return null;
+    /* نزيل الضلع الذي يضيف امتداد جاريه أقل مساحة، حتى تبقى أربعة أضلاع */
+    const meet = (a1, a2, b1, b2) => { const d1 = [a2[0] - a1[0], a2[1] - a1[1]], d2 = [b2[0] - b1[0], b2[1] - b1[1]], z = d1[0] * d2[1] - d1[1] * d2[0]; if (Math.abs(z) < 1e-6) return null; const u = ((b1[0] - a1[0]) * d2[1] - (b1[1] - a1[1]) * d2[0]) / z; return u >= 1 ? [a1[0] + d1[0] * u, a1[1] + d1[1] * u] : null; };
+    while (h.length > 4) { let bi = -1, bv = 1e18, bp = null; const m = h.length; for (let i = 0; i < m; i++) { const p0 = h[(i + m - 1) % m], p1 = h[i], p2 = h[(i + 1) % m], p3 = h[(i + 2) % m], x = meet(p0, p1, p3, p2); if (!x) continue; const v = area([p1, x, p2]); if (v < bv) { bv = v; bi = i; bp = x; } } if (bi < 0) return null; const j = (bi + 1) % h.length; h[bi] = bp; h.splice(j, 1); }
+    const Q = area(h), f = big.length / Q, out = h.filter(p => p[0] < -W * .06 || p[1] < -H * .06 || p[0] > W * 1.06 || p[1] > H * 1.06).length; if (out || f < .72 || A / Q < .9) return null; const full = Q / n, edge = h.filter(p => p[0] < 2 || p[1] < 2 || p[0] > W - 2 || p[1] > H - 2).length; return { q: h, s: (full > .97 ? .3 : full) * f * f * f * [1, .8, .45, .3, .3][edge] };
+  },
+  /* الترتيب: أعلى اليسار، أعلى اليمين، أسفل اليمين، أسفل اليسار */
+  order(q) { const c = { x: q.reduce((s, p) => s + p.x, 0) / 4, y: q.reduce((s, p) => s + p.y, 0) / 4 }, L = q.slice().sort((a, b) => Math.atan2(a.y - c.y, a.x - c.x) - Math.atan2(b.y - c.y, b.x - c.x)); let k = 0, m = 1e9; L.forEach((p, i) => { if (p.x + p.y < m) { m = p.x + p.y; k = i; } }); return [...L.slice(k), ...L.slice(0, k)]; },
+  /* تعديل الميل: كل نقطة في الورقة المستوية تأخذ لونها من مكانها في الصورة */
+  warp(cv, q, card, max) {
+    const W = cv.width, H = cv.height, P = q.map(p => [p.x * W, p.y * H]), len = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]); let w = Math.max(len(P[0], P[1]), len(P[3], P[2])), h = Math.max(len(P[0], P[3]), len(P[1], P[2])); const r = h / w, snap = card ? [54 / 85.6, 85.6 / 54] : [Math.SQRT2, Math.SQRT1_2], s = snap.sort((a, b) => Math.abs(Math.log(a / r)) - Math.abs(Math.log(b / r)))[0]; if (card || Math.abs(Math.log(s / r)) < .16) { if (h / w < s) h = w * s; else w = h / s; }
+    const k = Math.min(1.3, max / Math.max(w, h)); w = Math.max(8, Math.round(w * k)); h = Math.max(8, Math.round(h * k));
+    const [p0, p1, p2, p3] = P, dx1 = p1[0] - p2[0], dx2 = p3[0] - p2[0], sx = p0[0] - p1[0] + p2[0] - p3[0], dy1 = p1[1] - p2[1], dy2 = p3[1] - p2[1], sy = p0[1] - p1[1] + p2[1] - p3[1], z = dx1 * dy2 - dx2 * dy1, G = (sx * dy2 - dx2 * sy) / z, K = (dx1 * sy - sx * dy1) / z, a = p1[0] - p0[0] + G * p1[0], b = p3[0] - p0[0] + K * p3[0], d = p1[1] - p0[1] + G * p1[1], e = p3[1] - p0[1] + K * p3[1];
+    const S = cv.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, W, H).data, o = document.createElement('canvas'); o.width = w; o.height = h; const g = o.getContext('2d'), im = g.createImageData(w, h), D = im.data; let t = 0;
+    for (let y = 0; y < h; y++) { const v = (y + .5) / h; for (let x = 0; x < w; x++, t += 4) { const u = (x + .5) / w, m = G * u + K * v + 1; let X = (a * u + b * v + p0[0]) / m - .5, Y = (d * u + e * v + p0[1]) / m - .5; X = X < 0 ? 0 : X > W - 1.001 ? W - 1.001 : X; Y = Y < 0 ? 0 : Y > H - 1.001 ? H - 1.001 : Y; const xi = X | 0, yi = Y | 0, fx = X - xi, fy = Y - yi, i = (yi * W + xi) * 4, j = i + W * 4; for (let c = 0; c < 3; c++) D[t + c] = (S[i + c] * (1 - fx) + S[i + 4 + c] * fx) * (1 - fy) + (S[j + c] * (1 - fx) + S[j + 4 + c] * fx) * fy; D[t + 3] = 255; } }
+    g.putImageData(im, 0, 0); return o;
+  },
+  /* إزالة الظل: إضاءة الورقة حول كل نقطة تُقدّر ثم تُعوّض. mode: clean أو gray أو orig */
+  light(cv, mode) {
+    if (mode === 'orig') return cv; const W = cv.width, H = cv.height, g = cv.getContext('2d', { willReadFrequently: true }), im = g.getImageData(0, 0, W, H), D = im.data, B = Math.max(10, Math.round(Math.max(W, H) / 42)), bw = Math.ceil(W / B), bh = Math.ceil(H / B), st = Math.max(1, B >> 3), sm = document.createElement('canvas'); sm.width = bw; sm.height = bh; let map = [0, 1, 2].map(() => new Float32Array(bw * bh));
+    for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) for (let c = 0; c < 3; c++) { const v = []; for (let j = y * B; j < Math.min(H, y * B + B); j += st) for (let i = x * B; i < Math.min(W, x * B + B); i += st) v.push(D[(j * W + i) * 4 + c]); v.sort((a, b) => a - b); map[c][y * bw + x] = v[(v.length * .85) | 0]; }
+    map = map.map(a => { for (let n = 0; n < 2; n++) { const o = new Float32Array(a.length); for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) { const v = []; for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const X = x + i, Y = y + j; if (X >= 0 && Y >= 0 && X < bw && Y < bh) v.push(a[Y * bw + X]); } v.sort((p, q) => p - q); o[y * bw + x] = v[(v.length * (n ? .5 : .75)) | 0]; } a = o; } return a; });
+    const sg = sm.getContext('2d'), si = sg.createImageData(bw, bh); for (let i = 0; i < bw * bh; i++) { for (let c = 0; c < 3; c++) si.data[i * 4 + c] = Math.max(40, map[c][i]); si.data[i * 4 + 3] = 255; } sg.putImageData(si, 0, 0); const b = document.createElement('canvas'); b.width = W; b.height = H; const q = b.getContext('2d', { willReadFrequently: true }); q.imageSmoothingEnabled = true; q.imageSmoothingQuality = 'high'; const pw = bw * B, ph = bh * B; q.drawImage(sm, 0, 0, pw, ph); const E = q.getImageData(0, 0, W, H).data;
+    const lut = new Uint8ClampedArray(1024), lo = mode === 'gray' ? .22 : .12, hi = .9; for (let i = 0; i < 1024; i++) { const v = Math.max(0, Math.min(1, (i / 800 - lo) / (hi - lo))); lut[i] = 255 * (mode === 'gray' ? v * v * (3 - 2 * v) : Math.pow(v, 1.12)); }
+    for (let i = 0; i < D.length; i += 4) { const r = D[i] / E[i] * 800, G = D[i + 1] / E[i + 1] * 800, l = D[i + 2] / E[i + 2] * 800; if (mode === 'gray') D[i] = D[i + 1] = D[i + 2] = lut[Math.min(1023, .3 * r + .59 * G + .11 * l) | 0]; else { D[i] = lut[Math.min(1023, r) | 0]; D[i + 1] = lut[Math.min(1023, G) | 0]; D[i + 2] = lut[Math.min(1023, l) | 0]; } }
+    g.putImageData(im, 0, 0); freeCv(b); freeCv(sm); return cv;
+  },
+  turn(cv, r) { r = ((r % 360) + 360) % 360; if (!r) return cv; const s = r % 180, o = document.createElement('canvas'); o.width = s ? cv.height : cv.width; o.height = s ? cv.width : cv.height; const g = o.getContext('2d'); g.translate(o.width / 2, o.height / 2); g.rotate(r * Math.PI / 180); g.drawImage(cv, -cv.width / 2, -cv.height / 2); freeCv(cv); return o; }
+};
+let SC = null;
+const FILT = [['clean', 'نظيفة'], ['gray', 'أبيض وأسود'], ['orig', 'الأصلية']], srcSheet = (title, go) => { const l = openSheet({ title, html: `<div class="grp"><button class="row setl" data-k="pickCam">${ic('scan')}<span class="mn"><span class="nm">تصوير بالكاميرا</span></span>${ic('go', 'go')}</button><button class="row setl" data-k="pickImg">${ic('image')}<span class="mn"><span class="nm">من الصور</span></span>${ic('go', 'go')}</button></div>` }); l.el.addEventListener('click', async e => { const b = e.target.closest('[data-k]'); if (!b) return; const f = await chooseFiles(b.dataset.k, b.dataset.k === 'pickImg'); if (f.length) l.go(() => go(f)); }); };
+function toolScan() {
+  const l = openSheet({ title: 'مسح بالكاميرا', html: `<div class="grp"><button class="row setl" data-k="doc">${ic('scan')}<span class="mn"><span class="nm">ورقة أو أكثر</span><small>يُعدَّل الميل ويُزال الظل، وتُجمع في ملف واحد</small></span>${ic('go', 'go')}</button><button class="row setl" data-k="card">${ic('card')}<span class="mn"><span class="nm">بطاقة من الوجهين</span><small>الوجهان في صفحة <bdi>A4</bdi> واحدة</small></span>${ic('go', 'go')}</button></div>` });
+  l.el.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) l.go(() => srcSheet(b.dataset.k === 'card' ? 'الوجه الأول' : 'مسح ورقة', f => scanStart(b.dataset.k, f))); });
+}
+function scanStart(mode, fs) {
+  if (SC) return; const me = SC = { mode, L: [], filt: mode === 'card' ? 'orig' : LS.get('scan', 'clean'), big: LS.get('cardBig', false), edit: null };
+  me.layer = openFull($('scanV'), { guard: () => SC === me && !me.done && me.L.length > 0, ask: async () => { if (await ask('الخروج بدون حفظ؟', 'ستضيع الصور التي مسحتها.', [['البقاء', null], ['الخروج بدون حفظ', true, 'danger']])) Nav.close(me.layer); }, onClose: () => { SC = null; $('scB').innerHTML = ''; } }); scanList(); scanAdd(fs);
+}
+async function scanAdd(fs) {
+  const me = SC; let bad = 0; const New = []; if (me.mode === 'card') fs = fs.slice(0, 2 - me.L.length);
+  await busy(fs.length > 1 ? 'جارٍ تجهيز الصور…' : 'جارٍ تجهيز الصورة…', async say => { let n = 0; for (const f of fs) { if (fs.length > 1) say(++n + ' من ' + fs.length); try { const c = await imgCanvas(f, 2600), q = Scan.find(c), x = { k: uid(), auto: !!q, q: q || [{ x: .04, y: .04 }, { x: .96, y: .04 }, { x: .96, y: .96 }, { x: .04, y: .96 }], rot: 0, src: await cvBlob(c, 'image/jpeg', .92) }; freeCv(c); if (SC !== me) return; me.L.push(x); New.push(x); if (fs.length > 1) await scanMake(x); await wait(0); } catch (e) { console.warn('scan', e); bad++; } } });
+  if (SC !== me) return; if (bad) await tell('تعذّر فتح الصورة', 'تأكد أن الملف صورة ثم حاول مرة أخرى.'); if (!me.L.length) { me.done = true; return Nav.close(me.layer); } scanList(); if (New.length === 1) scanEdit(New[0]);
+}
+async function scanMake(x) { const me = SC, c = await imgCanvas(x.src, 2600); let o = Scan.warp(c, x.q, me.mode === 'card', me.mode === 'card' ? 1500 : 2200); freeCv(c); o = Scan.turn(Scan.light(o, me.filt), x.rot); const b = await cvBlob(o, 'image/jpeg', .84), k = 300 / Math.max(o.width, o.height), t = document.createElement('canvas'); t.width = Math.max(1, o.width * k); t.height = Math.max(1, o.height * k); t.getContext('2d').drawImage(o, 0, 0, t.width, t.height); x.out = { type: 'image/jpeg', bytes: await blobBytes(b), w: o.width, h: o.height }; x.thumb = t.toDataURL('image/jpeg', .75); freeCv(t); freeCv(o); }
+function scanList() {
+  const me = SC, n = me.L.length, card = me.mode === 'card'; me.edit = null; $('scT').textContent = card ? 'بطاقة من الوجهين' : 'مسح ورقة'; $('scOk').textContent = 'إنشاء PDF'; $('scOk').disabled = !n || (card && n < 2); $('scOk').onclick = scanSave;
+  $('scB').innerHTML = `<div class="lab" style="padding-top:16px">شكل الورقة</div><div class="seg">${FILT.map(f => `<button data-fl="${f[0]}" class="${me.filt === f[0] ? 'on' : ''}">${f[1]}</button>`).join('')}</div>${card ? `<div class="lab">الحجم في الورقة</div><div class="seg"><button data-bg="0" class="${me.big ? '' : 'on'}">الحجم الحقيقي</button><button data-bg="1" class="${me.big ? 'on' : ''}">مكبّرة</button></div>` : ''}<p class="note">${card && n < 2 ? 'صوّر الوجه الثاني من البطاقة.' : 'اضغط الصورة لتعديل زواياها أو تدويرها أو حذفها.' + (n > 1 && !card ? ' ثبّت إصبعك على ' + ic('grip', 'sm') + ' ثم اسحب للترتيب.' : '')}</p><div class="grid" id="scG">${me.L.map((x, i) => `<div class="pc" data-k="${x.k}" role="button" tabindex="0" aria-label="${card ? 'الوجه' : 'الصفحة'} ${i + 1}"><div class="pv">${x.thumb ? `<img src="${x.thumb}" alt="">` : '<span class="spin" style="margin:0"></span>'}</div><div class="ft"><span style="width:24px"></span><bdi>${i + 1}</bdi>${n > 1 ? `<span class="hnd" aria-label="سحب">${ic('grip')}</span>` : '<span style="width:24px"></span>'}</div></div>`).join('')}</div>${card && n >= 2 ? '' : `<button class="btn ghost" data-add>${ic('plus')}${card ? 'الوجه الثاني' : 'صفحة أخرى'}</button>`}`;
+  if (n > 1) swapSort($('scG'), '.pc', $('scS'), (from, to) => { const L = me.L, x = L[from]; if (to.swap !== undefined) { L[from] = L[to.swap]; L[to.swap] = x; } else { L.splice(from, 1); L.splice(to.gap > from ? to.gap - 1 : to.gap, 0, x); } scanList(); });
+}
+$('scB').addEventListener('click', async e => {
+  const me = SC; if (!me || me.edit || sorting) return; const b = e.target.closest('button'), c = e.target.closest('.pc');
+  if (c && !e.target.closest('.hnd')) return scanEdit(me.L.find(x => x.k === c.dataset.k)); if (!b) return;
+  if (b.dataset.fl) { me.filt = b.dataset.fl; if (me.mode !== 'card') LS.set('scan', me.filt); await busy('جارٍ تطبيق الشكل…', async say => { let n = 0; for (const x of me.L) { if (me.L.length > 1) say(++n + ' من ' + me.L.length); await scanMake(x); await wait(0); } }); return SC === me && scanList(); }
+  if (b.dataset.bg) { me.big = b.dataset.bg === '1'; LS.set('cardBig', me.big); return scanList(); }
+  if ('add' in b.dataset) srcSheet(me.mode === 'card' ? 'الوجه الثاني' : 'صفحة أخرى', scanAdd);
+});
+/* تعديل الزوايا، مع عدسة مكبّرة أثناء السحب */
+async function scanEdit(x) {
+  const me = SC; if (!x || me.edit) return; me.edit = x; const cv = await imgCanvas(x.src, 1300); if (SC !== me || me.edit !== x) return; let ok = false; const q0 = JSON.stringify([x.q, x.rot]);
+  const sub = Nav.push({ close() { freeCv(cv); if (SC !== me) return; if (!ok) [x.q, x.rot] = JSON.parse(q0); me.edit = null; if (!me.L.includes(x) || (!x.out && !ok)) { me.L = me.L.filter(y => y !== x); if (!me.L.length) { me.done = true; setTimeout(() => Nav.close(me.layer), 0); return; } } scanList(); } });
+  $('scT').textContent = 'تحديد الزوايا'; $('scOk').textContent = 'اعتماد'; $('scOk').disabled = false; $('scS').scrollTop = 0; $('scB').innerHTML = `<p class="note" style="padding-bottom:0">${x.auto ? 'حُددت الزوايا تلقائياً. اسحب أي زاوية لتعديلها.' : 'ضع كل دائرة على زاوية من زوايا ' + (me.mode === 'card' ? 'البطاقة.' : 'الورقة.')}</p><div class="quad" id="qd"><svg></svg></div><div class="two"><button class="btn ghost" data-r>${ic('rot')}تدوير</button><button class="btn ghost" data-f>كل الصورة</button><button class="btn ghost" data-d>${ic('trash')}حذف</button></div>`;
+  const box = $('qd'), svg = box.querySelector('svg'); cv.className = 'q'; box.prepend(cv); const spin = () => { box.style.transform = x.rot ? `rotate(${x.rot}deg)` + (x.rot % 180 ? ` scale(${Math.min(1, box.clientWidth / cv.clientHeight, cv.clientHeight / cv.clientWidth)})` : '') : ''; };
+  const put = i => { const w = box.clientWidth, h = box.clientHeight, P = x.q.map(p => [p.x * w, p.y * h]); svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.innerHTML = `<path d="M0 0H${w}V${h}H0ZM${P.map(p => p.join(' ')).join('L')}Z" fill="rgba(0,0,0,.45)" fill-rule="evenodd"/><path d="M${P.map(p => p.join(' ')).join('L')}Z" fill="none" stroke="#FF9D1C" stroke-width="2.5"/>` + P.map((p, k) => `<circle cx="${p[0]}" cy="${p[1]}" r="${k === i ? 17 : 13}" fill="#FF9D1C" fill-opacity="${k === i ? .35 : 1}" stroke="#fff" stroke-width="3"/>`).join(''); }; put(-1); spin(); let g = null, lp = null;
+  box.addEventListener('touchmove', e => { if (e.cancelable) e.preventDefault(); }, { passive: false }); const loc = e => { const r = box.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, a = -x.rot * Math.PI / 180, k = (x.rot % 180 ? r.height : r.width) / box.clientWidth, dx = (e.clientX - cx) / k, dy = (e.clientY - cy) / k; return { x: (dx * Math.cos(a) - dy * Math.sin(a)) / box.clientWidth + .5, y: (dx * Math.sin(a) + dy * Math.cos(a)) / box.clientHeight + .5 }; };
+  box.onpointerdown = e => { if (g) return; e.preventDefault(); const p = loc(e), w = box.clientWidth, h = box.clientHeight; let i = 0, m = 1e9; x.q.forEach((q, k) => { const d = Math.hypot((q.x - p.x) * w, (q.y - p.y) * h); if (d < m) { m = d; i = k; } }); if (m > 90) return; try { box.setPointerCapture(e.pointerId); } catch (z) {} g = { id: e.pointerId, i, p, q: { ...x.q[i] } }; lp = document.createElement('canvas'); lp.className = 'loupe'; lp.width = lp.height = 224; box.append(lp); lens(); put(i); };
+  const lens = () => { const q = x.q[g.i], c = lp.getContext('2d'), s = 70 * cv.width / box.clientWidth, X = q.x * cv.width, Y = q.y * cv.height; c.fillStyle = '#222'; c.fillRect(0, 0, 224, 224); c.drawImage(cv, X - s / 2, Y - s / 2, s, s, 0, 0, 224, 224); c.strokeStyle = '#FF9D1C'; c.lineWidth = 3; c.beginPath(); c.moveTo(112, 60); c.lineTo(112, 164); c.moveTo(60, 112); c.lineTo(164, 112); c.stroke(); lp.style[q.x > .5 ? 'left' : 'right'] = '6px'; lp.style[q.x > .5 ? 'right' : 'left'] = ''; };
+  box.onpointermove = e => { if (!g || e.pointerId !== g.id) return; const p = loc(e), c = v => Math.max(0, Math.min(1, v)); x.q[g.i] = { x: c(g.q.x + p.x - g.p.x), y: c(g.q.y + p.y - g.p.y) }; put(g.i); lens(); };
+  box.onpointerup = box.onpointercancel = box.onlostpointercapture = e => { if (!g || e.pointerId !== g.id) return; g = null; lp.remove(); put(-1); };
+  $('scB').querySelector('[data-r]').onclick = () => { x.rot = (x.rot + 90) % 360; spin(); }; $('scB').querySelector('[data-f]').onclick = () => { x.q = [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }, { x: 0, y: 1 }]; put(-1); };
+  $('scB').querySelector('[data-d]').onclick = () => { me.L = me.L.filter(y => y !== x); Nav.close(sub); };
+  $('scOk').onclick = async () => { const c = x.q, cross = [0, 1, 2, 3].map(i => { const a = c[i], b = c[(i + 1) % 4], d = c[(i + 2) % 4]; return Math.sign((b.x - a.x) * (d.y - b.y) - (b.y - a.y) * (d.x - b.x)); }); if (new Set(cross).size > 1 || cross[0] <= 0) return tell('الزوايا متداخلة', 'ضع كل دائرة على زاوية واحدة، بدون أن تتقاطع الخطوط.'); $('scOk').disabled = true; try { await busy('جارٍ تعديل الميل والظل…', () => scanMake(x)); } catch (z) { console.warn('warp', z); return tell('لم تكتمل العملية', errText(z)); } ok = true; Nav.close(sub); };
+}
+async function scanSave() {
+  const me = SC; if (!me || me.edit) return; try {
+    const m = await busy('جارٍ إنشاء الملف…', async () => { await loadCore(); for (const x of me.L) if (!x.out) await scanMake(x); let parts = me.L.map(x => ({ img: x.out }));
+      if (me.mode === 'card') { const W = 2480, H = 3508, c = document.createElement('canvas'), k = 300 / 25.4 * (me.big ? 1.7 : 1); c.width = W; c.height = H; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); const im = []; for (const x of me.L) im.push(await imgCanvas(new Blob([x.out.bytes], { type: 'image/jpeg' }), 1500)); const S = im.map(i => i.width >= i.height ? [85.6 * k, 54 * k] : [54 * k, 85.6 * k]), gap = 120, tot = S[0][1] + S[1][1] + gap; let y = me.big ? (H - tot) / 2 : Math.max(200, (H - tot) / 3); im.forEach((i, n) => { g.drawImage(i, (W - S[n][0]) / 2, y, S[n][0], S[n][1]); y += S[n][1] + gap; freeCv(i); }); parts = [{ img: { type: 'image/jpeg', bytes: await blobBytes(await cvBlob(c, 'image/jpeg', .88)), w: W, h: H } }]; freeCv(c); }
+      return saveNew((me.mode === 'card' ? 'بطاقة ' : 'مسح ') + isoDay(new Date()), await Core.merge(parts, { page: 'a4' })); });
+    me.done = true; await Nav.close(me.layer); await openFile(m.id); toast('حُفظ الملف في «ملفاتي»', me.mode === 'card' ? 'علامة مائية' : '', () => { if (V) wmSheet(); });
+  } catch (e) { console.warn('scan save', e); tell('لم يكتمل إنشاء الملف', errText(e)); }
 }
 
 /* ===== التشغيل ===== */
