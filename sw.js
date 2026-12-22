@@ -1,11 +1,13 @@
 // PDF+ (pdfplus) - Service Worker
 // ارفع رقم الكاش مع كل تحديث، ومعه APP_BUILD في index.html (نفس الرقم)
-const CACHE_NAME = 'pdfplus-v1';
+const CACHE_NAME = 'pdfplus-v2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 // المكتبات والخط: نسخ ثابتة تُنقل من الكاش السابق بدل تنزيلها مع كل تحديث.
 // إذا تغيّرت نسخة ملف، غيّر رقم LIB_CACHE حتى يُنزّل من جديد
-const LIB_CACHE = 'pdfplus-lib-1';
-const LIBS = ['pdf.min.mjs', 'pdf.worker.min.mjs', 'pdf-lib.min.js', 'fontkit.umd.min.js', 'NotoSansArabic-Regular.ttf', 'jbig2.wasm', 'openjpeg.wasm', 'qcms_bg.wasm'].map((f) => './lib/' + f);
+const LIB_CACHE = 'pdfplus-lib-2';
+const LIBS = ['pdf.min.mjs', 'pdf.worker.min.mjs', 'pdf-lib.min.js', 'fontkit.umd.min.js', 'NotoSansArabic-Regular.ttf', 'NotoNaskhArabic-Regular.ttf', 'FoxitDingbats.pfb', 'FoxitSymbol.pfb', 'jbig2.wasm', 'openjpeg.wasm', 'qcms_bg.wasm'].map((f) => './lib/' + f);
+// ملف وصل من قائمة «مشاركة» في أندرويد، ينتظر حتى يفتحه التطبيق
+const SHARE_CACHE = 'pdfplus-share';
 const addLib = (c, u) => c.match(u).then((hit) => hit || c.add(new Request(u, { cache: 'no-cache' })));
 
 self.addEventListener('install', (e) => {
@@ -20,13 +22,24 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('pdfplus-') && k !== CACHE_NAME && k !== LIB_CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('pdfplus-') && k !== CACHE_NAME && k !== LIB_CACHE && k !== SHARE_CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
+async function takeShare(req) {
+  try {
+    const L = (await req.formData()).getAll('pdf').filter((f) => f && f.size);
+    await caches.delete(SHARE_CACHE);
+    const c = await caches.open(SHARE_CACHE);
+    await Promise.all(L.map((f, i) => c.put('./shared/' + i, new Response(f, { headers: { 'content-type': 'application/pdf', 'x-name': encodeURIComponent(f.name || '') } }))));
+  } catch (err) {}
+  return Response.redirect('./?shared=1', 303);
+}
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
+  if (req.method === 'POST' && req.url === new URL('./share', self.location.href).href) { e.respondWith(takeShare(req)); return; }
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
