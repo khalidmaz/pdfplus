@@ -926,9 +926,9 @@ const Core = (() => {
 })();
 
 'use strict';
-const APP_VERSION = '1.3';
+const APP_VERSION = '1.3.1';
 /* نفس رقم الكاش في sw.js */
-const APP_BUILD = 4;
+const APP_BUILD = 5;
 const APP_URL = 'https://khalidmaz.github.io/pdfplus/';
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1022,7 +1022,10 @@ function openSheet(o) {
   void el.offsetWidth; el.classList.add('on'); l.q('.pn').focus({ preventScroll: true }); fitSheets(); o.ready && o.ready(l); return l;
 }
 /* النافذة ترتفع فوق لوحة المفاتيح */
-function fitSheets() { const v = window.visualViewport; if (!v) return; document.querySelectorAll('.sheet').forEach(s => { const kb = window.innerHeight - v.height > 120 && v.scale < 1.1; s.style.top = kb ? v.offsetTop + 'px' : ''; s.style.bottom = kb ? 'auto' : ''; s.style.height = kb ? v.height + 'px' : ''; const p = s.querySelector('.pn'); if (p) p.style.maxHeight = kb ? v.height - 10 + 'px' : ''; }); }
+let fitH = 0;
+function fitSheets() { const v = window.visualViewport; if (!v) return; document.querySelectorAll('.sheet, #toolV').forEach(s => { const kb = window.innerHeight - v.height > 120 && v.scale < 1.1; s.style.top = kb ? v.offsetTop + 'px' : ''; s.style.bottom = kb ? 'auto' : ''; s.style.height = kb ? v.height + 'px' : ''; const p = s.querySelector('.pn'); if (p) p.style.maxHeight = kb ? v.height - 10 + 'px' : ''; });
+  if (Math.abs(v.height - fitH) > 60) { fitH = v.height; showFocus(); } }
+function showFocus() { const a = document.activeElement, s = a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.closest('.sheet .sb, #tvS'); if (!s || !window.visualViewport || window.innerHeight - visualViewport.height < 120) return; const r = a.getBoundingClientRect(), b = s.getBoundingClientRect(); if (r.top < b.top + 4 || Math.min(r.bottom, r.top + 90) > b.bottom - 4) s.scrollTop += r.top - b.top - Math.max(12, (b.height - Math.min(r.height, 90)) / 2); }
 /* buttons: [[نص, قيمة, نوع]] */
 function ask(title, msg, buttons) {
   return new Promise(res => { let val = null; const l = openSheet({ dlg: true, title, html: `<p>${msg}</p>`, foot: buttons.map((b, i) => `<button class="btn ${b[2] || ''}" data-i="${i}">${esc(b[0])}</button>`).join(''), onClose: () => res(val) });
@@ -1145,7 +1148,7 @@ $('tabs').innerHTML = TABS.map(t => `<button data-tab="${t[0]}">${ic(t[1])}<span
 $('tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) setTab(b.dataset.tab); };
 function showTab(t) { tab = t; document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + t)); document.querySelectorAll('#tabs button').forEach(b => { b.classList.toggle('on', b.dataset.tab === t); b.setAttribute('aria-current', b.dataset.tab === t ? 'page' : 'false'); }); window.scrollTo(0, 0); if (t === 'settings') drawSettings(); }
 function setTab(t) { if (t === tab) return window.scrollTo(0, 0); if (t === 'home') return tabL ? Nav.close(tabL) : showTab('home'); if (!tabL) tabL = Nav.push({ close() { tabL = null; showTab('home'); } }); showTab(t); }
-document.addEventListener('focusin', e => { if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName) && !/checkbox|range|file/.test(e.target.type) && TOUCH) document.body.classList.add('typing'); });
+document.addEventListener('focusin', e => { if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName) && !/checkbox|range|file/.test(e.target.type) && TOUCH) document.body.classList.add('typing'); setTimeout(showFocus, 60); setTimeout(showFocus, 400); });
 document.addEventListener('focusout', () => document.body.classList.remove('typing'));
 
 /* ===== الأدوات ===== */
