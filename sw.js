@@ -1,0 +1,57 @@
+// PDF+ (pdfplus) - Service Worker
+// ارفع رقم الكاش مع كل تحديث، ومعه APP_BUILD في index.html (نفس الرقم)
+const CACHE_NAME = 'pdfplus-v1';
+const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+// المكتبات والخط: نسخ ثابتة تُنقل من الكاش السابق بدل تنزيلها مع كل تحديث.
+// إذا تغيّرت نسخة ملف، غيّر رقم LIB_CACHE حتى يُنزّل من جديد
+const LIB_CACHE = 'pdfplus-lib-1';
+const LIBS = ['pdf.min.mjs', 'pdf.worker.min.mjs', 'pdf-lib.min.js', 'fontkit.umd.min.js', 'NotoSansArabic-Regular.ttf', 'jbig2.wasm', 'openjpeg.wasm', 'qcms_bg.wasm'].map((f) => './lib/' + f);
+const addLib = (c, u) => c.match(u).then((hit) => hit || c.add(new Request(u, { cache: 'no-cache' })));
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(
+    caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: 'no-cache' }))))
+      // تعذّر تنزيل مكتبة لا يوقف التثبيت، وتُحفظ عند أول استخدام
+      .then(() => caches.open(LIB_CACHE)).then((c) => Promise.all(LIBS.map((u) => addLib(c, u).catch(() => {}))))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('pdfplus-') && k !== CACHE_NAME && k !== LIB_CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.searchParams.has('u')) return; // فحص الإصدار الجديد يذهب للشبكة دائماً
+
+  const lib = url.pathname.includes('/lib/');
+  // الصفحة: الشبكة أولاً ثم الكاش (حتى تصل التحديثات بسرعة)
+  if (req.mode === 'navigate' && !lib) {
+    e.respondWith(
+      fetch(req.url, { cache: 'no-cache' })
+        .then((res) => {
+          if (res.ok) { const copy = res.clone(); e.waitUntil(caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy))); }
+          return res;
+        })
+        .catch(() => caches.open(CACHE_NAME).then((c) => c.match('./index.html')))
+    );
+    return;
+  }
+
+  // باقي الملفات: الكاش أولاً
+  const name = lib ? LIB_CACHE : CACHE_NAME;
+  e.respondWith(
+    caches.open(name).then((c) => c.match(req, { ignoreSearch: lib }).then((hit) => hit || fetch(req).then((res) => {
+      if (res.ok) { const copy = res.clone(); e.waitUntil(c.put(req, copy)); }
+      return res;
+    })))
+  );
+});
