@@ -1,14 +1,17 @@
 // PDF+ (pdfplus) - Service Worker
 // ارفع رقم الكاش مع كل تحديث، ومعه APP_BUILD في index.html (نفس الرقم)
-const CACHE_NAME = 'pdfplus-v10';
+const CACHE_NAME = 'pdfplus-v11';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 // المكتبات والخط: نسخ ثابتة تُنقل من الكاش السابق بدل تنزيلها مع كل تحديث.
 // إذا تغيّرت نسخة ملف، غيّر رقم LIB_CACHE حتى يُنزّل من جديد
-const LIB_CACHE = 'pdfplus-lib-2';
+const LIB_CACHE = 'pdfplus-lib-3';
+// ما تغيّر فيها عن الكاش السابق يُنزّل، والباقي يُنقل منه
+const LIB_OLD = 'pdfplus-lib-2', LIB_NEW = ['./lib/pdf.worker.min.mjs'];
 const LIBS = ['pdf.min.mjs', 'pdf.worker.min.mjs', 'pdf-lib.min.js', 'fontkit.umd.min.js', 'NotoSansArabic-Regular.ttf', 'NotoNaskhArabic-Regular.ttf', 'FoxitDingbats.pfb', 'FoxitSymbol.pfb', 'jbig2.wasm', 'openjpeg.wasm', 'qcms_bg.wasm'].map((f) => './lib/' + f);
 // ملف وصل من قائمة «مشاركة» في أندرويد، ينتظر حتى يفتحه التطبيق
 const SHARE_CACHE = 'pdfplus-share';
-const addLib = (c, u) => c.match(u).then((hit) => hit || c.add(new Request(u, { cache: 'no-cache' })));
+const oldLib = (u) => (LIB_NEW.includes(u) ? Promise.resolve() : caches.has(LIB_OLD).then((y) => (y ? caches.open(LIB_OLD).then((o) => o.match(u)) : undefined)));
+const addLib = (c, u) => c.match(u).then((hit) => hit || oldLib(u).then((old) => (old ? c.put(u, old) : c.add(new Request(u, { cache: 'no-cache' })))));
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
