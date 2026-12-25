@@ -1,6 +1,6 @@
 // PDF+ (pdfplus) - Service Worker
 // ارفع رقم الكاش مع كل تحديث، ومعه APP_BUILD في index.html (نفس الرقم)
-const CACHE_NAME = 'pdfplus-v12';
+const CACHE_NAME = 'pdfplus-v13';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 // المكتبات والخط: نسخ ثابتة تُنقل من الكاش السابق بدل تنزيلها مع كل تحديث.
 // إذا تغيّرت نسخة ملف، غيّر رقم LIB_CACHE حتى يُنزّل من جديد
