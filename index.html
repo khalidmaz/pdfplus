@@ -49,7 +49,7 @@ h1,h2,h3,p{margin:0}.hide{display:none!important}
 .openbtn{margin-top:8px;width:100%;min-height:54px;background:#fff;color:#B4201B;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:1.125rem;transition:transform .08s}
 .openbtn:active{transform:scale(.97);background:#F6DEDD}
 .dark .openbtn{background:#F6E9E8}
-.h2{font-size:1.125rem;font-weight:600;padding:20px 4px 10px;color:var(--acc)}
+.h2{font-size:1.125rem;font-weight:800;padding:20px 4px 10px}
 .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-radius:14px;overflow:hidden}
 .tools button{background:var(--card);min-height:98px;padding:12px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font-size:.9375rem;font-weight:600;line-height:1.3}
 .tools .i{width:30px;height:30px;color:var(--acc)}
@@ -69,6 +69,13 @@ h1,h2,h3,p{margin:0}.hide{display:none!important}
 .tabs button,.vbar button{flex:1;max-width:150px;min-height:62px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.78rem;font-weight:600;color:var(--mu);line-height:1.3}
 .tabs button:active .i,.vbar button:active .i{transform:scale(.88)}
 .tabs button.on,.vbar button.on{color:var(--acc)}
+/* الأدوات السريعة فوق أزرار الملف */
+.qbar{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;background:var(--card);border-top:1px solid var(--line);padding:7px calc(10px + var(--sar)) 0 calc(10px + var(--sal));flex:none}.qbar::-webkit-scrollbar{display:none}.qbar:not(.hide)+.vbar{border-top:0}
+.qbar button{flex:1 0 auto;max-width:180px;min-height:44px;padding:4px 6px;border-radius:12px;background:var(--bg);font-size:.875rem;font-weight:600;line-height:1.3;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:4px;transition:transform .08s}.qbar button:first-child{margin-inline-start:auto}.qbar button:last-child{margin-inline-end:auto}.qbar button:active{transform:scale(.95);background:var(--press)}.qbar .i{width:1rem;height:1rem;color:var(--acc)}
+@media (max-height:480px){.qbar{display:none}}@media (max-width:385px){.qbar .i{display:none}}@media (max-width:480px){.fs1 .qbar .i,.fs2 .qbar .i{display:none}}
+.msrch{padding:4px 20px 6px;flex:none}.msrch .srch{margin:0}
+.rec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.rec button{min-height:92px;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:.875rem;font-weight:600;line-height:1.35;text-align:center;transition:transform .08s}.rec button:active{transform:scale(.96);background:var(--press)}.rec .i{color:var(--acc)}.fs2 .rec{grid-template-columns:repeat(2,minmax(0,1fr))}
+.en{white-space:nowrap}
 .typing .tabs{display:none}
 .srch{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding-inline-start:12px;margin:16px 0;min-height:50px;color:var(--mu)}
 .srch input{flex:1;min-width:0;width:100%;border:0;background:none;height:48px;outline:none}
@@ -153,7 +160,7 @@ h1,h2,h3,p{margin:0}.hide{display:none!important}
 .sf{padding:8px 20px calc(14px + var(--sab));display:flex;flex-direction:column;gap:8px;flex:none}
 .dlg .sf{padding-bottom:18px}
 .sb p{line-height:1.8}.sb .btn{width:100%}.sb .btn+.btn,.sb .grp+.btn,.sb .btn+.grp{margin-top:12px}
-.sb .grp{margin-top:4px}.lab{font-size:.9375rem;font-weight:600;padding:12px 4px 6px;display:block}.lab.sec{color:var(--acc);font-size:1.0625rem}
+.sb .grp{margin-top:4px}.lab{font-size:.9375rem;font-weight:600;padding:12px 4px 6px;display:block}.lab.sec{font-size:1.0625rem;font-weight:800}
 .inp{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:8px 12px;outline:none}.inp:focus{border-color:var(--acc)}
 .err{color:var(--acc);font-size:.9375rem;padding:6px 4px;line-height:1.6}
 .dt{position:relative;flex:1;min-width:0;overflow:hidden;border-radius:12px}.dt input{display:block;min-width:0;max-width:100%;direction:ltr;text-align:right}.dt .dtx{display:none;align-items:center}.dt .dtx.ph{color:var(--mu)}.dt.tt input{position:absolute;inset:0;height:100%;opacity:0;z-index:1;-webkit-appearance:none;appearance:none}.dt.tt .dtx{display:flex}.dt.tt:focus-within .dtx{border-color:var(--acc)}.dt.tt:active .dtx{background:var(--soft)}.dt.big input{text-align:center;font-size:1.25rem}.dt.big .dtx{justify-content:center;font-size:1.25rem}
@@ -164,7 +171,7 @@ h1,h2,h3,p{margin:0}.hide{display:none!important}
 label.row{cursor:pointer}.setl{min-height:56px}.setl .i:first-child{color:var(--acc)}.setl .st{color:var(--mu);font-size:.9375rem;flex:none;max-width:45%;text-align:end}
 .setx{padding:10px 14px 14px;border-bottom:1px solid var(--line)}.setx:last-child{border:0}.setx .lb{display:flex;gap:14px;align-items:center;font-size:1.0625rem;font-weight:600;padding-bottom:8px}.setx .lb .i{color:var(--acc)}
 .ver{text-align:center;color:var(--mu);padding:20px;font-size:.9375rem}
-.gsec h3{color:var(--acc);font-size:1.0625rem;font-weight:600;padding:18px 4px 8px}.gsec ul{list-style:none;margin:0;padding:0;background:var(--card);border-radius:14px;overflow:hidden}
+.gsec h3{font-size:1.0625rem;font-weight:800;padding:18px 4px 8px}.gsec ul{list-style:none;margin:0;padding:0;background:var(--card);border-radius:14px;overflow:hidden}
 .gsec li{padding:12px 16px;border-bottom:1px solid var(--line);line-height:1.8;font-size:1rem}.gsec li:last-child{border:0}.gsec li b{font-weight:600}
 /* الصفحات */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;margin-top:12px}
@@ -209,7 +216,7 @@ label.row{cursor:pointer}.setl{min-height:56px}.setl .i:first-child{color:var(--
 .opts{display:flex;align-items:center;justify-content:center;gap:8px 18px;flex-wrap:wrap;padding-bottom:6px}.opts .seg{flex:1 1 230px;margin:0;max-width:330px}.rb{border:1.5px solid var(--line);color:var(--acc);border-radius:12px}.gv{min-width:74px;font-size:1.25rem;font-weight:700}
 .chs1{display:flex;gap:8px;overflow-x:auto;padding:0 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.chs1::-webkit-scrollbar{display:none}.chs1 .chip{flex:none;background:var(--card);display:inline-flex;align-items:center;gap:5px}.chs1 .chip.on{background:var(--soft)}.dirs:empty{display:none}
 .vbar.many button{min-width:0;padding-inline:4px}@media (max-width:699px){.vbar.many{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.vbar.many button{max-width:none;min-height:54px;padding-block:6px;border-radius:12px}.vbar.many button.on{background:var(--soft)}}.subbar .nt{max-height:26vh;overflow-y:auto;white-space:pre-wrap}
-.fdbar{display:none;gap:4px;align-items:center;color:#fff}.finding .fdbar{display:flex}.finding .vhd:not(.fdbar),.finding .vbar,.finding .subbar,.finding .tbar{display:none}
+.fdbar{display:none;gap:4px;align-items:center;color:#fff}.finding .fdbar{display:flex}.finding .vhd:not(.fdbar),.finding .vbar,.finding .subbar,.finding .tbar,.finding .qbar{display:none}
 .fdin{flex:1;min-width:0;display:flex;align-items:center;background:var(--card);border-radius:12px;padding-inline-start:12px;height:44px}.fdin input{flex:1;min-width:0;width:100%;border:0;background:none;outline:none;height:44px}.fdin .ib{color:var(--mu)}.fdin span{color:var(--mu);font-size:.875rem;white-space:nowrap;padding-inline:4px 8px}.fdbar .ib:disabled{opacity:.4}
 .fdm{position:absolute;inset-inline:16px;top:calc(var(--sat) + 76px);z-index:3;background:var(--card);border-radius:12px;padding:12px 16px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.2)}
 #showV{z-index:38;background:#000;color:#fff}#swP{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}.swpg{position:relative;background:#fff;flex:none}.swpg canvas,.swpg svg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -388,6 +395,7 @@ select.inp{font:inherit;font-size:max(1.0625rem,16px);color:var(--tx);height:50p
   <div class="subbar hide" id="subBar"></div>
   <div class="sgrow hide" id="sgRow" role="group" aria-label="اضغط توقيعاً لإضافته"></div>
   <div class="tbar hide" id="tBar" role="status"></div>
+  <div class="qbar hide" id="qBar" role="group" aria-label="أدوات سريعة"></div>
   <div class="vbar" id="vBar"></div>
 </div>
 
@@ -1114,9 +1122,9 @@ const Core = (() => {
 })();
 
 'use strict';
-const APP_VERSION = '1.8.3';
+const APP_VERSION = '1.8.4';
 /* نفس رقم الكاش في sw.js */
-const APP_BUILD = 17;
+const APP_BUILD = 18;
 /* true من الإصدارات السابقة تساوي 0.03 من حجم الخط */
 function boldW(b) { return b === true ? .03 : +b || 0; }
 const APP_URL = 'https://khalidmaz.github.io/pdfplus/';
@@ -1131,6 +1139,8 @@ const LS = { get(k, d) { try { const v = localStorage.getItem('pdfplus.' + k); r
 const OLD_BLUE = '#1B2F6B', NEW_BLUE = '#1F5FD1';
 ['penCol', 'color', 'sigCol', 'sigCol2', 'wmCol', 'grStCol'].forEach(k => { if (LS.get(k) === OLD_BLUE) LS.set(k, NEW_BLUE); });
 { const c = LS.get('cert'); if (c && c.color === OLD_BLUE) LS.set('cert', { ...c, color: NEW_BLUE }); }
+/* اسم إنجليزي بين قوسين في جملة عربية: قطعة واحدة لا تنقسم على سطرين، فلا تنقلب الأقواس */
+const EN = s => '\u2066(' + s.replace(/ /g, '\u00a0') + ')\u2069';
 const TOUCH = matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 1;
 const plural = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : (n % 100 >= 3 && n % 100 <= 10) ? n + ' ' + few : n + ' ' + many;
 const nPages = n => plural(n, 'صفحة واحدة', 'صفحتان', 'صفحات', 'صفحة');
@@ -1268,7 +1278,7 @@ let toastT = null, toastFn = null;
 function toast(m, btn, fn, ms) { clearTimeout(toastT); $('toastT').textContent = m; toastFn = fn || null; $('toastB').textContent = btn || ''; $('toastB').classList.toggle('hide', !btn); $('toast').classList.add('on'); placeToast(); toastT = setTimeout(hideToast, ms || (btn ? 6000 : 3200)); }
 function hideToast() { clearTimeout(toastT); $('toast').classList.remove('on'); }
 $('toastB').onclick = () => { const f = toastFn; hideToast(); f && f(); };
-function placeToast() { const t = $('toast'), K = KB(); let b = ''; if (ED.on) b = window.innerHeight - $('edBar').getBoundingClientRect().top + 10 + 'px'; else if (K.on) b = window.innerHeight - K.bot + 12 + 'px'; else if (V && Nav.st.filter(l => !l.ok).pop() === V.layer) b = window.innerHeight - ['subBar', 'sgRow', 'tBar', 'vBar'].map($).find(x => x.offsetHeight).getBoundingClientRect().top + 14 + 'px'; t.style.bottom = b; }
+function placeToast() { const t = $('toast'), K = KB(); let b = ''; if (ED.on) b = window.innerHeight - $('edBar').getBoundingClientRect().top + 10 + 'px'; else if (K.on) b = window.innerHeight - K.bot + 12 + 'px'; else if (V && Nav.st.filter(l => !l.ok).pop() === V.layer) b = window.innerHeight - ['subBar', 'sgRow', 'tBar', 'qBar', 'vBar'].map($).find(x => x.offsetHeight).getBoundingClientRect().top + 14 + 'px'; t.style.bottom = b; }
 /* نافذة انتظار مع عدّاد. لا تدخل سجل التنقل */
 let busyN = 0;
 async function busy(text, fn) {
@@ -1590,7 +1600,7 @@ const ED = {
     $('edLbl').innerHTML = `<b>${esc(fName(f))}</b>${n > 1 ? ` (<bdi>${i + 1}</bdi> من <bdi>${n}</bdi>)` : ''}`; this.nav(n > 1); $('edTx').maxLength = f.max > 0 ? f.max : 100000; $('edTx').placeholder = f.hint || ''; $('edTx').inputMode = f.num ? 'decimal' : f.comb && /مدني|هاتف|رقم|phone|mobile|civil/i.test(f.alt + f.name) ? 'numeric' : 'text'; this.show(fVal(f)); f.ws.forEach(drawField); },
   item(it) { this.free = false; if (this.on) this.end(); this.on = true; this.f = null; this.it = it; this.w = null; $('edLbl').textContent = 'اكتب ثم اضغط «تم»'; this.nav(false); $('edTx').maxLength = 5000; $('edTx').placeholder = ''; $('edTx').inputMode = 'text'; this.show(it.text); },
   nav(b) { $('edPrev').classList.toggle('hide', !b); $('edNext').classList.toggle('hide', !b); },
-  show(v) { const t = $('edTx'); $('edErr').classList.add('hide'); t.value = v || ''; $('edBar').classList.add('on'); fontChip(); meChip(); $('subBar').classList.add('hide'); $('tBar').classList.add('hide'); sigRow(false); this.grow(); t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); hideToast(); this.follow(); },
+  show(v) { const t = $('edTx'); $('edErr').classList.add('hide'); t.value = v || ''; $('edBar').classList.add('on'); fontChip(); meChip(); $('subBar').classList.add('hide'); $('tBar').classList.add('hide'); $('qBar').classList.add('hide'); sigRow(false); this.grow(); t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); hideToast(); this.follow(); },
   grow() { const t = $('edTx'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 3, window.innerHeight * .3) + 'px'; },
   input() { const v = $('edTx').value; this.grow(); this.warn(v); if (FIX.s) FIX.apply(); else if (this.f) setVal(this.f, v); else if (this.it) { this.it.text = v; drawItems(V.pages[this.it.p]); touch(); } if (this.free && this.gone()) this.free = false; this.miss(); this.place(); },
   /* الخانة خارج الجزء الظاهر كلها */
@@ -1689,8 +1699,16 @@ function putAgain(q = V.put) {
   select(addItem({ type: 'img', p: p.n, x, y, w, h, src: q.src, sig: !!q.sig })); p.fw.forEach(f => /sig|pic/.test(f.f.type) && drawField(f));
 }
 const undoBtn = () => `<button data-b="undo" ${INK.log.length ? '' : 'disabled'}>${ic('undo')}<span>تراجع</span></button>`;
+/* الأدوات المهمة من «المزيد» بضغطة واحدة. تختفي أثناء الكتابة أو استخدام أداة أو تحديد عنصر */
+const QUICK = [['find', 'بحث'], ['hl', 'تظليل'], ['fix', 'تصحيح'], ['sum', 'ملخص'], ['word', '<bdi>Word</bdi>']];
+function quickBar() {
+  const Q = $('qBar'), on = !!V && !V.design && !V.tool && !V.sel && !V.put && !ED.on; Q.classList.toggle('hide', !on); if (!on) return;
+  const L = QUICK.map(q => [q, MORE.find(m => m[0] === q[0])]).filter(x => !V.locked || x[1][6]), k = L.map(x => x[0][0]).join(); if (Q._k === k) return; Q._k = k;
+  Q.innerHTML = L.map(([q, m]) => `<button data-q="${q[0]}" aria-label="${m[2].replace(/<[^>]+>/g, '')}">${ic(m[1])}<span>${q[1]}</span></button>`).join('');
+}
+$('qBar').onclick = e => { const b = e.target.closest('[data-q]'); if (b && V && V.doc) runMore(b.dataset.q); };
 function drawBar() {
-  toolStrip(); if ($('toast').classList.contains('on')) requestAnimationFrame(placeToast); const B = $('vBar'), sub = $('subBar'); if (!V) return; const it = V.sel, D = DRAG[V.tool]; if (V.design) return FX.bar(B, sub, it);
+  toolStrip(); if ($('toast').classList.contains('on')) requestAnimationFrame(placeToast); const B = $('vBar'), sub = $('subBar'); quickBar(); if (!V) return; const it = V.sel, D = DRAG[V.tool]; if (V.design) return FX.bar(B, sub, it);
   const end = (D ? undoBtn() : '') + (D && D.solo ? '' : V.tool ? bbtn('done', 'back', 'رجوع') : it && it.type === 'img' ? '' : bbtn('done', 'check', 'تم'));
   B.classList.toggle('many', !it && V.tool === 'grade'); if (it && BARX[it.type]) { sub.classList.toggle('hide', it.type !== 'note' || it.open); if (it.type === 'note') sub.innerHTML = `<p class="nt" dir="auto">${esc(it.text)}</p>`; B.innerHTML = BARX[it.type](it) + bbtn('del', 'trash', 'حذف') + end; return; }
   if (it) { sub.classList.add('hide'); const c = COLORS.find(x => x[0] === it.color); B.innerHTML = (it.type === 'text' || it.type === 'qr' ? `<button data-b="edit">${ic('pen')}<span>تعديل</span></button>` : '') + (FREE[it.type] ? '' : `<button data-b="less">${ic('minus')}<span>تصغير</span></button><button data-b="more">${ic('plus')}<span>تكبير</span></button>`) + (it.type !== 'img' ? it.type === 'redact' || it.type === 'qr' ? '' : `<button data-b="color"><span class="sw" style="background:${it.color}"></span><span>${c ? c[1] : 'اللون'}</span></button>` : `<button data-b="dup">${ic('copy')}<span>تكرار</span></button>` + (V.pages.length > 1 ? `<button data-b="all">${ic('pages')}<span>كل الصفحات</span></button>` : '')) + `<button data-b="del">${ic('trash')}<span>حذف</span></button>` + end; return; }
@@ -2098,7 +2116,7 @@ async function restore() {
 const GUIDE = [
   ['البداية', [
     ['اختر الأداة من الصفحة الرئيسية، ثم اختر الملف من <b>ملفاتي</b> أو من الجهاز، ويمكنك البحث باسم الملف في النافذة نفسها. أو اضغط <b>فتح ملف</b> لعرض أي ملف PDF.', 'بدء استخدام قراءة عرض'],
-    ['لفتح ملف من <bdi>Dropbox</bdi> أو <bdi>iCloud</bdi> في الآيفون: اضغط <b>فتح ملف</b>، ثم <b>اختيار ملف</b> (<bdi>Choose File</bdi>)، ثم <b>تصفح</b> (<bdi>Browse</bdi>)، واختر <bdi>Dropbox</bdi> من المواقع. إذا لم يظهر، فاضغط زر النقاط الثلاث في أعلى قائمة المواقع، ثم <b>تعديل</b> (<bdi>Edit</bdi>) وفعّله.', 'دروب بوكس دروبوكس سحابة ايكلاود موقع تصفح'],
+    ['لفتح ملف من <bdi>Dropbox</bdi> أو <bdi>iCloud</bdi> في الآيفون: اضغط <b>فتح ملف</b>، ثم <b>اختيار ملف</b> <bdi class="en">(Choose File)</bdi>، ثم <b>تصفح</b> <bdi class="en">(Browse)</bdi>، واختر <bdi>Dropbox</bdi> من المواقع. إذا لم يظهر، فاضغط زر النقاط الثلاث في أعلى قائمة المواقع، ثم <b>تعديل</b> <bdi class="en">(Edit)</bdi> وفعّله.', 'دروب بوكس دروبوكس سحابة ايكلاود موقع تصفح'],
     ['في أندرويد: من أي تطبيق، اضغط <b>مشاركة</b> على ملف PDF واختر <b>PDF+</b>، فيُفتح هنا مباشرة. يلزم أن يكون التطبيق مثبّتاً.', 'واتساب ارسال استقبال فتح جوال'],
     ['كل ملف تفتحه يُحفظ في <b>ملفاتي</b>، ويظهر آخرها في الصفحة الرئيسية.', 'آخر الأخيرة سجل'],
     ['ملفاتك وتواقيعك تبقى في جهازك. يعمل التطبيق بدون إنترنت بعد أول فتح. لا يُرسل شيء إلا إذا طلبت الترجمة أو الملخص أو قراءة ورقة مصورة، ووافقت على الإرسال.', 'خصوصية أمان سرية نت أوفلاين'],
@@ -2108,6 +2126,10 @@ const GUIDE = [
     ['اضغط اسم الملف في الأعلى لتغييره.', 'تسمية عنوان'],
     ['زر <b>حفظ</b> يحفظ التعديلات داخل التطبيق. وإذا أُغلق التطبيق قبل الحفظ، تُسترجع التعديلات عند فتح الملف.', 'تخزين مسودة ضاع استرجاع'],
     ['تبقى الكتابة والتواقيع قابلة للنقل والتعديل كلما فتحت الملف هنا، حتى بعد الحفظ.', 'تغيير لاحقاً']]],
+  ['أدوات الملف', [
+    ['الأدوات الأكثر فائدة تظهر في سطر فوق الأزرار عند فتح الملف: <b>بحث</b> و<b>تظليل</b> و<b>تصحيح</b> و<b>ملخص</b> و<b>Word</b>. يختفي السطر أثناء الكتابة أو استخدام أداة، ويعود بعد <b>تم</b>. وإذا كان الجوال بالعرض فالأدوات نفسها في <b>المزيد</b>.', 'شريط سريع سريعة اختصار أزرار'],
+    ['باقي الأدوات في <b>المزيد</b>. اكتب اسم الأداة أو كلمة قريبة منه في <b>ابحث عن أداة</b>، وزر <b>X</b> يمسح البحث.', 'قائمة إيجاد دور وين مكان'],
+    ['في أعلى <b>المزيد</b> يظهر <b>آخر ما استخدمته</b>: آخر أربع أدوات، لتفتحها بضغطة واحدة.', 'أخيرة سابقة حديثة']]],
   ['تعبئة النماذج', [
     ['الخانات القابلة للتعبئة لونها برتقالي. اضغط الخانة واكتب في الشريط، ويظهر النص في مكانه مباشرة.', 'استمارة فورم خانة حقل عربي'],
     ['السهمان بجانب خانة الكتابة ينقلانك إلى الخانة السابقة أو التالية، ثم اضغط <b>تم</b>.', 'التنقل انتقال'],
@@ -2195,10 +2217,10 @@ const GUIDE = [
     ['<b>تقييم الدورة</b>: استبيان جاهز بدوائر اختيار. غيّر الأسئلة والدرجات، ثم أرسله للمشاركين.', 'استبانة استطلاع راي تغذية راجعة مدرس مدرب'],
     ['الأسماء تبقى في هذا الجهاز فقط، وتُحفظ لتستخدمها في المرة القادمة.', 'خصوصية طلبة سرية']]],
   ['البحث داخل الملف', [
-    ['افتح الملف، ثم <b>المزيد</b>، ثم <b>بحث في الملف</b>. اكتب الكلمة أو الرقم، وتظهر النتائج ملونة وعددها في الأعلى. السهمان ينقلانك بين النتائج.', 'ابحث إيجاد دور كلمة find'],
+    ['افتح الملف، ثم اضغط <b>بحث</b> فوق الأزرار، أو <b>بحث في الملف</b> من <b>المزيد</b>. اكتب الكلمة أو الرقم، وتظهر النتائج ملونة وعددها في الأعلى. السهمان ينقلانك بين النتائج.', 'ابحث إيجاد دور كلمة find'],
     ['البحث يتجاهل الهمزات والتشكيل، ويشمل ما كتبته أنت في الخانات والملاحظات. والورقة المصوّرة لا نص فيها، فلا يظهر منها شيء.', 'همزة مصورة سكان لا نتائج']]],
   ['التظليل والملاحظات', [
-    ['من <b>المزيد</b> اختر <b>تظليل النص</b>، ثم اسحب فوق الكلمات، أو اضغط كلمة واحدة. تحتها ثلاثة أشكال: <b>تظليل</b> بأربعة ألوان، و<b>تسطير</b>، و<b>شطب</b>.', 'هايلايت خط تحت لون فسفوري تحديد'],
+    ['اضغط <b>تظليل</b> فوق الأزرار، أو <b>تظليل النص</b> من <b>المزيد</b>، ثم اسحب فوق الكلمات، أو اضغط كلمة واحدة. تحتها ثلاثة أشكال: <b>تظليل</b> بأربعة ألوان، و<b>تسطير</b>، و<b>شطب</b>.', 'هايلايت خط تحت لون فسفوري تحديد'],
     ['في الورقة المصوّرة يُظلّل المستطيل الذي تسحبه. ولتحريك الصفحة أثناء التظليل أو القلم استخدم إصبعين.', 'سكان تنقل تمرير'],
     ['<b>ملاحظة</b>: اضغط مكانها واكتبها. تظهر علامة صغيرة، أو النص كاملاً في الصفحة إذا اخترت <b>إظهار النص في الصفحة</b>. واضغط مكاناً آخر لملاحظة جديدة، ثم <b>تم</b> عند الانتهاء.', 'تعليق كومنت علامة'],
     ['اضغط العلامة لقراءة الملاحظة، ثم <b>تعديل</b> أو <b>حذف</b>. وعند الإرسال تصل ملاحظة عادية تُفتح في أكثر برامج <bdi>PDF</bdi>. وبعض البرامج لا تعرض نصها، فاختر لها إظهار النص.', 'قراءة إرسال تعليق']]],
@@ -2207,7 +2229,7 @@ const GUIDE = [
     ['مع القلم الإلكتروني: القلم يكتب، والإصبع يحرّك الصفحة. وبدونه حرّك الصفحة بإصبعين.', 'تنقل تمرير آيباد'],
     ['<b>الممحاة</b> تزيل الخط كاملاً، و<b>تراجع</b> يلغي آخر ما رسمته. اضغط <b>تم</b> في الشريط الأحمر عند الانتهاء، ثم <b>حفظ</b>.', 'مسح إلغاء رجوع']]],
   ['تصحيح كلمة', [
-    ['من <b>المزيد</b> اختر <b>تصحيح كلمة</b>، ثم اضغط الكلمة في الصفحة. يظهر شريط الكتابة فوق لوحة المفاتيح، وترى التغيير في الصفحة أثناء الكتابة، ويمكنك تحريكها وتكبيرها. اختر <b>السطر</b> لتغيير السطر كله، ثم اضغط <b>تغيير</b>. زر <b>X</b> يلغي التغيير، وزر <b>تراجع</b> يعيد الكلمة السابقة.', 'تعديل نص غلط خطأ إملائي استبدال شريط سطر كامل'],
+    ['اضغط <b>تصحيح</b> فوق الأزرار، أو <b>تصحيح كلمة</b> من <b>المزيد</b>، ثم اضغط الكلمة في الصفحة. يظهر شريط الكتابة فوق لوحة المفاتيح، وترى التغيير في الصفحة أثناء الكتابة، ويمكنك تحريكها وتكبيرها. اختر <b>السطر</b> لتغيير السطر كله، ثم اضغط <b>تغيير</b>. زر <b>X</b> يلغي التغيير، وزر <b>تراجع</b> يعيد الكلمة السابقة.', 'تعديل نص غلط خطأ إملائي استبدال شريط سطر كامل'],
     ['الكلمة الجديدة بحجم الأصلية، وبخط عريض إذا كانت كذلك. غيّر <b>الحجم</b> و<b>السماكة</b> بزري الناقص والزائد في الشريط. السماكة ست درجات، من الخط العادي إلى الأعرض. واضغط الكلمة بعد تغييرها لتعديلها، أو لتغييرها من <b>أصغر</b> و<b>أكبر</b> و<b>أنحف</b> و<b>أعرض</b>.', 'حجم تكبير تصغير عريض غامق سماكة سميك رفيع نحيف بولد bold'],
     ['الحدود: إذا كان النص أطول من مكانه تتحرك باقي كلمات السطر، ويصغر الخط إذا لم يكفِ السطر، ولا ينتقل الكلام إلى سطر جديد. والخط قريب من الأصلي وليس نفسه، والخلفية المزخرفة قد تُظهر التغطية. ولا يعمل في الورقة المصوّرة.', 'خط خلفية مصورة'],
     ['النص القديم يُغطّى لكنه يبقى داخل الملف. لإخفاء معلومة سرية استخدم <b>حجب نهائي</b>.', 'سري إخفاء حذف']]],
@@ -2234,7 +2256,7 @@ const GUIDE = [
     ['<b>أرقام الصفحات:</b> من <b>المزيد</b>. اختر الشكل والمكان ورقم البداية، ويمكن ترك الغلاف بدون رقم. غيّر الارتفاع بزري <b>أعلى</b> و<b>أسفل</b>، والمعاينة تبيّن المكان. وإذا كان الرقم فوق كلام يظهر تنبيه بأرقام الصفحات، وزر <b>نقل إلى أقرب مكان فارغ</b>. إذا أضفت صفحات بعدها فأعد وضع الأرقام.', 'ترقيم رقم صفحة عد page number'],
     ['<b>تاريخ الانتهاء:</b> من <b>المزيد</b> أو من خيارات الملف في <b>ملفاتي</b>. يقترح التطبيق التواريخ المكتوبة في الملف، ويعرض التنبيه في الصفحة الرئيسية قبل شهر. اضغط التنبيه لفتح الملف، أو <b>تعديل التاريخ</b> لتغييره. هذا تذكير لك في هذا الجهاز، ولا يظهر لمن ترسل له الملف.', 'عقد تأمين إقامة رخصة جواز صلاحية ينتهي تذكير تنبيه'],
     ['اختر <b>وقت التنبيه</b>، ثم <b>حفظ، وإضافة إلى التقويم</b>. يُفتح موعد في هذا الوقت، وفيه تنبيه قبل 30 يوماً وتنبيه قبل 7 أيام، ثم اضغط إضافة. ويمكنك تغيير الوقت والتنبيهات من التقويم. إذا لم يظهر الموعد في الآيفون فجرّب الطريقة الأخرى التي يعرضها التطبيق، وسيتذكر ما نجح.', 'كالندر calendar موعد تذكير ics تنبيه ساعة وقت'],
-    ['إذا غيّرت تاريخ الانتهاء بعد إضافته إلى التقويم، يعرض عليك التطبيق تحديث الموعد. في الآيفون اضغط <b>تحديث الموعد</b> (<bdi>Update Event</bdi>)، فيتغير الموعد نفسه. أما الموعد الذي أضفته من إصدار أقدم من <bdi>1.8.2</bdi>، أو من جهاز آخر، فقد يبقى القديم معه، فاحذفه من التقويم.', 'تحديث update تغيير تعديل تاريخ موعد قديم مكرر تقويم حذف'],
+    ['إذا غيّرت تاريخ الانتهاء بعد إضافته إلى التقويم، يعرض عليك التطبيق تحديث الموعد. في الآيفون اضغط <b>تحديث الموعد</b> <bdi class="en">(Update Event)</bdi>، فيتغير الموعد نفسه. أما الموعد الذي أضفته من إصدار أقدم من <bdi>1.8.2</bdi>، أو من جهاز آخر، فقد يبقى القديم معه، فاحذفه من التقويم.', 'تحديث update تغيير تعديل تاريخ موعد قديم مكرر تقويم حذف'],
   ]],
   ['أدوات المعلم: الاختبارات والتوزيع', [
     ['<b>نماذج اختبار:</b> الصق الأسئلة، وضع * قبل الإجابة الصحيحة. تخرج نماذج أ وب بترتيب مختلف، ومعها مفتاح التصحيح لكل النماذج.', 'امتحان اسئلة كويز خلط غش نموذج مفتاح اجابات اختيارات متعدد quiz exam'],
@@ -2245,10 +2267,10 @@ const GUIDE = [
   ]],
   ['Word والنص والترجمة', [
     ['<b>فتح ملف <bdi>Word</bdi>:</b> اضغط <b>فتح ملف</b> واختر ملف <bdi>docx</bdi>، أو من <b>تحويل</b> في الرئيسية. يصير ملف PDF في <b>ملفاتي</b>، بدون إنترنت. الصفحات قريبة من توزيعها في Word، وقد يختلف قليلاً لأن الخط خط التطبيق، فراجعه قبل إرساله.', 'وورد دوك doc docx تحويل ملف كتابة'],
-    ['<b>من PDF إلى Word:</b> من <b>المزيد</b> ثم <b>تحويل إلى Word</b>. يُنقل النص والجداول والصور لتعدّلها، بدون إنترنت، ومعها الخط العريض والتشكيل، وتبقى الأرقام مثل <bdi>2026/03/01</bdi> بترتيبها. النماذج التي فيها مربعات مرسومة تُنقل بمربعاتها ودوائر الاختيار فيها، وكل كلمة في خانتها. ويُنقل لون الكلام أيضاً. الصفحة المصورة تُنقل كصورة، ومثلها أي جزء مكتوب بخط لا يُقرأ. لون خانات الجدول يُنقل أيضاً. الشعار أو الرسم الكبير يُنقل كصورة، إلا إذا كان فوقه كلام مكتوب.', 'دائرة دوائر اختيار ملون احمر شعار لوقو لوجو رسمة وورد docx لون جدول تعديل نص كتابة تحرير convert نموذج خانات مربعات ارقام مقلوب مقلوبة تشكيل حركات عريض غامق bold'],
+    ['<b>من PDF إلى Word:</b> اضغط <b>Word</b> فوق الأزرار، أو <b>تحويل إلى Word</b> من <b>المزيد</b>. يُنقل النص والجداول والصور لتعدّلها، بدون إنترنت، ومعها الخط العريض والتشكيل، وتبقى الأرقام مثل <bdi>2026/03/01</bdi> بترتيبها. النماذج التي فيها مربعات مرسومة تُنقل بمربعاتها ودوائر الاختيار فيها، وكل كلمة في خانتها. ويُنقل لون الكلام أيضاً. الصفحة المصورة تُنقل كصورة، ومثلها أي جزء مكتوب بخط لا يُقرأ. لون خانات الجدول يُنقل أيضاً. الشعار أو الرسم الكبير يُنقل كصورة، إلا إذا كان فوقه كلام مكتوب.', 'دائرة دوائر اختيار ملون احمر شعار لوقو لوجو رسمة وورد docx لون جدول تعديل نص كتابة تحرير convert نموذج خانات مربعات ارقام مقلوب مقلوبة تشكيل حركات عريض غامق bold'],
     ['<b>استخراج النص:</b> من <b>المزيد</b>. نص الملف العادي يظهر فوراً بدون إنترنت، وتنسخه أو تحفظه. والورقة المصورة تُقرأ بخدمة <bdi>Gemini</bdi> بعد موافقتك.', 'نسخ نص سكان مصور صورة قراءة ocr كلام ورقة خط اليد'],
     ['<b>ترجمة:</b> من <b>المزيد</b>، بين العربية والإنجليزية، حتى 20 صفحة في كل مرة. تخرج الترجمة ملفاً جديداً بالفقرات والجداول نفسها. الترجمة آلية وليست للمعاملات الرسمية.', 'ترجم انجليزي عربي translate لغة'],
-    ['<b>ملخص:</b> من <b>المزيد</b>. أهم النقاط والتواريخ والمبالغ، و<b>شروط مهمة</b> مثل التجديد التلقائي والإنهاء والغرامات والمهل، والمطلوب منك، مع رقم الصفحة. <b>مختصر</b>: نحو ثلث طول الملف، وكل معلومة مرة واحدة. <b>مفصّل</b>: نقاط أكثر وشرح أطول. لا يغني عن قراءة العقد قبل التوقيع.', 'تلخيص اختصار مختصر خلاصة عقد summary شروط تجديد إنهاء غرامة مهلة'],
+    ['<b>ملخص:</b> اضغط <b>ملخص</b> فوق الأزرار، أو من <b>المزيد</b>. أهم النقاط والتواريخ والمبالغ، و<b>شروط مهمة</b> مثل التجديد التلقائي والإنهاء والغرامات والمهل، والمطلوب منك، مع رقم الصفحة. <b>مختصر</b>: نحو ثلث طول الملف، وكل معلومة مرة واحدة. <b>مفصّل</b>: نقاط أكثر وشرح أطول. لا يغني عن قراءة العقد قبل التوقيع.', 'تلخيص اختصار مختصر خلاصة عقد summary شروط تجديد إنهاء غرامة مهلة'],
     ['<b>إذا تأخرت الخدمة:</b> يعيد التطبيق المحاولة مرة واحدة بنفسه، ثم يتوقف: بعد 3 دقائق على الأكثر في الملخص، و10 دقائق في الترجمة وقراءة الأوراق. زر <b>إيقاف</b> يغلق العملية فوراً، لكن ما أُرسل قبله يكون قد وصل إلى <bdi>Google</bdi>.', 'تعليق علق بطيء انتظار إلغاء توقف مهلة وقت'],
     ['السطر الأحمر في النتيجة غير مؤكد. اضغطه لتصحيحه أو تأكيده.', 'أحمر خطأ مراجعة شك'],
     ['<b>مفتاح <bdi>Gemini</bdi>:</b> من <b>الإعدادات</b>. مجاني، تُدخله مرة واحدة ويبقى في جهازك. يلزم للأوراق المصورة والترجمة والملخص فقط.', 'ذكاء اصطناعي جيميني api key مفتاح نموذج سرعة'],
@@ -2414,16 +2436,16 @@ const INST_SVG=["<rect class=\"ph\" x=\"45\" y=\"6\" width=\"140\" height=\"238\
 const INST_TEXT={
   ios1: 'اضغط زر الخطوط الثلاثة (≡) بجانب الرابط في أسفل الشاشة',
   ios1note: 'في الإصدارات الأقدم يظهر زر المشاركة مباشرة في أسفل الشاشة، فاضغطه وانتقل إلى الخطوة 3.',
-  ios2: 'اختر «مشاركة» <bdi>(Share)</bdi>، وشكله مربع وسهم للأعلى',
-  ios3: 'مرّر للأسفل واختر «إضافة إلى الشاشة الرئيسية» <bdi>(Add to Home Screen)</bdi>',
-  ios4: 'اضغط «إضافة» <bdi>(Add)</bdi> في الأعلى، وسيظهر التطبيق في الشاشة الرئيسية',
+  ios2: 'اختر «مشاركة» <bdi class="en">(Share)</bdi>، وشكله مربع وسهم للأعلى',
+  ios3: 'مرّر للأسفل واختر «إضافة إلى الشاشة الرئيسية» <bdi class="en">(Add to Home Screen)</bdi>',
+  ios4: 'اضغط «إضافة» <bdi class="en">(Add)</bdi> في الأعلى، وسيظهر التطبيق في الشاشة الرئيسية',
   ipad1: 'اضغط زر المشاركة في أعلى الشاشة، وشكله مربع وسهم للأعلى',
-  ipad2: 'اختر «إضافة إلى الشاشة الرئيسية» <bdi>(Add to Home Screen)</bdi>، ثم «إضافة» <bdi>(Add)</bdi>',
+  ipad2: 'اختر «إضافة إلى الشاشة الرئيسية» <bdi class="en">(Add to Home Screen)</bdi>، ثم «إضافة» <bdi class="en">(Add)</bdi>',
   andPrompt: 'ثبّت التطبيق ليفتح من الشاشة الرئيسية ويعمل بدون إنترنت',
   and1: 'اضغط زر القائمة (⋮) في أعلى المتصفح',
-  and2: 'اختر «تثبيت التطبيق» <bdi>(Install app)</bdi> أو «إضافة إلى الشاشة الرئيسية»',
+  and2: 'اختر «تثبيت التطبيق» <bdi class="en">(Install app)</bdi> أو «إضافة إلى الشاشة الرئيسية»',
   inapp: 'افتح الرابط في Safari (في الأندرويد: Chrome)، ثم اتبع الخطوات',
-  desk: 'في Chrome أو Edge اضغط زر التثبيت في شريط العنوان. وفي Safari على الماك اختر من قائمة «ملف» <bdi>«إضافة إلى Dock»</bdi> <bdi dir="ltr">(Add to Dock)</bdi>'
+  desk: 'في Chrome أو Edge اضغط زر التثبيت في شريط العنوان. وفي Safari على الماك اختر من قائمة «ملف» <bdi>«إضافة إلى Dock»</bdi> <bdi class="en" dir="ltr">(Add to Dock)</bdi>'
 };
 let instL=null, instPrompt=null, instSteps=[], instPos=0, instOpen=false, instClosing=false;
 const instSeen=()=>{ try{ localStorage.setItem(LS_INST,'1'); }catch(e){} };
@@ -2611,9 +2633,27 @@ function wmSheet() {
 
 /* ---- «المزيد» داخل الملف ---- */
 const MORE = [['me', 'user', 'تعبئة بياناتي', 'الاسم والهاتف وغيرها في خانات النموذج', () => fillMe(), () => V.form], ['redact', 'hide', 'حجب نهائي', 'حذف معلومات من الملف قبل إرساله', () => setTool('redact')], ['wm', 'drop', 'علامة مائية', 'مثل: نسخة لغرض كذا فقط', () => wmSheet()], ['bulk', 'users', 'تعبئة لعدة أشخاص', 'من جدول أو ملف CSV', () => openBulk(), () => V.form], ['design', 'fnew', 'تعديل النموذج', 'تغيير الخانات وإضافتها وترتيبها', () => designThis(), () => V.def], ['mkform', 'fnew', 'إضافة خانات', 'نسخة من الملف فيها خانات للتعبئة', () => formFromView(), () => !V.def], ['qr', 'qr', 'رمز <bdi>QR</bdi>', 'رابط أو رقم يُقرأ بالكاميرا', () => addQr()]];
+/* كلمات أخرى تعرف بها الأداة في البحث */
+const MORE_K = { find: 'دور ايجاد', cmp: 'قارن فرق اختلاف تغيير عقد', exp: 'صلاحية تذكير موعد عقد تأمين إقامة رخصة جواز', show: 'بروجكتر داتاشو شاشة سلايد شرح محاضرة', text: 'نسخ سكان مصورة صورة قراءة ocr', word: 'وورد docx تعديل', trans: 'ترجم انجليزي عربي translate لغة', sum: 'تلخيص اختصار خلاصة مختصر', hl: 'هايلايت فسفوري خط تحت لون تحديد تسطير شطب', note: 'كومنت علامة', pen: 'رسم خط شخبطة يد ممحاة', fix: 'تعديل نص غلط خطأ إملائي استبدال', grade: 'مدرس معلم طالب اختبار واجب علامة ختم درجة', qr: 'كيو ار باركود كود واتساب', me: 'اسمي معلوماتي تلقائي', design: 'تصميم تحرير حقول', mkform: 'إنشاء نموذج حقول استمارة', bulk: 'جماعي مجموعة دفعة اكسل excel أسماء', pn: 'ترقيم رقم صفحة عد', hand: 'سلايد توزيع ورقة', copies: 'طالب معلم اجابات حل', redact: 'إخفاء تغطية طمس سرية خصوصية', wm: 'ختم حماية بطاقة', pw: 'حماية تشفير باسورد password سري رمز', small: 'ضغط تقليل خفيف ميغا ايميل', unlock: 'محمي مقفل باسورد فتح' };
+const moreUsed = () => { const L = LS.get('moreUsed', []); return Array.isArray(L) ? L : []; };
+function runMore(k) { const m = MORE.find(x => x[0] === k); if (!V || !m) return; LS.set('moreUsed', [k, ...moreUsed().filter(x => x !== k)].slice(0, 8)); setTool(null); m[4](); }
+/* البنود التي فيها كل الكلمات، وإلا الأقرب. والمرادفات العامة لا تظهر إلا إذا لم توجد الكلمة نفسها */
+function moreFind(L, q) {
+  const ws = Guide.words(q); if (!ws.length) return L; const H = L.map(m => Guide.hay(m[2].replace(/<[^>]+>/g, '') + ' ' + m[3] + ' ' + (MORE_K[m[0]] || ''))), N = L.map(m => Guide.hay(m[2].replace(/<[^>]+>/g, ''))), T = ws.map(w => Guide.terms(w, H));
+  const best = (h, l) => l.reduce((a, x) => Guide.has(h, x.t) ? Math.max(a, x.k) : a, 0), R = L.map((m, i) => ({ m, i, n: T.filter(l => best(H[i], l)).length, o: T.filter(l => best(H[i], l) === 2).length, p: T.reduce((a, l) => a + best(H[i], l) + 3 * best(N[i], l), 0) })), top = Math.max(0, ...R.map(x => x.n));
+  const F = R.filter(x => x.n === top), own = Math.max(0, ...F.map(x => x.o));
+  return top ? F.filter(x => x.o === own).sort((a, b) => b.p - a.p || a.i - b.i).map(x => x.m) : [];
+}
 function moreSheet() {
-  const L = MORE.filter(m => V.locked ? m[6] : !m[5] || m[5]()), l = openSheet({ title: 'المزيد', html: MORE_G.map(([g, K]) => [g, K.map(k => L.find(m => m[0] === k)).filter(Boolean)]).filter(g => g[1].length).map(([g, G]) => `<div class="lab sec">${g}</div><div class="grp">${G.map(m => `<button class="row setl" data-k="${m[0]}">${ic(m[1])}<span class="mn"><span class="nm">${m[2]}</span><small>${m[3]}</small></span>${ic('go', 'go')}</button>`).join('')}</div>`).join('') });
-  l.el.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) l.go(() => { if (!V) return; setTool(null); L.find(m => m[0] === b.dataset.k)[4](); }); });
+  const all = MORE.filter(m => V.locked ? m[6] : !m[5] || m[5]()), G = MORE_G.map(([g, K]) => [g, K.map(k => all.find(m => m[0] === k)).filter(Boolean)]).filter(g => g[1].length), L = G.flatMap(g => g[1]), U = moreUsed().map(k => L.find(m => m[0] === k)).filter(Boolean).slice(0, 4);
+  const row = m => `<button class="row setl" data-k="${m[0]}">${ic(m[1])}<span class="mn"><span class="nm">${m[2]}</span><small>${m[3]}</small></span>${ic('go', 'go')}</button>`;
+  const l = openSheet({ title: 'المزيد', html: '<div id="mrL"></div>' }), s = document.createElement('div'); s.className = 'msrch';
+  s.innerHTML = `<div class="srch">${ic('search')}<input id="mrQ" type="text" inputmode="search" enterkeyhint="search" placeholder="ابحث عن أداة" aria-label="ابحث عن أداة" autocomplete="off"><button class="ib hide" id="mrX" aria-label="مسح البحث">${ic('x')}</button></div>`; l.q('.sh').after(s);
+  const Q = l.q('#mrQ'), box = l.q('#mrL'), draw = () => { const q = Q.value.trim(), F = q ? moreFind(L, q) : null; l.q('#mrX').classList.toggle('hide', !Q.value);
+    box.innerHTML = F ? `<div class="grp">${F.length ? F.map(row).join('') : '<div class="empty">لا توجد نتائج. جرّب كلمة أخرى.</div>'}</div>` : (U.length ? `<div class="lab sec">آخر ما استخدمته</div><div class="grp rec">${U.map(m => `<button data-k="${m[0]}">${ic(m[1])}<span>${m[2]}</span></button>`).join('')}</div>` : '') + G.map(([g, K]) => `<div class="lab sec">${g}</div><div class="grp">${K.map(row).join('')}</div>`).join(''); if (F) l.q('.sb').scrollTop = 0; };
+  draw(); /* الطول ثابت، فلا تتحرك الخانة أثناء البحث */ box.style.minHeight = Math.min(box.offsetHeight, innerHeight * .8) + 'px';
+  Q.oninput = draw; Q.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); Q.blur(); } }; l.q('#mrX').onclick = () => { Q.value = ''; draw(); Q.focus({ preventScroll: true }); };
+  l.el.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { Q.blur(); l.go(() => runMore(b.dataset.k)); } });
 }
 
 /* ===== بياناتي: تعبئة النماذج بضغطة ===== */
@@ -3717,13 +3757,13 @@ const CAL = {
   open(way, f, ics) { if (way === 'file') download(f); else window.open(way === 'link' ? this.url : 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics), '_blank'); },
   async add(name, day, tm, id, old, upd) {
     const ics = icsOf(name, day, tm, id), f = new File([ics], cleanName(name) + '.ics', { type: 'text/calendar' }), good = LS.get('cal', ''); if (!IOS) return deliver([f], '', true);
-    await this.ready(ics); const W = this.WAYS.filter(w => w !== 'link' || this.url); if (W.includes(good)) { this.open(good, f, ics); const no = () => { LS.set('cal', ''); this.sheet(W, f, ics, old, upd); }; if (old) this.old(old, no); else toast(upd ? 'إذا ظهر الموعد فاضغط «تحديث الموعد» (Update Event)' : 'إذا ظهر الموعد فاضغط «إضافة» (Add)', 'لم يظهر', no); return 'cal'; } this.sheet(W, f, ics, old, upd); return 'cal';
+    await this.ready(ics); const W = this.WAYS.filter(w => w !== 'link' || this.url); if (W.includes(good)) { this.open(good, f, ics); const no = () => { LS.set('cal', ''); this.sheet(W, f, ics, old, upd); }; if (old) this.old(old, no); else toast(upd ? `إذا ظهر الموعد فاضغط «تحديث الموعد» ${EN('Update Event')}` : `إذا ظهر الموعد فاضغط «إضافة» ${EN('Add')}`, 'لم يظهر', no); return 'cal'; } this.sheet(W, f, ics, old, upd); return 'cal';
   },
   /* موعد أضيف قبل 1.8.2 برقم آخر، أو جهاز غير الآيفون: قد يبقى القديم، والتطبيق لا يستطيع حذفه */
-  old(day, no) { const l = openSheet({ title: 'الموعد القديم', html: `<p>إذا ظهر الموعد الجديد فاضغط «إضافة» (Add).</p><p>وإذا بقي الموعد القديم في التقويم بتاريخ <b>${longDay(day)}</b> فاحذفه من هناك، لأن التطبيق لا يستطيع حذفه.</p>`, foot: `<button class="btn" data-k>فهمت</button>${no ? '<button class="btn ghost" data-n>لم يظهر الموعد</button>' : ''}` }); l.q('[data-k]').onclick = () => Nav.close(l); if (no) l.q('[data-n]').onclick = () => l.go(no); },
+  old(day, no) { const l = openSheet({ title: 'الموعد القديم', html: `<p>إذا ظهر الموعد الجديد فاضغط «إضافة» ${EN('Add')}.</p><p>وإذا بقي الموعد القديم في التقويم بتاريخ <b>${longDay(day)}</b> فاحذفه من هناك، لأن التطبيق لا يستطيع حذفه.</p>`, foot: `<button class="btn" data-k>فهمت</button>${no ? '<button class="btn ghost" data-n>لم يظهر الموعد</button>' : ''}` }); l.q('[data-k]').onclick = () => Nav.close(l); if (no) l.q('[data-n]').onclick = () => l.go(no); },
   sheet(W, f, ics, old, upd) {
     let k = -1; const l = openSheet({ title: upd ? 'تحديث الموعد' : 'إضافة إلى التقويم', html: '<p id="clT"></p>', foot: '<button class="btn hide" data-yes>' + (upd ? 'نعم، تحدّث الموعد' : 'نعم، أُضيف الموعد') + '</button><button class="btn" data-go></button>' }), t = l.q('#clT'), go = l.q('[data-go]'), yes = l.q('[data-yes]');
-    const show = () => { t.textContent = k < 0 ? upd ? 'سيُفتح الموعد أمامك. اضغط «تحديث الموعد» (Update Event)، ثم ارجع إلى هنا.' : 'سيُفتح الموعد أمامك. اضغط «إضافة» (Add)، ثم ارجع إلى هنا.' : k < W.length ? upd ? 'هل تحدّث الموعد في التقويم؟ إذا لم يظهر الموعد فجرّب طريقة أخرى.' : 'هل أُضيف الموعد إلى التقويم؟ إذا لم يظهر الموعد فجرّب طريقة أخرى.' : 'لم تنجح الطرق المتاحة في هذا الجهاز. أرسل الموعد إلى بريدك، ثم افتحه من تطبيق «البريد» (Mail) واضغط «إضافة».'; go.textContent = k < 0 ? 'فتح الموعد' : k < W.length ? 'لا، جرّب طريقة أخرى' : 'إرسال الموعد'; yes.classList.toggle('hide', k < 0 || k >= W.length); go.classList.toggle('ghost', k >= 0 && k < W.length); }; show();
+    const show = () => { t.textContent = k < 0 ? upd ? `سيُفتح الموعد أمامك. اضغط «تحديث الموعد» ${EN('Update Event')}، ثم ارجع إلى هنا.` : `سيُفتح الموعد أمامك. اضغط «إضافة» ${EN('Add')}، ثم ارجع إلى هنا.` : k < W.length ? upd ? 'هل تحدّث الموعد في التقويم؟ إذا لم يظهر الموعد فجرّب طريقة أخرى.' : 'هل أُضيف الموعد إلى التقويم؟ إذا لم يظهر الموعد فجرّب طريقة أخرى.' : `لم تنجح الطرق المتاحة في هذا الجهاز. أرسل الموعد إلى بريدك، ثم افتحه من تطبيق «البريد» ${EN('Mail')} واضغط «إضافة».`; go.textContent = k < 0 ? 'فتح الموعد' : k < W.length ? 'لا، جرّب طريقة أخرى' : 'إرسال الموعد'; yes.classList.toggle('hide', k < 0 || k >= W.length); go.classList.toggle('ghost', k >= 0 && k < W.length); }; show();
     go.onclick = async () => { if (k >= W.length) { await deliver([f], '', true); return; } k++; if (k < W.length) this.open(W[k], f, ics); else LS.set('cal', 'none'); show(); }; yes.onclick = () => { LS.set('cal', W[k]); if (old) return l.go(() => this.old(old)); Nav.close(l); toast(upd ? 'تحدّث الموعد في التقويم' : 'أُضيف الموعد إلى التقويم'); };
   }
 };
