@@ -89,7 +89,7 @@ h1,h2,h3,p{margin:0}.hide{display:none!important}
 .ubar:not(.hide)+.qbar,.ubar:not(.hide)+.actbar,.ubar:not(.hide)+.qbar.hide+.vbar{border-top:0}.barw{display:contents}.vbar .lnd{display:none}
 @media (max-width:480px){.fs1 .ubar .i,.fs2 .ubar .i{display:none}}
 @media (max-height:480px){#uBar{display:none}.vbar .lnd{display:flex}.barw{display:flex;flex:none;background:var(--card);border-top:1px solid var(--line)}.barw>*{flex:1 1 0;min-width:0;border-top:0}.barw .actbar>.btn{flex:1 1 0;width:auto;max-width:none}.barw .ubar{padding-bottom:calc(10px + var(--sab));padding-top:10px;align-items:center}}
-@media (max-width:385px){.qbar .i{display:none}}@media (max-width:480px){.fs1 .qbar .i,.fs2 .qbar .i{display:none}}
+@media (max-width:480px){.qbar .i{display:none}}@media (max-width:600px){.fs1 .qbar .i,.fs2 .qbar .i{display:none}}
 .msrch{padding:4px 20px 6px;flex:none}.msrch .srch{margin:0}
 .rec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.rec button{min-height:92px;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:.875rem;font-weight:600;line-height:1.35;text-align:center;transition:transform .08s}.rec button:active{transform:scale(.96);background:var(--press)}.rec .i{color:var(--acc)}.fs2 .rec{grid-template-columns:repeat(2,minmax(0,1fr))}
 .en{white-space:nowrap}
@@ -351,6 +351,8 @@ select.inp{font:inherit;font-size:max(1.0625rem,16px);color:var(--tx);height:50p
 <symbol id="i-sum" viewBox="0 0 24 24"><path d="M17.500 7V4.500h-11L12 12l-5.500 7.500h11V17"/></symbol>
 <symbol id="i-show" viewBox="0 0 24 24"><path d="M3 4.500h18M4.500 4.500v10.500h15V4.500M12 15v3M8.500 21l3.500-3 3.500 3"/></symbol>
 <symbol id="i-ptr" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="M3.500 12h17M7 8.500L3.500 12 7 15.500M17 8.500l3.500 3.500-3.500 3.500M12 4v4M12 16v4"/></symbol>
+<symbol id="i-even" viewBox="0 0 24 24"><path d="M4 4.500v15M20 4.500v15"/><rect x="9.500" y="7.500" width="5" height="9" rx="1"/></symbol>
 <symbol id="i-fix2" viewBox="0 0 24 24"><path d="M4 18L8.500 6h1L14 18M5.500 14h7"/><path d="M15 12.500l2 2 4-4.500"/><path d="M4 21.500h16"/></symbol>
 <symbol id="i-grade" viewBox="0 0 24 24"><path d="M14 3.500H6A1.500 1.500 0 0 0 4.500 5v14A1.500 1.500 0 0 0 6 20.500h12a1.500 1.500 0 0 0 1.500-1.500v-8"/><path d="M8 12.500l3 3 9.500-10.500"/></symbol>
 <symbol id="i-small" viewBox="0 0 24 24"><path d="M9.500 3.500v6h-6M14.500 3.500v6h6M9.500 20.500v-6h-6M14.500 20.500v-6h6"/></symbol>
@@ -879,10 +881,21 @@ const Core = (() => {
     if (it.mode === 'tile') { const size = Math.max(9, Math.min(W / 26, 24, W * .62 / u)), w = u * size, dx = w + size * 3.2, dy = size * 6.5, at = []; let r = 0; for (let y = dy / 2; y < H + dy; y += dy, r++) for (let x = (r % 2 ? dx / 2 : 0); x < W + dx; x += dx) at.push({ x, y, rot: 28 }); return { text, dir, size, w, at }; }
     const size = Math.min(Math.hypot(W, H) * .72 / u, Math.min(W, H) * .17), w = u * size; return { text, dir, size, w, at: [{ x: W / 2, y: H / 2, rot: deg }] };
   }
+  /* النص المخفي فوق صورة الورقة (searchable) يتبع ما تحرّك، والكلمة المصحّحة لا يبقى نصها القديم */
+  function hidden(doc, items) {
+    const pages = doc.getPages(), by = new Map(), Z = N('Contents'); items.forEach(i => { if (i.type === 'mv' || i.type === 'fix') by.set(i.p, [...(by.get(i.p) || []), i]); });
+    by.forEach((I, n) => { const page = pages[n]; if (!page) return; const H = frame(page).H, c = page.node.lookup(Z), A = c instanceof L.PDFArray ? c.asArray() : c ? [page.node.get(Z)] : [], M = I.filter(i => i.type === 'mv'), F = I.filter(i => i.type === 'fix').map(f => { const m = f.mv && M.find(m => m.k === f.mv); return m ? { x: m.ox, y: m.oy, w: m.w, h: m.h } : f; }); let hit = false;
+      const out = A.map(ref => { const q = doc.context.lookup(ref); if (!(q instanceof L.PDFRawStream) || q.contents.length > 3e6) return ref; let t; try { t = L.arrayAsString(L.decodePDFRawStream(q).decode()); } catch (e) { return ref; } if (!/\b3 Tr\nq [\d.-]+ 0 0 1 /.test(t.slice(0, 400))) return ref;
+        const u = t.replace(/q ([\d.-]+) 0 0 1 ([\d.-]+) ([\d.-]+) cm\n[^Q]*Q\n/g, (a, k, X, Y) => { const x = +X, b = H - Y, on = r => x > r.x - 4 && x < r.x + Math.max(r.w * .7, r.w - 4) && b > r.y + r.h * .3 && b < r.y + r.h * 1.35; if (F.some(on)) return ''; const m = M.filter(m => x > m.ox - 4 && x < m.ox + m.w * .6 && b > m.oy + m.h * .3 && b < m.oy + m.h * 1.35).sort((p, q) => Math.abs(p.ox - x) - Math.abs(q.ox - x))[0]; return m ? a.replace(`${X} ${Y} cm`, `${num(x + m.x - m.ox)} ${num(+Y - m.y + m.oy)} cm`) : a; });
+        if (u === t) return ref; hit = true; return doc.context.register(doc.context.flateStream(u)); });
+      if (hit) page.node.set(Z, doc.context.obj(out)); });
+  }
   async function draw(doc, items, imgs, fid) {
-    const pages = doc.getPages(), cache = {};
+    const pages = doc.getPages(), cache = {}, pic = async k => cache[k] = cache[k] || (imgs[k].type === 'image/jpeg' ? await doc.embedJpg(imgs[k].bytes) : await doc.embedPng(imgs[k].bytes));
+    /* ما تحرّك من الورقة: تغطية الأماكن القديمة كلها أولاً، ثم القصاصات. الكلمة المصحّحة تحل محل قصاصتها */
+    const M = items.filter(i => i.type === 'mv'); if (M.length) { hidden(doc, items); const put = async (m, k, x, y) => { const page = pages[m.p]; if (!page || !imgs[k]) return; const f = frame(page), e = await pic(k); stamp(doc, page, f.M + `${num(m.w)} 0 0 ${num(m.h)} ${num(x)} ${num(f.H - y - m.h)} cm /{X} Do\n`, e.ref); }; for (const m of M) await put(m, m.cov, m.ox, m.oy); for (const m of M) if (!items.some(i => i.type === 'fix' && i.mv === m.k)) await put(m, m.src, m.x, m.y); } else if (items.some(i => i.type === 'fix')) hidden(doc, items);
     for (const it of items) {
-      const page = pages[it.p]; if (!page) continue; const f = frame(page), H = f.H;
+      const page = pages[it.p]; if (!page || it.type === 'mv') continue; const f = frame(page), H = f.H;
       if (it.type === 'text') {
         const F = await font(doc, fid), lay = layoutText(it, f.W, (t, s, d) => F.width(t, s, d)); let ops = f.M + rgb(it.color || '#000000');
         lay.lines.forEach(l => { if (l.text) ops += '\n' + F.ops(F.shape(l.text, l.dir), it.size, l.x, H - l.y, '{F}'); });
@@ -1053,7 +1066,7 @@ const Core = (() => {
       else S.push(...noteIcon(it.x, it.y, it.w, c));
     } else if (it.type === 'stamp') { const sw = it.h * .07; S.push({ t: 'rect', x: it.x + sw / 2, y: it.y + sw / 2, w: it.w - sw, h: it.h - sw, c, sw }, midText(it.text, it.x + it.h * .25, it.y + it.h * .52, it.w - it.h * .5, it.h * .56, m, { c, b: true })); }
     else if (it.type === 'mark') { const r = Math.min(it.w, it.h) / 2, sw = r * .1; S.push({ t: 'circ', x: it.x + it.w / 2, y: it.y + it.h / 2, r: +(r - sw / 2).toFixed(2), c, sw }); if (it.total) S.push({ t: 'circ', x: it.x + it.w / 2, y: it.y + it.h / 2, r: +(r * .86).toFixed(2), c, sw: sw * .5 }); S.push(midText(it.text, it.x + it.w * .16, it.y + it.h / 2, it.w * .68, r * .95, m, { c, b: true, dir: 'ltr' })); }
-    else if (it.type === 'fix') { S.push({ t: 'rect', x: it.x, y: it.y, w: it.w, h: it.h, fill: it.bg || '#FFFFFF' }); (it.ln || []).forEach(q => S.push({ t: 'rect', x: it.x + q.x, y: it.y + q.y, w: q.w, h: q.h, fill: q.c })); (it.tl || []).forEach(q => { const d = TextEngine.baseDir(q.t, it.rtl === false ? 'ltr' : 'rtl'); S.push({ t: 'txt', text: q.t, dir: d, size: q.s, w: m(q.t, q.s, d), x: it.x + q.x, y: it.y + it.base, c: q.c, b: q.b }); }); const t = it.text || ''; if (t) { const d = TextEngine.baseDir(t, it.rtl === false ? 'ltr' : 'rtl'), w = m(t, it.size, d); S.push({ t: 'txt', text: t, dir: d, size: it.size, w, x: it.al === 'l' ? it.x + it.ax : it.x + it.ax - w, y: it.y + it.base, c, b: it.b }); } }
+    else if (it.type === 'fix') { /* mv: الكلمة تحركت، ومكانها القديم مغطى من قبل */ if (!it.mv) S.push({ t: 'rect', x: it.x, y: it.y, w: it.w, h: it.h, fill: it.bg || '#FFFFFF' }); if (!it.mv) (it.ln || []).forEach(q => S.push({ t: 'rect', x: it.x + q.x, y: it.y + q.y, w: q.w, h: q.h, fill: q.c })); (it.tl || []).forEach(q => { const d = TextEngine.baseDir(q.t, it.rtl === false ? 'ltr' : 'rtl'); S.push({ t: 'txt', text: q.t, dir: d, size: q.s, w: m(q.t, q.s, d), x: it.x + q.x, y: it.y + it.base, c: q.c, b: q.b }); }); const t = it.text || ''; if (t) { const d = TextEngine.baseDir(t, it.rtl === false ? 'ltr' : 'rtl'), w = m(t, it.size, d); S.push({ t: 'txt', text: t, dir: d, size: it.size, w, x: it.al === 'l' ? it.x + it.ax : it.x + it.ax - w, y: it.y + it.base, c, b: it.b }); } }
     return S;
   }
   const noteIcon = (x, y, w, c) => [{ t: 'rect', x: x + .5, y: y + .5, w: w - 1, h: w - 1, fill: light(c, .45), c, sw: 1 }, ...[.3, .5, .7].map(k => ({ t: 'line', x1: x + w * .22, y1: y + w * k, x2: x + w * (k === .7 ? .58 : .78), y2: y + w * k, c: '#17171A', sw: 1 }))];
@@ -1161,9 +1174,9 @@ const Core = (() => {
 })();
 
 'use strict';
-const APP_VERSION = '1.9.1.3';
+const APP_VERSION = '1.9.2';
 /* نفس رقم الكاش في sw.js */
-const APP_BUILD = 26;
+const APP_BUILD = 27;
 /* true من الإصدارات السابقة تساوي 0.03 من حجم الخط */
 function boldW(b) { return b === true ? .03 : +b || 0; }
 const APP_URL = 'https://khalidmaz.github.io/pdfplus/';
@@ -1217,7 +1230,7 @@ async function loadRec(id) {
   return { id, meta, bytes: d.bytes, items: d.items || [], values: d.values || {}, imgs: d.imgs || {}, font: fontId(d.font), form: !!meta.form, rtl: meta.rtl !== false, def: d.base ? { base: d.base, els: d.els || [], eimgs: d.eimgs || {}, blank: !!d.blank } : null };
 }
 async function addFile(o) {
-  const meta = { id: uid(), name: o.name, size: o.bytes.length, pages: o.pages, created: Date.now(), opened: Date.now(), thumb: o.thumb || '', hash: o.hash || '', form: !!o.form, rtl: o.rtl !== false, locked: !!o.locked, dir: o.dir || '' };
+  const meta = { id: uid(), name: o.name, size: o.bytes.length, pages: o.pages, created: Date.now(), opened: Date.now(), thumb: o.thumb || '', hash: o.hash || '', form: !!o.form, rtl: o.rtl !== false, locked: !!o.locked, dir: o.dir || '', ...(o.tmp ? { tmp: true } : {}) };
   await DB.tx(['files', 'data'], 'readwrite', t => { t.objectStore('files').put(meta); t.objectStore('data').put({ id: meta.id, bytes: o.bytes, items: [], values: {}, imgs: {}, font: fontId(LS.get('font')), ...o.extra }); });
   files.push(meta); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   drawHome(); drawFiles(); return meta;
@@ -1529,7 +1542,7 @@ async function loadPages(me, keep) {
 }
 const dropCv = c => { if (c) { freeCv(c); c.remove(); } };
 function dropPage(it) { if (it.task) it.task.cancel(); if (it.loTask) it.loTask.cancel(); dropCv(it.cv); dropCv(it.lo); }
-function closeView() { const me = V; if (FD) closeFind(); if (me && (me.fresh || me.tmp) && !me.dirty) delFile(me.id); if (ED.on) ED.hide(); V = null; clearTimeout(vwT); clearTimeout(vwM); vwM = null; $('subBar').classList.add('hide'); $('tBar').classList.add('hide'); if (!me) return; me.pages.forEach(dropPage); pdfClose(me.doc); $('vwP').innerHTML = ''; vMsg(''); Object.values(me.imgs).forEach(m => { if (m.url) { URL.revokeObjectURL(m.url); delete m.url; } }); drawHome(); drawFiles(); }
+function closeView() { const me = V; if (FD) closeFind(); if (me && (me.fresh || me.tmp) && !me.dirty) delFile(me.id); if (ED.on) ED.hide(); V = null; MV.s = null; clearTimeout(vwT); clearTimeout(vwM); vwM = null; $('subBar').classList.add('hide'); $('tBar').classList.add('hide'); if (!me) return; me.pages.forEach(dropPage); pdfClose(me.doc); $('vwP').innerHTML = ''; vMsg(''); Object.values(me.imgs).forEach(m => { if (m.url) { URL.revokeObjectURL(m.url); delete m.url; } }); drawHome(); drawFiles(); }
 async function askLeave() {
   if (ED.on) { ED.close(); return; } const me = V; const a = await ask('الخروج بدون حفظ؟', 'في هذا الملف تعديلات لم تُحفظ.', [['حفظ والخروج', 'save'], ['الخروج بدون حفظ', 'drop', 'danger'], ['البقاء في الملف', null, 'ghost']]); if (!a || V !== me) return;
   if (a === 'save' && !await saveFile(true)) return; if (a === 'drop') { me.dirty = false; clearTimeout(draftT); await DB.del('drafts', me.id).catch(() => {}); } Nav.close(me.layer);
@@ -1594,8 +1607,8 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 const syncSave = () => { $('vSave').disabled = !V || !(V.dirty || V.design); $('vSave').textContent = V && V.design ? 'تم' : 'حفظ'; };
 async function saveFile(quiet) {
   const me = V; if (me && me.design) return saveDesign(quiet); if (!me || !me.dirty || saving) return true; if (ED.on) ED.close(); saving = true; $('vSave').disabled = true; $('vSave').textContent = 'جارٍ الحفظ…';
-  try { clearTimeout(draftT); const used = new Set(me.items.map(i => i.src)); Object.keys(me.imgs).forEach(k => { if (!used.has(k)) delete me.imgs[k]; });
-    const m = { ...me.meta, size: me.bytes.length, pages: me.pages.length || me.meta.pages, opened: Date.now() }; await DB.tx(['files', 'data', 'drafts'], 'readwrite', t => { t.objectStore('files').put(m); t.objectStore('data').put({ id: me.id, bytes: me.bytes, items: me.items, values: me.values, imgs: packImgs(me.imgs), font: me.font, ...packDef(me.def) }); t.objectStore('drafts').delete(me.id); });
+  try { clearTimeout(draftT); const used = new Set(me.items.flatMap(i => i.cov ? [i.src, i.cov] : [i.src])); Object.keys(me.imgs).forEach(k => { if (!used.has(k)) delete me.imgs[k]; });
+    delete me.meta.tmp; const m = { ...me.meta, size: me.bytes.length, pages: me.pages.length || me.meta.pages, opened: Date.now() }; await DB.tx(['files', 'data', 'drafts'], 'readwrite', t => { t.objectStore('files').put(m); t.objectStore('data').put({ id: me.id, bytes: me.bytes, items: me.items, values: me.values, imgs: packImgs(me.imgs), font: me.font, ...packDef(me.def) }); t.objectStore('drafts').delete(me.id); });
     Object.assign(me.meta, m); me.dirty = me.bytesDirty = me.tmp = false; retumb(me); if (!quiet) toast('حُفظ في «ملفاتي»', SEND_WORD, () => { if (V === me) sendRec(recOf(me), me.pw); }); return true;
   } catch (e) { console.warn('save', e); await tell('لم يُحفظ الملف', dbErr(e)); return false; } finally { saving = false; $('vSave').textContent = 'حفظ'; syncSave(); }
 }
@@ -1607,7 +1620,7 @@ async function retumb(me) { try { const rec = recOf(me); let b = rec.bytes; if (
 const vBase = () => Math.min($('vwS').clientWidth, 900);
 function vFit() { if (V) $('vwP').style.width = vBase() * V.z + 'px'; }
 function vAnchor(x, y) { let best = null, bd = 1e9; V.pages.forEach(it => { const r = it.el.getBoundingClientRect(), d = y < r.top ? r.top - y : y > r.bottom ? y - r.bottom : 0; if (d < bd) { bd = d; best = { el: it.el, fx: (x - r.left) / r.width, fy: (y - r.top) / r.height }; } }); return best; }
-function vZoom(z, a, x, y) { if (!V || !a) return; V.z = Math.min(6, Math.max(1, z)); vFit(); const S = $('vwS'), r = a.el.getBoundingClientRect(); S.scrollLeft += r.left + a.fx * r.width - x; S.scrollTop += r.top + a.fy * r.height - y; if (V.sel) drawSel(); vSoon(180); }
+function vZoom(z, a, x, y) { if (!V || !a) return; V.z = Math.min(6, Math.max(1, z)); vFit(); const S = $('vwS'), r = a.el.getBoundingClientRect(); S.scrollLeft += r.left + a.fx * r.width - x; S.scrollTop += r.top + a.fy * r.height - y; if (V.sel) drawSel(); else MV.again(); vSoon(180); }
 const vToggle = (x, y) => { if (V) vZoom(V.z > 1.2 ? 1 : 2.5, vAnchor(x, y), x, y); };
 function vSoon(ms) { clearTimeout(vwT); vwT = setTimeout(() => vPaint(false), ms); if (!vwM) vwM = setTimeout(() => { vwM = null; vPaint(true); }, 90); }
 function vDraw(it, sc) { const vp = it.pg.getViewport({ scale: sc }), cv = document.createElement('canvas'); cv.width = Math.max(1, Math.floor(vp.width)); cv.height = Math.max(1, Math.floor(vp.height)); return { cv, task: it.pg.render({ canvas: cv, canvasContext: cv.getContext('2d'), viewport: vp, annotationMode: 2 }) }; }
@@ -1729,10 +1742,10 @@ const imgUrl = k => { const m = V.imgs[k]; if (!m) return ''; return m.url || (m
 /* الكلمة المصحّحة قد تتعدى مكانها القديم */
 function boxOf(it) { if (it.type === 'fix' && it.text && it.size) { const w = measure(it.text, it.size, TextEngine.baseDir(it.text, it.rtl === false ? 'ltr' : 'rtl')), e = it.x + (it.ax || 0), a = it.al === 'l' ? e : e - w, x = Math.min(it.tl && it.tl.length ? a : it.x, a), r = Math.max(it.tl && it.tl.length ? a + w : it.x + it.w, a + w); return { x: x - .7, y: it.y, w: r - x + 1.4, h: it.h }; } if (it.type !== 'text') return { x: it.x, y: it.y, w: it.w, h: it.h }; return Core.layoutText(it, V.pages[it.p].w, measure).box; }
 function drawItems(p) {
-  p.ov.querySelector('.is').innerHTML = V.items.filter(i => i.p === p.n).map(it => { const b = boxOf(it), m = 5; let s = `<rect x="${b.x - m}" y="${b.y - m}" width="${b.w + m * 2}" height="${b.h + m * 2}" fill="none" pointer-events="all"/>`;
+  p.ov.querySelector('.is').innerHTML = MV.svg(p) + V.items.filter(i => i.p === p.n && i.type !== 'mv').map(it => { const b = boxOf(it), m = 5; let s = `<rect x="${b.x - m}" y="${b.y - m}" width="${b.w + m * 2}" height="${b.h + m * 2}" fill="none" pointer-events="all"/>`;
     if (it.type === 'text') s += Core.layoutText(it, p.w, measure).lines.map(l => txt(l, it.size, it.color)).join(''); else if (it.type === 'img') s += `<image href="${imgUrl(it.src)}" x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" preserveAspectRatio="none"/>`; else if (SHOW[it.type]) return SHOW[it.type](it, p); else s += markPath(it.type, it.x, it.y, it.w, it.h, it.color); return `<g class="it" data-it="${it.id}">${s}</g>`; }).join('');
   if (V.guides && V.sel && V.sel.p === p.n) p.ov.querySelector('.is').insertAdjacentHTML('beforeend', FX.guides(p));
-  if (V.sel && V.sel.p === p.n) drawSel(); else p.ov.querySelector('.ss').innerHTML = '';
+  if (V.sel && V.sel.p === p.n) drawSel(); else if (V.tool === 'mv' && MV.s && MV.s.p === p) MV.paint(p); else p.ov.querySelector('.ss').innerHTML = '';
 }
 function drawSel() { V.pages.forEach(p => { const g = p.ov.querySelector('.ss'); if (!V.sel || V.sel.p !== p.n) { if (g.firstChild) g.innerHTML = ''; return; } const b = boxOf(V.sel), k = p.w / p.el.clientWidth, m = 6 * k, red = V.sel.type === 'redact', o = (V.design || red) && (b.w < 40 * k || b.h < 40 * k) ? 16 * k : 0, gx = Math.max(0, 30 * k - b.w) / 2, gy = Math.max(0, 30 * k - b.h) / 2;
   g.innerHTML = `<rect x="${b.x - m}" y="${b.y - m}" width="${b.w + 2 * m}" height="${b.h + 2 * m}" fill="none" stroke="#FF9D1C" stroke-width="${2 * k}" stroke-dasharray="${6 * k} ${4 * k}" pointer-events="none"/>` + (red ? `<rect class="it" data-it="${V.sel.id}" style="cursor:move" x="${b.x - gx}" y="${b.y - gy}" width="${b.w + 2 * gx}" height="${b.h + 2 * gy}" fill="none" pointer-events="all"/>` : '') + (PIN[V.sel.type] ? '' : `<g class="hd2" style="cursor:nesw-resize"><circle cx="${b.x - m - o}" cy="${b.y + b.h + m + o}" r="${24 * k}" fill="none" pointer-events="all"/><circle cx="${b.x - m - o}" cy="${b.y + b.h + m + o}" r="${10 * k}" fill="#FF9D1C" stroke="#fff" stroke-width="${2.5 * k}"/></g>`); }); }
@@ -1761,8 +1774,8 @@ async function normImg(file, max, alpha) { const c = await imgCanvas(file, max),
 
 /* ---- الأشرطة ---- */
 const TIPS = { text: 'اضغط في الصفحة في مكان الكتابة', check: 'اضغط في مكان علامة الصح', cross: 'اضغط في مكان علامة الخطأ', date: 'اضغط في مكان التاريخ' };
-function setTool(t) { if (!V) return; V.tool = t; V.put = null; $('viewer').classList.toggle('arm', !!t); drawBar(); }
-const TNAME = { text: ['text', 'كتابة'], check: ['check', 'علامة صح'], cross: ['x', 'علامة خطأ'], date: ['date', 'تاريخ'], redact: ['hide', 'حجب نهائي'], hl: ['mark', 'تظليل النص'], note: ['note', 'ملاحظة'], fix: ['fix2', 'تصحيح كلمة'], pen: ['pen', 'قلم'], grade: ['grade', 'تصحيح ورقة'] };
+function setTool(t) { if (!V) return; if (V.tool === 'mv' && t !== 'mv') MV.leave(); V.tool = t; V.put = null; $('viewer').classList.toggle('arm', !!t); drawBar(); }
+const TNAME = { text: ['text', 'كتابة'], check: ['check', 'علامة صح'], cross: ['x', 'علامة خطأ'], date: ['date', 'تاريخ'], redact: ['hide', 'حجب نهائي'], hl: ['mark', 'تظليل النص'], note: ['note', 'ملاحظة'], fix: ['fix2', 'تصحيح كلمة'], mv: ['move', 'تحريك'], pen: ['pen', 'قلم'], grade: ['grade', 'تصحيح ورقة'] };
 /* شريط الأداة الأحمر. V.put: آخر توقيع أو صورة، حتى تُضاف مرة أخرى */
 function toolStrip() {
   const T = $('tBar'), it = V && V.sel, t = V && V.tool, D = DRAG[t]; let n = null, tip = '';
@@ -1789,7 +1802,7 @@ function putAgain(q = V.put) {
 /* أزرار كثيرة: صفّان في الجوال */
 const barMany = B => { const n = B.children.length, m = n > 6 && !!DRAG[V.tool]; B.classList.toggle('many', m); B.style.setProperty('--vc', Math.ceil(n / 2)); };
 /* الأدوات المهمة من «المزيد» بضغطة واحدة. تختفي أثناء الكتابة أو استخدام أداة أو تحديد عنصر */
-const QUICK = [['find', 'بحث'], ['hl', 'تظليل'], ['fix', 'تصحيح'], ['sum', 'ملخص'], ['word', '<bdi>Word</bdi>']];
+const QUICK = [['find', 'بحث'], ['hl', 'تظليل'], ['fix', 'تصحيح'], ['mv', 'تحريك'], ['sum', 'ملخص'], ['word', '<bdi>Word</bdi>']];
 function quickBar() {
   const Q = $('qBar'), on = !!V && !V.design && !V.tool && !V.sel && !V.put && !ED.on; Q.classList.toggle('hide', !on); if (!on) return;
   const L = QUICK.map(q => [q, MORE.find(m => m[0] === q[0])]).filter(x => !V.locked || x[1][6]), k = L.map(x => x[0][0]).join(); if (Q._k === k) return; Q._k = k;
@@ -1844,7 +1857,7 @@ function startTool(t) {
   const pt = (pg, e) => { const r = pg.el.getBoundingClientRect(), k = pg.w / r.width; return { x: (e.clientX - r.left) * k, y: (e.clientY - r.top) * k }; };
   S.addEventListener('touchstart', e => { lastTouch = Date.now(); if (!V) return;
     if (e.touches.length === 2) { e.preventDefault(); if (dr) { dr = null; } dragStop(false); const m = mid(e.touches); p = { d: m.d, z: V.z, a: vAnchor(m.x, m.y) }; st = null; tap = null; }
-    else if (e.touches.length === 1 && !p) { const it = itOf(e); if (onHd(e) || (it && it === V.sel)) { e.preventDefault(); st = null; return; } if (DRAG[V.tool]) { /* مع القلم الإلكتروني: الإصبع يحرّك الصفحة والقلم يكتب */ if (!DRAG[V.tool].pan && !(V.pencil && DRAG[V.tool].ink && e.touches[0].touchType === 'direct')) e.preventDefault(); st = null; return; } st = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now(), z: !e.target.closest('.fld:not(.ro),.it') && !V.tool }; } }, { passive: false });
+    else if (e.touches.length === 1 && !p) { const it = itOf(e); if (onHd(e) || (it && it === V.sel)) { e.preventDefault(); st = null; return; } if (DRAG[V.tool]) { /* مع القلم الإلكتروني: الإصبع يحرّك الصفحة والقلم يكتب */ if ((!DRAG[V.tool].pan || DRAG[V.tool].grab && DRAG[V.tool].grab(e)) && !(V.pencil && DRAG[V.tool].ink && e.touches[0].touchType === 'direct')) e.preventDefault(); st = null; return; } st = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now(), z: !e.target.closest('.fld:not(.ro),.it') && !V.tool }; } }, { passive: false });
   S.addEventListener('touchmove', e => { if (p && e.touches.length >= 2) { if (e.cancelable) e.preventDefault(); const m = mid(e.touches); vZoom(p.z * m.d / p.d, p.a, m.x, m.y); } else if (dr) { if (e.cancelable) e.preventDefault(); } else if (st && Math.hypot(e.touches[0].clientX - st.x, e.touches[0].clientY - st.y) > 12) { st = null; tap = null; } }, { passive: false });
   S.addEventListener('touchend', e => { lastTouch = Date.now(); if (e.touches.length) return; if (p) { p = null; st = null; return; } if (!st || !st.z || Date.now() - st.t > 300) { st = null; return; } const c = { x: st.x, y: st.y, t: Date.now() }; st = null; if (tap && c.t - tap.t < 350 && Math.hypot(c.x - tap.x, c.y - tap.y) < 40) { e.preventDefault(); tap = null; vToggle(c.x, c.y); } else tap = c; }, { passive: false });
   S.addEventListener('touchcancel', () => { p = st = tap = null; });
@@ -1875,7 +1888,7 @@ function startTool(t) {
     if ((e.key === 's' || e.key === 'س') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); return saveFile(); } if (V.sel && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); $('vBar').querySelector('[data-b=del]').click(); return; }
     const mvk = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key]; if (V.sel && mvk && !PIN[V.sel.type]) { e.preventDefault(); const k = e.shiftKey ? 10 : 1; V.sel.x += mvk[0] * k; V.sel.y += mvk[1] * k; drawItems(V.pages[V.sel.p]); return touch(); }
     if (/^[+=\-]$/.test(e.key) && !e.ctrlKey && !e.metaKey) { e.preventDefault(); const r = S.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; vZoom(V.z * (e.key === '-' ? .8 : 1.25), vAnchor(x, y), x, y); } });
-  window.addEventListener('resize', () => { if (V) { vFit(); if (V.sel) drawSel(); vSoon(150); } });
+  window.addEventListener('resize', () => { if (V) { vFit(); if (V.sel) drawSel(); else MV.again(); vSoon(150); } });
 })();
 
 /* ===== الترتيب بالسحب: قائمة أو شبكة ===== */
@@ -1986,7 +1999,7 @@ $('pgOk').onclick = async () => {
   catch (e) { console.warn('arrange', e); tell('لم يُطبّق الترتيب', errText(e)); }
 };
 const freeName = base => { let n = base, i = 2; while (files.some(f => f.name === n)) n = base + ' (' + i++ + ')'; return n; };
-async function saveNew(name, bytes) { const inf = await inspect(bytes, { silent: true }); return addFile({ name: freeName(name), bytes, ...inf }); }
+async function saveNew(name, bytes, x) { const inf = await inspect(bytes, { silent: true }); return addFile({ name: freeName(name), bytes, ...inf, ...x }); }
 $('pgBar').addEventListener('click', async e => {
   const b = e.target.closest('[data-pb]'), me = PG; if (!b || !me) return; const k = b.dataset.pb, pick = me.list.filter(x => me.sel.has(x.k)), name = me.rec.meta.name;
   if (k === 'all' || k === 'none') { me.sel.clear(); if (k === 'all') me.list.forEach(x => me.sel.add(x.k)); marks(); return writeRange(); }
@@ -2225,7 +2238,7 @@ const GUIDE = [
     ['زر <b>حفظ</b> يحفظ التعديلات داخل التطبيق. وإذا أُغلق التطبيق قبل الحفظ، تُسترجع التعديلات عند فتح الملف.', 'تخزين مسودة ضاع استرجاع'],
     ['تبقى الكتابة والتواقيع قابلة للنقل والتعديل كلما فتحت الملف هنا، حتى بعد الحفظ.', 'تغيير لاحقاً']]],
   ['أدوات الملف', [
-    ['الأدوات الأكثر فائدة تظهر في سطر فوق الأزرار عند فتح الملف: <b>بحث</b> و<b>تظليل</b> و<b>تصحيح</b> و<b>ملخص</b> و<b>Word</b>. يختفي السطر أثناء الكتابة أو استخدام أداة، ويعود بعد <b>تم</b>. وإذا كان الجوال بالعرض فالأدوات نفسها في <b>المزيد</b>.', 'شريط سريع سريعة اختصار أزرار'],
+    ['الأدوات الأكثر فائدة تظهر في سطر فوق الأزرار عند فتح الملف: <b>بحث</b> و<b>تظليل</b> و<b>تصحيح</b> و<b>تحريك</b> و<b>ملخص</b> و<b>Word</b>. يختفي السطر أثناء الكتابة أو استخدام أداة، ويعود بعد <b>تم</b>. وإذا كان الجوال بالعرض فالأدوات نفسها في <b>المزيد</b>.', 'شريط سريع سريعة اختصار أزرار'],
     ['باقي الأدوات في <b>المزيد</b>. اكتب اسم الأداة أو كلمة قريبة منه في <b>ابحث عن أداة</b>، وزر <b>X</b> يمسح البحث.', 'قائمة إيجاد دور وين مكان'],
     ['في أعلى <b>المزيد</b> يظهر <b>آخر ما استخدمته</b>: آخر أربع أدوات، لتفتحها بضغطة واحدة.', 'أخيرة سابقة حديثة']]],
   ['تعبئة النماذج', [
@@ -2345,6 +2358,13 @@ const GUIDE = [
     ['الكلمة الجديدة بحجم الأصلية، وبخط عريض إذا كانت كذلك. غيّر <b>الحجم</b> و<b>السماكة</b> بزري الناقص والزائد في الشريط. السماكة ست درجات، من الخط العادي إلى الأعرض. واضغط الكلمة بعد تغييرها لتعديلها، أو لتغييرها من <b>أصغر</b> و<b>أكبر</b> و<b>أنحف</b> و<b>أعرض</b>.', 'حجم تكبير تصغير عريض غامق سماكة سميك رفيع نحيف بولد bold'],
     ['الحدود: إذا كان النص أطول من مكانه تتحرك باقي كلمات السطر، ويصغر الخط إذا لم يكفِ السطر، ولا ينتقل الكلام إلى سطر جديد. والخط قريب من الأصلي وليس نفسه، والخلفية المزخرفة قد تُظهر التغطية. ولا يعمل في الورقة المصوّرة، إلا إذا حفظتها باختيار <b>صورة الورقة مع النص</b> من <b>استخراج النص</b>.', 'خط خلفية مصورة'],
     ['النص القديم يُغطّى لكنه يبقى داخل الملف. لإخفاء معلومة سرية استخدم <b>حجب نهائي</b>.', 'سري إخفاء حذف']]],
+  ['تحريك كلمة أو مربع', [
+    ['اضغط <b>تحريك</b> فوق الأزرار، أو <b>المزيد</b> ثم <b>الكتابة والعلامات</b> ثم <b>تحريك كلمة</b>. اضغط الكلمة أو مربع الاختيار، فتكبر الصفحة على السطر ويظهر حولها إطار أحمر، ثم اسحبها إلى مكانها. الحجم لا يتغير، والمكان القديم يأخذ لون الورقة. ويعمل في الورقة المصوّرة أيضاً.', 'نقل سحب ازاحة زحزحة ترتيب مربع اختيار مصورة'],
+    ['المسافات تظهر بالمليمتر أثناء السحب: <b>برتقالي</b> قبل التساوي و<b>أخضر</b> عنده، وتقف الكلمة عند المكان المتساوي. والخط المتقطع يبيّن استواء السطر أو حافة العناصر التي تحت بعضها.', 'مسافة مسافات محاذاة استواء خط ارشاد ليزر سمارت قايد smart guide'],
+    ['<b>في السطر والعمود:</b> السحب يميناً أو يساراً يبقي الكلمة على سطرها. وللنقل إلى الأعلى أو الأسفل اسحبها في ذلك الاتجاه، فتظهر المسافة عن العنصر الذي فوقها والذي تحتها.', 'طول عرض عمودي افقي تحت بعض قائمة'],
+    ['<b>مسافات متساوية</b> يوزّع عناصر الصف أو العمود بضغطة واحدة: الأول والأخير يبقيان مكانهما، ويتوزع ما بينهما. وعنوان السطر لا يتحرك. وإذا كان للعنصر جيران في الاتجاهين تختار <b>الصف</b> أو <b>العمود</b>.', 'توزيع تلقائي متساوي شبكة مربعات'],
+    ['لتحريك أكثر من كلمة معاً اسحب أحد طرفي الإطار حتى يشملها، ولو كانت السطر كله. ولفصل المربع عن كلمته ضيّق الإطار. و<b>تراجع</b> يعيد آخر حركة، و<b>تم</b> في الشريط الأحمر ينهي الأداة، ثم اضغط <b>حفظ</b>.', 'توسيع تضييق تحديد اكثر من كلمة سطر كامل'],
+    ['الحدود: الخلفية المظللة أو المزخرفة قد يظهر فيها أثر، والخط الذي يمر بالكلمة لا يتحرك معها. وفي ملف <bdi>PDF</bdi> العادي يبقى النص الأصلي في مكانه عند النسخ والبحث في التطبيقات الأخرى. وفي <b>صورة الورقة مع النص</b> ينتقل النص مع الكلمة.', 'خلفية اثر نسخ بحث']]],
   ['تصحيح الأوراق', [
     ['من <b>أدوات المعلم</b> اختر <b>تصحيح ورقة</b>، أو من <b>المزيد</b> داخل الملف. اختر <b>صح</b> أو <b>خطأ</b> ثم اضغط مكان العلامة، أو <b>قلم</b> للكتابة.', 'مدرس طالب اختبار واجب علامة امتحان'],
     ['<b>درجة</b>: اختر الدرجة بزري الزيادة والنقص (نصف درجة كل مرة)، أو اضغط الرقم لكتابته، ثم اضغط مكانها.', 'درجات نقاط علامات'],
@@ -2386,7 +2406,7 @@ const GUIDE = [
     ['<b>ملخص:</b> اضغط <b>ملخص</b> فوق الأزرار، أو من <b>المزيد</b>. أهم النقاط والتواريخ والمبالغ، و<b>شروط مهمة</b> مثل التجديد التلقائي والإنهاء والغرامات والمهل، والمطلوب منك، مع رقم الصفحة. <b>مختصر</b>: نحو ثلث طول الملف، وكل معلومة مرة واحدة. <b>مفصّل</b>: نقاط أكثر وشرح أطول. لا يغني عن قراءة العقد قبل التوقيع.', 'تلخيص اختصار مختصر خلاصة عقد summary شروط تجديد إنهاء غرامة مهلة'],
     ['<b>إذا تأخرت الخدمة:</b> يعيد التطبيق المحاولة مرة واحدة بنفسه، ثم يتوقف: بعد 3 دقائق على الأكثر في الملخص، و10 دقائق في الترجمة وقراءة الأوراق. زر <b>إيقاف</b> يغلق العملية فوراً، لكن ما أُرسل قبله يكون قد وصل إلى <bdi>Google</bdi>.', 'تعليق علق بطيء انتظار إلغاء توقف مهلة وقت'],
     ['<b>تعديل النص المستخرج:</b> اضغط أي سطر، وعدّله ثم اضغط <b>تم</b>. امسح النص كله لحذف السطر، وزر <b>تراجع</b> يرجع آخر خطوة. السطر الأحمر غير مؤكد، فاضغطه لتصحيحه أو تأكيده.', 'أحمر خطأ مراجعة شك تعديل تغيير سطر حذف قلم'],
-    ['<b>تعديل صورة الورقة قبل حفظها:</b> في المعاينة اضغط <b>تعديل</b>، فتُفتح الورقة على <b>تصحيح كلمة</b>. غيّر الكلمة ثم اضغط <b>حفظ</b> في الأعلى. وإذا خرجت بدون حفظ لا تبقى الورقة في <b>ملفاتي</b>.', 'معاينة تصحيح كلمة ورقة مصورة تغيير'],
+    ['<b>تعديل صورة الورقة قبل حفظها:</b> في المعاينة اضغط <b>تعديل</b>، فتُفتح الورقة على <b>تصحيح كلمة</b>. غيّر الكلمة، أو رتّب المسافات بأداة <b>تحريك</b>، ثم اضغط <b>حفظ</b> في الأعلى. وإذا خرجت بدون حفظ لا تبقى الورقة في <b>ملفاتي</b>.', 'معاينة تصحيح كلمة ورقة مصورة تغيير'],
     ['<b>مفتاح <bdi>Gemini</bdi>:</b> من <b>الإعدادات</b>. مجاني، تُدخله مرة واحدة ويبقى في جهازك. يلزم للأوراق المصورة وأسماء خاناتها والترجمة والملخص فقط.', 'ذكاء اصطناعي جيميني api key مفتاح نموذج سرعة'],
     ['<b>ما الذي يُرسل؟</b> في استخراج نص الورقة المصورة وقراءة أسماء خاناتها والترجمة والملخص يُرسل محتوى الصفحات إلى <bdi>Google</bdi>، ويسألك التطبيق قبل كل مرة. ما حجبته حجباً نهائياً لا يُرسل. لا تستخدمها لملف سري.', 'خصوصية سرية أمان نت انترنت جوجل قوقل'],
   ]],
@@ -2707,7 +2727,7 @@ async function rasterPages(bytes, rd) {
 /* ===== أدوات تعمل بالسحب فوق الصفحة ===== */
 const DRAG = {}; let DG = null;
 function dragStart(pg, e, at, it) {
-  if (DG) return; e.preventDefault(); const t = DRAG[V.tool], q = at(e); DG = { id: e.pointerId, pg, at, t, q, it, x: e.clientX, y: e.clientY, live: false, pts: [q] }; if (t.live) { if (V.sel) unselect(); DG.live = true; t.start && t.start(DG); }
+  if (DG) return; e.preventDefault(); let t = DRAG[V.tool]; const q = at(e); /* grab: السحب يبدأ من العنصر المحدد، وغيره يحرّك الصفحة */ if (t.grab && t.grab(e)) t = t.hold; DG = { id: e.pointerId, pg, at, t, q, it, x: e.clientX, y: e.clientY, live: false, pts: [q] }; if (t.live) { if (V.sel) unselect(); DG.live = true; t.start && t.start(DG); }
   window.addEventListener('pointermove', dragMove, { capture: true, passive: false }); window.addEventListener('pointerup', dragUp, true); window.addEventListener('pointercancel', dragNo, true);
 }
 function dragMove(e) { const d = DG; if (!d || e.pointerId !== d.id || !V) return; e.preventDefault(); if (!d.live) { if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 5) return; d.live = true; if (V.sel) unselect(); if (!d.t.pan) d.t.start && d.t.start(d); }
@@ -2715,7 +2735,7 @@ function dragMove(e) { const d = DG; if (!d || e.pointerId !== d.id || !V) retur
 const dragUp = e => { if (DG && e.pointerId === DG.id) dragStop(true); }, dragNo = e => { if (DG && e.pointerId === DG.id) dragStop(false); };
 function dragStop(ok) {
   const d = DG; if (!d) return; DG = null; window.removeEventListener('pointermove', dragMove, { capture: true }); window.removeEventListener('pointerup', dragUp, true); window.removeEventListener('pointercancel', dragNo, true); if (!V) return; const g = d.pg.ov.querySelector('.ss'); if (d.pre) g.innerHTML = '';
-  if (!ok) return; if (d.live && !d.t.pan) return d.t.end(d); if (d.live && d.p && Math.hypot(d.p.x - d.q.x, d.p.y - d.q.y) > 12) return; if (d.t.tap && d.t.tap(d)) return; if (d.it) select(d.it); else unselect();
+  if (!ok) { if (d.live && d.t.no) d.t.no(d); return; } if (d.live && !d.t.pan) return d.t.end(d); if (d.live && d.p && Math.hypot(d.p.x - d.q.x, d.p.y - d.q.y) > 12) return; if (d.t.tap && d.t.tap(d)) return; if (d.it) select(d.it); else unselect();
 }
 /* المستطيل المسحوب، داخل حدود الصفحة */
 function dragBox(d) { const c = (v, m) => Math.max(0, Math.min(m, v)), x0 = c(d.q.x, d.pg.w), y0 = c(d.q.y, d.pg.h), x1 = c(d.p.x, d.pg.w), y1 = c(d.p.y, d.pg.h); return { x: Math.min(x0, x1), y: Math.min(y0, y1), w: Math.abs(x1 - x0), h: Math.abs(y1 - y0) }; }
@@ -2760,7 +2780,7 @@ function wmSheet() {
 /* ---- «المزيد» داخل الملف ---- */
 const MORE = [['me', 'user', 'تعبئة بياناتي', 'الاسم والهاتف وغيرها في خانات النموذج', () => fillMe(), () => V.form], ['redact', 'hide', 'حجب نهائي', 'حذف معلومات من الملف قبل إرساله', () => setTool('redact')], ['wm', 'drop', 'علامة مائية', 'مثل: نسخة لغرض كذا فقط', () => wmSheet()], ['bulk', 'users', 'تعبئة لعدة أشخاص', 'من جدول أو ملف <bdi>Excel</bdi>', () => openBulk(), () => V.form], ['design', 'fnew', 'تعديل النموذج', 'تغيير الخانات وإضافتها وترتيبها', () => designThis(), () => V.def], ['mkform', 'fnew', 'إضافة خانات', 'نسخة من الملف فيها خانات للتعبئة', () => formFromView(), () => !V.def], ['qr', 'qr', 'رمز <bdi>QR</bdi>', 'رابط أو رقم يُقرأ بالكاميرا', () => addQr()]];
 /* كلمات أخرى تعرف بها الأداة في البحث */
-const MORE_K = { find: 'دور ايجاد', cmp: 'قارن فرق اختلاف تغيير عقد', exp: 'صلاحية تذكير موعد عقد تأمين إقامة رخصة جواز', show: 'بروجكتر داتاشو شاشة سلايد شرح محاضرة', text: 'نسخ سكان مصورة صورة قراءة ocr', word: 'وورد docx تعديل', trans: 'ترجم انجليزي عربي translate لغة', sum: 'تلخيص اختصار خلاصة مختصر', hl: 'هايلايت فسفوري خط تحت لون تحديد تسطير شطب', note: 'كومنت علامة', pen: 'رسم خط شخبطة يد ممحاة', fix: 'تعديل نص غلط خطأ إملائي استبدال', grade: 'مدرس معلم طالب اختبار واجب علامة ختم درجة', qr: 'كيو ار باركود كود واتساب', me: 'اسمي معلوماتي تلقائي', design: 'تصميم تحرير حقول', mkform: 'إنشاء نموذج حقول استمارة', bulk: 'جماعي مجموعة دفعة اكسل excel أسماء', pn: 'ترقيم رقم صفحة عد', hand: 'سلايد توزيع ورقة', copies: 'طالب معلم اجابات حل', redact: 'إخفاء تغطية طمس سرية خصوصية', wm: 'ختم حماية بطاقة', pw: 'حماية تشفير باسورد password سري رمز', small: 'ضغط تقليل خفيف ميغا ايميل', unlock: 'محمي مقفل باسورد فتح' };
+const MORE_K = { find: 'دور ايجاد', cmp: 'قارن فرق اختلاف تغيير عقد', exp: 'صلاحية تذكير موعد عقد تأمين إقامة رخصة جواز', show: 'بروجكتر داتاشو شاشة سلايد شرح محاضرة', text: 'نسخ سكان مصورة صورة قراءة ocr', word: 'وورد docx تعديل', trans: 'ترجم انجليزي عربي translate لغة', sum: 'تلخيص اختصار خلاصة مختصر', hl: 'هايلايت فسفوري خط تحت لون تحديد تسطير شطب', note: 'كومنت علامة', pen: 'رسم خط شخبطة يد ممحاة', fix: 'تعديل نص غلط خطأ إملائي استبدال', mv: 'نقل سحب ازاحة زحزحة محاذاة ترتيب مسافة مسافات متساوية توزيع مربع مربعات سمارت قايد smart guide move', grade: 'مدرس معلم طالب اختبار واجب علامة ختم درجة', qr: 'كيو ار باركود كود واتساب', me: 'اسمي معلوماتي تلقائي', design: 'تصميم تحرير حقول', mkform: 'إنشاء نموذج حقول استمارة', bulk: 'جماعي مجموعة دفعة اكسل excel أسماء', pn: 'ترقيم رقم صفحة عد', hand: 'سلايد توزيع ورقة', copies: 'طالب معلم اجابات حل', redact: 'إخفاء تغطية طمس سرية خصوصية', wm: 'ختم حماية بطاقة', pw: 'حماية تشفير باسورد password سري رمز', small: 'ضغط تقليل خفيف ميغا ايميل', unlock: 'محمي مقفل باسورد فتح' };
 const moreUsed = () => { const L = LS.get('moreUsed', []); return Array.isArray(L) ? L : []; };
 function runMore(k) { const m = MORE.find(x => x[0] === k); if (!V || !m) return; LS.set('moreUsed', [k, ...moreUsed().filter(x => x !== k)].slice(0, 8)); setTool(null); m[4](); }
 /* البنود التي فيها كل الكلمات، وإلا الأقرب. والمرادفات العامة لا تظهر إلا إذا لم توجد الكلمة نفسها */
@@ -3120,7 +3140,7 @@ async function saveDesign(quiet) {
   try {
     const used = new Set(me.items.map(i => i.src)), eimgs = {}; Object.keys(me.imgs).forEach(k => { if (used.has(k)) eimgs[k] = me.imgs[k]; });
     const r = await busy('جارٍ إنشاء النموذج…', async () => { await loadCore(); await loadFont(me.font); const c = await Core.compile(me.bytes, fxParts(me.items), eimgs, me.font); return { ...c, inf: await inspect(c.bytes, { silent: true }) }; }), ok = new Set([...r.names, ...me.fields.keys()]), values = {}, K = me.keep; Object.keys(K.values).forEach(n => { if (ok.has(n)) values[n] = K.values[n]; });
-    const m = { ...me.meta, size: r.bytes.length, pages: r.inf.pages, thumb: r.inf.thumb, form: true, hash: '', opened: Date.now() }; await DB.tx(['files', 'data', 'drafts'], 'readwrite', t => { t.objectStore('files').put(m); t.objectStore('data').put({ id: me.id, bytes: r.bytes, items: K.items, values, imgs: packImgs(K.imgs), font: me.font, ...packDef({ base: me.bytes, els: me.items, eimgs, blank: me.blank }) }); t.objectStore('drafts').delete(me.id); });
+    delete me.meta.tmp; const m = { ...me.meta, size: r.bytes.length, pages: r.inf.pages, thumb: r.inf.thumb, form: true, hash: '', opened: Date.now() }; await DB.tx(['files', 'data', 'drafts'], 'readwrite', t => { t.objectStore('files').put(m); t.objectStore('data').put({ id: me.id, bytes: r.bytes, items: K.items, values, imgs: packImgs(K.imgs), font: me.font, ...packDef({ base: me.bytes, els: me.items, eimgs, blank: me.blank }) }); t.objectStore('drafts').delete(me.id); });
     Object.assign(me.meta, m); me.dirty = me.bytesDirty = me.fresh = false; drawHome(); drawFiles(); saving = false; if (quiet) return true;
     const id = me.id; await Nav.close(me.layer); await openFile(id); if (V && V.id === id) { retumb(V); toast('النموذج جاهز. اضغط أي خانة برتقالية لتعبئتها'); } return true;
   } catch (e) { console.warn('design', e); await tell('لم يُحفظ النموذج', /quota/i.test(String(e && e.name)) ? dbErr(e) : errText(e)); return false; } finally { saving = false; syncSave(); }
@@ -3841,10 +3861,10 @@ async function runFind() {
 }
 function paintFind() {
   const F = FD; if (!F) return; const by = new Map(); F.hits.forEach((h, i) => { if (!by.has(h.p)) by.set(h.p, []); by.get(h.p).push([h, i]); });
-  F.me.pages.forEach(p => { p.ov.querySelector('.fd').innerHTML = (by.get(p.n) || []).map(([h, i]) => h.b.map(b => `<rect x="${(b.x - 1).toFixed(1)}" y="${(b.y - 1).toFixed(1)}" width="${(b.w + 2).toFixed(1)}" height="${(b.h + 2).toFixed(1)}" rx="1.5" fill="${i === F.at ? '#FF9D1C' : '#FFD54A'}" fill-opacity="${i === F.at ? .55 : .4}"${i === F.at ? ' stroke="#B4201B" stroke-width="1.2"' : ''}/>`).join('')).join(''); });
+  F.me.pages.forEach(p => { p.ov.querySelector('.fd').innerHTML = (by.get(p.n) || []).map(([h, i]) => mvBoxes(p, h.b).map(b => `<rect x="${(b.x - 1).toFixed(1)}" y="${(b.y - 1).toFixed(1)}" width="${(b.w + 2).toFixed(1)}" height="${(b.h + 2).toFixed(1)}" rx="1.5" fill="${i === F.at ? '#FF9D1C' : '#FFD54A'}" fill-opacity="${i === F.at ? .55 : .4}"${i === F.at ? ' stroke="#B4201B" stroke-width="1.2"' : ''}/>`).join('')).join(''); });
   $('fdN').innerHTML = !F.q ? '' : F.hits.length ? `<bdi>${F.at + 1}</bdi> من <bdi>${F.hits.length}</bdi>` : 'لا نتائج'; $('fdU').disabled = $('fdD').disabled = F.hits.length < 2; const m = F.q && !F.hits.length && F.none; $('fdM').classList.toggle('hide', !m); if (m) $('fdM').textContent = NODOC;
 }
-function showHit() { const F = FD, h = F && F.hits[F.at]; if (!h) return; const p = F.me.pages[h.p], S = $('vwS'), s = S.getBoundingClientRect(), r = p.el.getBoundingClientRect(), k = r.width / p.w, b = h.b[0]; if (!b) return; const v = window.visualViewport, vis = Math.min(s.bottom, v ? v.offsetTop + v.height : 1e9) - s.top; S.scrollTop += r.top + b.y * k - s.top - vis * .4; if (F.me.z > 1.05) S.scrollLeft += r.left + (b.x + b.w / 2) * k - s.left - s.width / 2; vSoon(60); F.snap(); }
+function showHit() { const F = FD, h = F && F.hits[F.at]; if (!h) return; const p = F.me.pages[h.p], S = $('vwS'), s = S.getBoundingClientRect(), r = p.el.getBoundingClientRect(), k = r.width / p.w, b = mvBoxes(p, h.b)[0]; if (!b) return; const v = window.visualViewport, vis = Math.min(s.bottom, v ? v.offsetTop + v.height : 1e9) - s.top; S.scrollTop += r.top + b.y * k - s.top - vis * .4; if (F.me.z > 1.05) S.scrollLeft += r.left + (b.x + b.w / 2) * k - s.left - s.width / 2; vSoon(60); F.snap(); }
 const stepFind = d => { const F = FD; if (!F || !F.hits.length) return; F.at = (F.at + d + F.hits.length) % F.hits.length; paintFind(); showHit(); };
 $('fdQ').addEventListener('input', () => { $('fdX').classList.toggle('hide', !$('fdQ').value); clearTimeout(fdT); fdT = setTimeout(runFind, 180); });
 $('fdQ').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (FD && FD.hits.length && FD.q === qNorm($('fdQ').value)) stepFind(e.shiftKey ? -1 : 1); else runFind(); if (TOUCH) $('fdQ').blur(); } });
@@ -3900,11 +3920,11 @@ DRAG.hl = {
   bar() { const o = hlo(); return `<div class="opts"><div class="seg">${[['hl', 'تظليل'], ['under', 'تسطير'], ['strike', 'شطب']].map(x => `<button data-m="${x[0]}" class="${o.mode === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}</div>${sws('hl', (HLK[o.mode] || HLK.hl)[1], o.color)}</div>`; },
   tip: () => 'اسحب فوق النص، أو اضغط كلمة. وللتنقل حرّك بإصبعين.', main: () => '', act: k => INK.act(k),
   click(e) { const m = e.target.closest('[data-m]'), c = e.target.closest('[data-c]'); if (m) LS.set('hlMode', m.dataset.m); if (c) LS.set((HLK[hlo().mode] || HLK.hl)[0], c.dataset.c); if (m || c) drawBar(); },
-  start(d) { d.T = d.pg.tx && d.pg.tx.snap ? d.pg.tx : null; if (!d.T) snapText(d.pg).then(t => { d.T = t; }); },
+  start(d) { d.T = d.pg.tx && d.pg.tx.snap ? mvText(d.pg, d.pg.tx) : null; if (!d.T) snapText(d.pg).then(t => { if (V) d.T = mvText(d.pg, t); }); },
   boxes(d) { const T = d.T; if (T && T.segs.some(s => d.q.x > s.x - 14 && d.q.x < s.e + 14 && d.q.y > s.y - 5 && d.q.y < s.y + s.h + 5)) return textRange(T, d.q, d.p).map(lineBox); const b = dragBox(d); return b.w > 4 && b.h > 3 ? [b] : []; },
   move(d) { const o = hlo(); d.pre = true; d.pg.ov.querySelector('.ss').innerHTML = this.boxes(d).map(b => `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="${o.mode === 'hl' ? o.color : '#FF9D1C'}" fill-opacity="${o.mode === 'hl' ? .5 : .25}"/>`).join(''); },
-  async end(d) { const me = V; if (!d.T) d.T = await snapText(d.pg).catch(() => null); if (V !== me) return; const B = this.boxes(d); if (B.length) await putHl(d.pg, B, d.T); },
-  tap(d) { if (d.it) return false; const me = V; snapText(d.pg).then(T => { const w = V === me && wordAt(T, d.q, 4); if (w) putHl(d.pg, [w], T); }); return true; }
+  async end(d) { const me = V; if (!d.T) { d.T = await snapText(d.pg).catch(() => null); if (V === me && d.T) d.T = mvText(d.pg, d.T); } if (V !== me) return; const B = this.boxes(d); if (B.length) await putHl(d.pg, B, d.T); },
+  tap(d) { if (d.it) return false; const me = V; snapText(d.pg).then(T => { if (V === me) T = mvText(d.pg, T); const w = V === me && wordAt(T, d.q, 4); if (w) putHl(d.pg, [w], T); }); return true; }
 };
 BARX.hl = it => bcol(it); ACTX.hl = (k, it) => { if (k !== 'color') return false; const q = HLK[it.mode] || HLK.hl; it.color = cyc(q[1], it.color); LS.set(q[0], it.color); redraw(it); return true; };
 
@@ -3922,7 +3942,7 @@ ACTX.note = (k, it) => { const me = V, p = V.pages[it.p]; if (k === 'edit') { no
 /* ===== تصحيح كلمة ===== */
 /* حدود الحبر الحقيقية للكلمة من صورة الصفحة، ولون الورقة ولون الحبر. ln: خطوط الإطار أو الجدول التي تمر بالمكان، تُرسم من جديد فوق التغطية */
 async function inkBox(p, w) {
-  const { s, c } = await pageCv(p), z = w.size, X0 = Math.max(0, Math.floor((w.x - z * 1.2) * s)), Y0 = Math.max(0, Math.floor((w.base - z * 1.5) * s)), W = Math.min(c.width - X0, Math.ceil((w.w + z * 2.4) * s)), H = Math.min(c.height - Y0, Math.ceil(z * 2.3 * s)); if (W < 2 || H < 2) return null;
+  const { s, c } = await workCv(p), z = w.size, X0 = Math.max(0, Math.floor((w.x - z * 1.2) * s)), Y0 = Math.max(0, Math.floor((w.base - z * 1.5) * s)), W = Math.min(c.width - X0, Math.ceil((w.w + z * 2.4) * s)), H = Math.min(c.height - Y0, Math.ceil(z * 2.3 * s)); if (W < 2 || H < 2) return null;
   const cc = document.createElement('canvas'); cc.width = W; cc.height = H; const cg = cc.getContext('2d', { willReadFrequently: true }); cg.drawImage(c, -X0, -Y0); const d = cg.getImageData(0, 0, W, H).data, cnt = new Map(), key = i => (d[i] >> 3) << 10 | (d[i + 1] >> 3) << 5 | d[i + 2] >> 3; for (let i = 0; i < d.length; i += 4) { const k = key(i); const q = cnt.get(k) || [0, 0, 0, 0]; q[0]++; q[1] += d[i]; q[2] += d[i + 1]; q[3] += d[i + 2]; cnt.set(k, q); }
   const top = [...cnt.values()].sort((a, b) => b[0] - a[0])[0], bg = [1, 2, 3].map(k => Math.round(top[k] / top[0])), far = i => Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2]), hx = a => '#' + a.map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
   const a = Math.round(w.x * s - X0), b = Math.round((w.x + w.w) * s - X0), a0 = Math.max(0, a), b0 = Math.min(W, b);
@@ -3943,7 +3963,7 @@ async function inkBox(p, w) {
 }
 /* الفراغ الأبيض بعد آخر السطر، حتى أول رسم أو هامش الصفحة */
 async function freeRun(p, seg, rtl, T) {
-  const { s, c } = await pageCv(p), z = seg.size, y0 = Math.max(0, Math.floor((seg.base - z * .75) * s)), h = Math.max(1, Math.min(c.height - y0, Math.ceil(z * .95 * s))), S = T.segs, mL = S.length < 4 ? 24 : Math.min(...S.map(q => q.x), p.w - Math.max(...S.map(q => q.e))), mR = p.w - mL, from = Math.round((rtl ? seg.x - z * .12 : seg.e + z * .12) * s), to = Math.round((rtl ? mL : mR) * s), n = rtl ? from - to : to - from; if (n < 2) return 0;
+  const { s, c } = await workCv(p), z = seg.size, y0 = Math.max(0, Math.floor((seg.base - z * .75) * s)), h = Math.max(1, Math.min(c.height - y0, Math.ceil(z * .95 * s))), S = T.segs, mL = S.length < 4 ? 24 : Math.min(...S.map(q => q.x), p.w - Math.max(...S.map(q => q.e))), mR = p.w - mL, from = Math.round((rtl ? seg.x - z * .12 : seg.e + z * .12) * s), to = Math.round((rtl ? mL : mR) * s), n = rtl ? from - to : to - from; if (n < 2) return 0;
   const x0 = Math.max(0, rtl ? to : from), W = Math.min(c.width - x0, n); if (W < 2) return 0; const d = c.getContext('2d').getImageData(x0, y0, W, h).data, at = x => (rtl ? W - 1 - x : x); const b = at(0) * 4; let k = 0;
   for (; k < W; k++) { let hit = false; for (let y = 0; y < h && !hit; y++) { const i = (y * W + at(k)) * 4; hit = Math.abs(d[i] - d[b]) + Math.abs(d[i + 1] - d[b + 1]) + Math.abs(d[i + 2] - d[b + 2]) > 60; } if (hit) break; } return Math.max(0, k / s - (k < W ? z * .3 : 0));
 }
@@ -3982,11 +4002,11 @@ const FIX = {
   },
   edit(it) { this.open({ p: V.pages[it.p], it, isNew: false, was: JSON.stringify(it), z: it.z || 1, mode: 'one', old: [] }, it.text, false); this.apply(); },
   open(s, text, seg) {
-    if (ED.on) ED.end(); this.s = s; V.sel = s.it || null; ED.on = true; ED.f = ED.it = ED.w = null; ED.free = false; const b = $('edBar'); b.classList.add('fix'); $('fxM').classList.toggle('hide', !seg); this.seg(); $('edOk').textContent = 'تغيير'; ED.nav(false); const t = $('edTx'); t.maxLength = 300; t.placeholder = 'بدون نص: تُغطّى الكلمة فقط'; t.inputMode = 'text'; ED.show(text); t.select(); drawSel(); drawBar(); return s;
+    if (ED.on) ED.end(); this.s = s; s.d0 = V.dirty; s.i0 = JSON.stringify(V.items); V.sel = s.it || null; ED.on = true; ED.f = ED.it = ED.w = null; ED.free = false; const b = $('edBar'); b.classList.add('fix'); $('fxM').classList.toggle('hide', !seg); this.seg(); $('edOk').textContent = 'تغيير'; ED.nav(false); const t = $('edTx'); t.maxLength = 300; t.placeholder = 'بدون نص: تُغطّى الكلمة فقط'; t.inputMode = 'text'; ED.show(text); t.select(); drawSel(); drawBar(); return s;
   },
   seg() { $('fxM').querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === this.s.mode)); },
   text: () => $('edTx').value.replace(/\s+/g, ' ').trim(),
-  make() { const s = this.s, o = s.B[s.mode]; if (s.it) V.items = V.items.filter(i => i !== s.it); s.it = { type: 'fix', id: uid(), p: s.p.n, bg: o.bg, color: o.ink, al: o.al, rtl: o.rtl, b: s.wt === undefined ? o.bold : s.wt, s0: o.s0, F: o.F, room: o.F.room, old: o.old, wi: o.wi }; s.busy = o.busy; this.apply(); },
+  make() { const s = this.s, o = s.B[s.mode]; if (s.it) V.items = V.items.filter(i => i !== s.it); s.it = { type: 'fix', id: uid(), p: s.p.n, bg: o.bg, color: o.ink, al: o.al, rtl: o.rtl, b: s.wt === undefined ? o.bold : s.wt, s0: o.s0, F: o.F, room: o.F.room, old: o.old, wi: o.wi }; /* كلمة نُقلت من قبل: التصحيح يحل محل قصاصتها */ if (s.w && s.w.mv) { const b = o.F.one.b, L = mvOn(s.p).filter(m => { const x = m.x + m.w / 2, y = m.y + m.h / 2; return x > b[0] && x < b[0] + b[2] && y > b[1] && y < b[1] + b[3]; }); if (L.length === 1 && L[0].k === s.w.mv) s.it.mv = s.w.mv; } s.busy = o.busy; this.apply(); },
   /* تصحيح سابق في المكان نفسه يحل الجديد محله */
   back(s) { s.old.slice().reverse().forEach(([i, at]) => V.items.splice(Math.min(at, V.items.length), 0, i)); s.old = []; },
   apply() {
@@ -4000,14 +4020,16 @@ const FIX = {
   mode(m) { const s = this.s; if (m === s.mode || !s.B[m]) return; const t = this.text(), one = s.B.one.old; s.mode = m; this.seg(); $('edTx').value = m === 'line' ? this.line(s.p, s.w.seg, [s.w, t && t !== one ? t : null]).t : one; ED.grow(); this.make(); ED.follow(); },
   undo(s) { if (s.isNew) { V.items = V.items.filter(i => i !== s.it); this.back(s); } else { Object.keys(s.it).forEach(k => delete s.it[k]); Object.assign(s.it, JSON.parse(s.was)); } },
   /* «تغيير»، أو الضغط خارج الشريط */
-  done() { const s = this.s, it = s.it, ch = this.changed(); this.clear(); if (!V || !it) return; if (!ch) this.undo(s); drawItems(s.p); drawSel(); if (ch) { touch(); toast(it.text ? 'تغيّر النص' : 'أُزيل النص'); } },
-  cancel() { const s = this.s; if (!s) return; const ch = this.changed(); this.clear(); if (s.it) { this.undo(s); drawItems(s.p); } drawSel(); if (ch) touch(); ED.close(); },
+  done() { const s = this.s, it = s.it, ch = this.changed(); this.clear(); if (!V || !it) return; if (!ch) this.undo(s); drawItems(s.p); drawSel(); if (!ch) this.calm(s); if (ch) { touch(); toast(it.text ? 'تغيّر النص' : 'أُزيل النص'); } },
+  cancel() { const s = this.s; if (!s) return; const ch = this.changed(); this.clear(); if (s.it) { this.undo(s); drawItems(s.p); } drawSel(); if (!this.calm(s) && ch) touch(); ED.close(); },
+  /* الملف رجع كما كان قبل فتح الشريط: لا يُسأل عن الحفظ */
+  calm(s) { const me = V; if (!me || s.d0 || me.bytesDirty || JSON.stringify(me.items) !== s.i0) return false; me.dirty = false; clearTimeout(draftT); DB.del('drafts', me.id).catch(() => {}); syncSave(); return true; },
   clear() { this.s = null; V && (V.sel = null); $('edBar').classList.remove('fix'); $('edOk').textContent = 'تم'; },
   /* مكان الكلمة على الشاشة، حتى تبقى فوق الشريط */
   tgt() { const s = this.s, i = s.it, b = i ? { x: i.al === 'l' ? i.x + i.ax : i.x + i.ax - Math.min(60, i.w), y: i.y, w: Math.min(60, i.w), h: i.h } : { x: s.w.x, y: s.w.y, w: s.w.w, h: s.w.h }; return { getBoundingClientRect() { const r = s.p.el.getBoundingClientRect(), k = r.width / s.p.w, L = r.left + b.x * k, t = r.top + b.y * k; return { left: L, right: L + b.w * k, top: t, bottom: t + b.h * k, width: b.w * k, height: b.h * k }; } }; }
 };
 function fixAt(p, q, wi) {
-  const me = V, go = T => { const w = wi >= 0 ? T.words.find(x => x.i === wi) : wordAt(T, q, 6); if (w) return FIX.start(p, w, T, wi >= 0); if (ED.on) return ED.close(); if (!T.words.length) return tell('لا يوجد نص في هذه الصفحة', 'الصفحة صورة. لتغيير كلمة فيها استخدم «حجب نهائي» لتغطيتها، أو اكتب فوقها بأداة «كتابة».'); toast('اضغط فوق كلمة مكتوبة في الملف'); };
+  const me = V, go = T0 => { const T = mvText(p, T0), w = wi >= 0 ? T.words.find(x => x.i === wi) : wordAt(T, q, 6); if (w) return FIX.start(p, w, T, wi >= 0); if (ED.on) return ED.close(); if (!T.words.length) return tell('لا يوجد نص في هذه الصفحة', 'الصفحة صورة. لتغيير كلمة فيها استخدم «حجب نهائي» لتغطيتها، أو اكتب فوقها بأداة «كتابة».'); toast('اضغط فوق كلمة مكتوبة في الملف'); };
   if (p.tx && p.tx.then === undefined && p.tx.ink) return go(p.tx.ink); busy('جارٍ قراءة الصفحة…', () => inkText(p)).then(T => { if (V === me) go(T); }).catch(e => tell('تعذّرت قراءة الصفحة', errText(e)));
 }
 ['pointerdown', 'mousedown'].forEach(n => ['fxRow', 'edX'].forEach(i => $(i).addEventListener(n, e => e.preventDefault())));
@@ -4021,6 +4043,238 @@ ITEM_X.fix = (f => (o, i) => {
   o.s0 = +i.s0 || o.size; o.room = +i.room || o.w; o.z = nn(i.z, 0, 4) || 1; o.wi = Number.isInteger(i.wi) ? i.wi : -1; o.ln = ln(i.ln); o.tl = A(i.tl, 200).map(q => ({ t: chars(q.t, 300), x: N(q.x), s: nn(q.s, 1, 200), c: hex(q.c), b: !!q.b, i: Number.isInteger(q.i) ? q.i : -1, f: !!q.f }));
   if (i.F && i.F.one) { o.F = { one: bx(i.F.one), room: N(i.F.room), T: A(i.F.T, 200).map(q => ({ t: chars(q.t, 300), d: N(q.d), w: N(q.w), s: nn(q.s, 1, 200), c: hex(q.c), b: !!q.b, i: Number.isInteger(q.i) ? q.i : -1, f: !!q.f })) }; if (i.F.all) { o.F.all = bx(i.F.all); o.F.next = N(i.F.next); o.F.span = N(i.F.span); o.F.lim = N(i.F.lim); } else o.F.T = []; } return o;
 })(ITEM_X.fix);
+/* ===== تحريك كلمة أو مربع ===== */
+/* العنصر mv: قصاصة شفافة من حبر الصفحة (src)، ورقعة بلون الورقة تغطي مكانها القديم (cov). ‏ox وoy مكانها الأصلي، والحجم لا يتغير.
+   ما تتعرف عليه الأداة «ذرات»: كلمة أو مربع. لكل ذرة عنصر واحد، والتحديد مجموعة ذرات تتحرك معاً. الكلمة المصحّحة تتبع ذرتها بالمفتاح نفسه (fix.mv = mv.k) */
+const mvOn = p => V.items.filter(i => i.type === 'mv' && i.p === p.n), mvFix = k => V.items.find(i => i.type === 'fix' && i.mv === k);
+const mvIn = (m, x, y) => x >= m.ox && x <= m.ox + m.w && y >= m.oy && y <= m.oy + m.h;
+function mvShift(f, dx, dy) { f.x += dx; f.y += dy; if (f.F) ['one', 'all'].forEach(k => { const q = f.F[k]; if (q) { q.b[0] += dx; q.b[1] += dy; } }); }
+/* مكان كلمة أو مستطيل بعد التحريك */
+const mvBoxes = (p, B) => { const L = V ? mvOn(p) : []; return L.length ? B.map(b => { const m = L.find(m => mvIn(m, b.x + b.w / 2, b.y + b.h * .55)); return m ? { ...b, x: b.x + m.x - m.ox, y: b.y + m.y - m.oy } : b; }) : B; };
+/* نص الصفحة لأداة «تصحيح كلمة»: الكلمات المنقولة في مكانها الجديد، وكل كلمة في سطرها وحدها حتى لا تدفع غيرها */
+function mvText(p, T) {
+  const L = mvOn(p); if (!L.length) return T; const key = L.map(m => [m.k, m.x, m.y].join()).join('|'); if (p.mvT && p.mvT.key === key && p.mvT.of === T) return p.mvT.T; const by = new Map(), hit = w => L.find(m => mvIn(m, w.x + w.w / 2, w.base - w.size * .3));
+  const segs = T.segs.flatMap(s => { if (!s.w.some(hit)) { const n = { ...s }; n.w = s.w.map(w => { const c = { ...w, seg: n }; by.set(w, c); return c; }); if (s.o) n.o = s.o.map(w => by.get(w)).filter(Boolean); return [n]; }
+    return s.w.map(w => { const m = hit(w), dx = m ? m.x - m.ox : 0, dy = m ? m.y - m.oy : 0, c = { ...w, x: w.x + dx, y: w.y + dy, base: w.base + dy, mv: m ? m.k : undefined }, n = { ...s, w: [c], o: undefined, x: c.x, e: c.x + c.w, y: s.y + dy, base: s.base + dy }; delete n.o; c.seg = n; by.set(w, c); return n; }); });
+  const R = { ...T, words: T.words.map(w => by.get(w) || w), segs }; p.mvT = { key, of: T, T: R }; return R;
+}
+/* صورة الصفحة بعد التحريك، يقيس منها «تصحيح كلمة» */
+async function workCv(p) {
+  const B = await pageCv(p), L = V ? mvOn(p) : []; if (!L.length) return B; const key = L.map(m => [m.k, m.x, m.y].join()).join('|'); if (p.mvW && p.mvW.key === key && p.mvW.c.width) return p.mvW;
+  const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = B.c.width; c.height = B.c.height; g.drawImage(B.c, 0, 0); const im = async (src, x, y, m) => { const q = V.imgs[src]; if (!q) return; const b = await readImg(new Blob([q.bytes], { type: q.type })); g.drawImage(b, x * B.s, y * B.s, m.w * B.s, m.h * B.s); b.close && b.close(); };
+  for (const m of L) await im(m.cov, m.ox, m.oy, m); for (const m of L) await im(m.src, m.x, m.y, m); if (p.mvW) freeCv(p.mvW.c); const w = p.mvW = { key, s: B.s, c }; setTimeout(() => { if (p.mvW === w) p.mvW = null; freeCv(c); }, 60000); return w;
+}
+const MV = {
+  s: null, SNAP: 6,
+  svg(p) { const L = mvOn(p); if (!L.length) return ''; const im = (src, x, y, m, k) => `<image ${k ? `data-mv="${m.k}"` : ''} href="${imgUrl(src)}" x="${x}" y="${y}" width="${m.w}" height="${m.h}" preserveAspectRatio="none" pointer-events="none"/>`; return L.map(m => im(m.cov, m.ox, m.oy, m)).join('') + L.map(m => mvFix(m.k) ? '' : im(m.src, m.x, m.y, m, 1)).join(''); },
+
+  /* ---- قراءة الصفحة: الحبر، ثم القطع المتصلة، ثم السطور والكلمات والمربعات ---- */
+  label(I, W, X0, Y0, X1, Y1) {
+    const P = [], B = [], find = i => { while (P[i] !== i) i = P[i] = P[P[i]]; return i; }; let prev = [];
+    for (let y = Y0; y < Y1; y++) { const cur = [], o = y * W; let x = X0; while (x < X1) { if (!I[o + x]) { x++; continue; } const a = x; while (x < X1 && I[o + x]) x++; const id = P.length; P.push(id); B.push([a, y, x, y + 1, x - a]); cur.push([a, x, id]); }
+      let j = 0; for (const r of cur) { while (j < prev.length && prev[j][1] < r[0]) j++; for (let q = j; q < prev.length && prev[q][0] <= r[1]; q++) { const a = find(r[2]), b = find(prev[q][2]); if (a !== b) P[Math.max(a, b)] = Math.min(a, b); } } prev = cur; }
+    const M = new Map(); B.forEach((b, i) => { const r = find(i), m = M.get(r); if (!m) M.set(r, b.slice()); else { m[0] = Math.min(m[0], b[0]); m[1] = Math.min(m[1], b[1]); m[2] = Math.max(m[2], b[2]); m[3] = Math.max(m[3], b[3]); m[4] += b[4]; } }); return [...M.values()];
+  },
+  mode(L, W, x0, y0, x1, y1) { const h = new Uint32Array(64); for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) h[L[y * W + x] >> 2]++; let b = 0; for (let i = 1; i < 64; i++) if (h[i] >= h[b]) b = i; return b * 4 + 2; },
+  /* خطوط الجداول والأسطر المرسومة ليست من الكلام */
+  noLines(I, W, X0, Y0, X1, Y1, k) {
+    const thick = (i, st, lim) => { let n = 1; for (let j = i - st; n <= lim && j >= 0 && I[j]; j -= st) n++; for (let j = i + st; n <= lim && j < I.length && I[j]; j += st) n++; return n; }, T = 4 * k, cut = [];
+    for (let y = Y0; y < Y1; y++) for (let x = X0; x < X1; x++) if (I[y * W + x]) { const a = x; while (x < X1 && I[y * W + x]) x++; if (x - a > 45 * k && [.25, .5, .75].filter(q => thick(y * W + Math.floor(a + (x - a) * q), W, T) <= T).length > 1) cut.push([y * W + a, x - a, 1]); }
+    for (let x = X0; x < X1; x++) for (let y = Y0; y < Y1; y++) if (I[y * W + x]) { const a = y; while (y < Y1 && I[y * W + x]) y++; if (y - a > 28 * k && [.25, .5, .75].filter(q => thick(Math.floor(a + (y - a) * q) * W + x, 1, T) <= T).length > 1) cut.push([a * W + x, y - a, W]); }
+    cut.forEach(([o, n, st]) => { for (let j = 0; j < n; j++) I[o + j * st] = 0; }); return cut;
+  },
+  isBox(I, W, c, k) {
+    const w = c[2] - c[0], h = c[3] - c[1]; if (Math.min(w, h) < 5.5 * k || Math.max(w, h) > 26 * k || w / h < .75 || w / h > 1.33) return 0;
+    const t = Math.max(2, Math.round(Math.min(w, h) * .17)), side = (n, f) => { let q = 0; for (let i = 0; i < n; i++) for (let j = 0; j < t; j++) if (f(i, j)) { q++; break; } return q / n; }, on = (x, y) => I[(c[1] + y) * W + c[0] + x];
+    if (side(h, (i, j) => on(j, i)) > .88 && side(h, (i, j) => on(w - 1 - j, i)) > .88 && side(w, (i, j) => on(i, j)) > .88 && side(w, (i, j) => on(i, h - 1 - j)) > .88) return 1;
+    if (w / h < .86 || w / h > 1.16) return 0; const cx = w / 2, cy = h / 2; let q = 0; for (let a = 0; a < 32; a++) { const u = Math.cos(a * Math.PI / 16), v = Math.sin(a * Math.PI / 16); for (let r = .98; r > .74; r -= .04) if (on(Math.min(w - 1, Math.floor(cx + u * r * w / 2)), Math.min(h - 1, Math.floor(cy + v * r * h / 2)))) { q++; break; } } return q > 30 ? 2 : 0;
+  },
+  async comps(p) {
+    const { s: k, c } = await pageCv(p), W = c.width, H = c.height, d = c.getContext('2d').getImageData(0, 0, W, H).data, L = new Uint8Array(W * H), I = new Uint8Array(W * H); for (let i = 0; i < L.length; i++) L[i] = d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11;
+    const B = Math.round(40 * k), ON = 48; for (let y = 0; y < H; y += B) for (let x = 0; x < W; x += B) { const x1 = Math.min(W, x + B), y1 = Math.min(H, y + B), bg = this.mode(L, W, x, y, x1, y1); for (let v = y; v < y1; v++) for (let u = x; u < x1; u++) if (Math.abs(L[v * W + u] - bg) > ON) I[v * W + u] = 1; }
+    const LN = this.noLines(I, W, 0, 0, W, H, k); let C = this.label(I, W, 0, 0, W, H);
+    /* خلية مظللة أو شريط ملون: الكلام الذي داخلها يُقاس على لونها */
+    const big = C.filter(q => (q[2] - q[0]) > 30 * k && (q[3] - q[1]) > 9 * k && q[4] / ((q[2] - q[0]) * (q[3] - q[1])) > .45); if (big.length) { C = C.filter(q => !big.includes(q)); big.forEach(q => { const [x0, y0, x1, y1] = q, bg = this.mode(L, W, x0, y0, x1, y1); for (let v = y0; v < y1; v++) for (let u = x0; u < x1; u++) I[v * W + u] = Math.abs(L[v * W + u] - bg) > ON ? 1 : 0; LN.push(...this.noLines(I, W, x0, y0, x1, y1, k)); C = C.filter(o => !(o[0] >= x0 && o[2] <= x1 && o[1] >= y0 && o[3] <= y1)); this.label(I, W, x0, y0, x1, y1).forEach(o => { if (o[0] > x0 && o[1] > y0 && o[2] < x1 && o[3] < y1) C.push(o); }); }); }
+    /* بقية خط مرسوم مائل أو باهت: قطعة رفيعة على امتداده */
+    const LX = LN.map(([o, n, st]) => (st === 1 ? [o % W, Math.floor(o / W), n, 1] : [o % W, Math.floor(o / W), 1, n])), e = 2.5 * k; C = C.filter(q => { const w = q[2] - q[0], h = q[3] - q[1], hz = w > h, th = Math.min(w, h), ln = Math.max(w, h); if (!(ln > th * 2 && th < 2.8 * k || ln > th * 8 && th < 7 * k)) return true; return !LX.some(l => (l[2] > 1) === hz && l[0] < q[2] + e && l[0] + l[2] > q[0] - e && l[1] < q[3] + e && l[1] + l[3] > q[1] - e); });
+    let R = C.filter(q => q[4] > 1).map(q => ({ x: q[0] / k, y: q[1] / k, w: (q[2] - q[0]) / k, h: (q[3] - q[1]) / k, box: this.isBox(I, W, q, k) })).filter(q => q.h < 70 && q.w < 260 && !(q.w > 14 && q.h < 1.7) && !(q.h > 14 && q.w < 1.7));
+    /* النقاط والشرطات المتتالية مكان للكتابة */
+    const tiny = R.filter(q => q.w < 6 && q.h < 2.3 && (q.w < 2.6 || q.h < 1.2)).sort((a, b) => a.x - b.x), lead = new Set(tiny.filter(q => { const y = q.y + q.h / 2; let n = 0; for (const o of tiny) { if (o.x < q.x - 26) continue; if (o.x > q.x + 26) break; if (o !== q && Math.abs(o.y + o.h / 2 - y) < .7) n++; } return n > (q.w > 2.6 ? 4 : 9); })); R = R.filter(q => !lead.has(q)); R.ln = LX.filter(l => l[2] > 1).map(l => ({ x: l[0] / k, y: l[1] / k, w: l[2] / k })); return R;
+  },
+  fixKey: p => V.items.filter(i => i.type === 'fix' && i.p === p.n).map(f => { const m = f.mv && V.items.find(i => i.k === f.mv); return [f.id, (f.x - (m ? m.x - m.ox : 0)).toFixed(1), (f.y - (m ? m.y - m.oy : 0)).toFixed(1), f.w, f.text, f.size].join(); }).join('|'),
+  warm() { const p = V && V.pages.length && curPage(); if (p) this.scan(p).catch(() => {}); },
+  again() { const s = this.s; if (s && V && V.tool === 'mv') this.paint(s.p); },
+  async scan(p) {
+    const key = this.fixKey(p); if (p.mvS && p.mvS.key === key) return p.mvS; if (!p.mvC) p.mvC = this.comps(p).catch(e => { p.mvC = null; throw e; }); const CC = await p.mvC, T = await inkText(p).catch(() => null), FX_ = V.items.filter(i => i.type === 'fix' && i.p === p.n), A = [];
+    let C = CC.map(q => ({ ...q })); const med = L => { const s = L.slice().sort((a, b) => a - b); return s.length ? s[s.length >> 1] : 0; };
+    FX_.forEach(f => { const m = f.mv && V.items.find(i => i.k === f.mv), dx = m ? m.x - m.ox : 0, dy = m ? m.y - m.oy : 0, r = { x: f.x - dx, y: f.y - dy, w: f.w, h: f.h }; C = C.filter(q => !(q.x + q.w / 2 > r.x && q.x + q.w / 2 < r.x + r.w && q.y + q.h / 2 > r.y && q.y + q.h / 2 < r.y + r.h)); if (f.text) { const b = boxOf(f); C.push({ x: b.x - dx + .7, y: f.y - dy + f.base - f.size * .72, w: b.w - 1.4, h: f.size * .92, fx: f.id, cut: r }); } });
+    const mh = med(C.filter(q => q.h > 3 && q.h < 40).map(q => q.h)) || 8, body = C.filter(q => q.fx || q.box || q.h > mh * .45 || q.w > mh * .9).sort((a, b) => b.x + b.w - a.x - a.w), small = C.filter(q => !body.includes(q)); let rows = [];
+    const mix = (r, c) => { const L = r.L.slice(-3), y0 = L.reduce((a, q) => a + q.y, 0) / L.length, y1 = L.reduce((a, q) => a + q.y + q.h, 0) / L.length; return (Math.min(y1, c.y + c.h) - Math.max(y0, c.y)) / Math.min(y1 - y0, c.h); };
+    body.forEach(c => { let b = null, bv = .42; rows.forEach(r => { const v = mix(r, c); if (v > bv) { bv = v; b = r; } }); if (b) b.L.push(c); else rows.push({ L: [c] }); });
+    const band = r => { r.y0 = med(r.L.map(q => q.y)); r.y1 = med(r.L.map(q => q.y + q.h)); }; rows.forEach(band); rows.sort((a, b) => a.y0 - b.y0); for (let i = rows.length - 1; i > 0; i--) { const a = rows[i - 1], b = rows[i]; if (Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) > .6 * Math.min(a.y1 - a.y0, b.y1 - b.y0)) { a.L.push(...b.L); band(a); rows.splice(i, 1); } }
+    /* حرف مرتفع أو نازل من الكلمة نفسها وقع في صف وحده */
+    for (let i = 0; i < rows.length; i++) for (let j = i + 1; j < rows.length; j++) { const a = rows[i], b = rows[j], h = Math.min(a.y1 - a.y0, b.y1 - b.y0); if (Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) < h * .25 || !a.L.some(c => b.L.some(d => Math.max(d.x - c.x - c.w, c.x - d.x - d.w) < mh * .3))) continue; a.L.push(...b.L); a.L.sort((c, d) => d.x + d.w - c.x - c.w); band(a); rows.splice(j, 1); i = -1; break; }
+    small.forEach(q => { let b = null, bd = mh * 1.1; body.forEach(c => { if (c.box || c.fx) return; const dx = Math.max(c.x - q.x - q.w, q.x - c.x - c.w, 0), dy = Math.max(c.y - q.y - q.h, q.y - c.y - c.h, 0), v = dx * 1.6 + dy; if (v < bd) { bd = v; b = c; } }); if (b) (b.sub = b.sub || []).push(q); });
+    const words = T && T.words.length > 3 ? T.words : [], wAt = c => { const x = c.x + c.w / 2, y = c.y + c.h / 2; return words.find(w => x > w.x - .6 && x < w.x + w.w + .6 && y > w.base - w.size * 1.1 && y < w.base + w.size * .5); };
+    rows.forEach((r, ri) => {
+      /* دائرة ملاصقة للكلام حرف وليست خانة اختيار */
+      r.L.forEach(c => { if (c.box !== 2) return; const g = Math.min(...r.L.filter(b => b !== c).map(b => Math.max(b.x - c.x - c.w, c.x - b.x - b.w))); if (!(g > Math.max(1.6, c.w * .22) && g < 30)) c.box = 0; });
+      const U = r.L.map(c => { const L = [c, ...(c.sub || [])]; return { c, L, x: Math.min(...L.map(q => q.x)), e: Math.max(...L.map(q => q.x + q.w)), wd: c.box || c.fx ? null : wAt(c) }; }).sort((a, b) => a.x - b.x), hs = r.L.filter(q => !q.box).map(q => q.h).sort((a, b) => a - b), em = r.em = Math.max(6, (hs.length ? Math.min(hs[Math.floor(hs.length * .85)] * 1.25, mh * 3) : 10), ...U.filter(u => u.wd).slice(0, 1).map(u => u.wd.size * .9)), gs = [];
+      U.forEach((u, i) => { if (i) { const g = u.x - U[i - 1].e; if (g > em * .06 && g < em * .4) gs.push(g); } }); gs.sort((a, b) => a - b); let th = em * .21, jump = 1.45; for (let i = 1; i < gs.length; i++) if (gs[i] / gs[i - 1] > jump && gs[i] > em * .13) { jump = gs[i] / gs[i - 1]; th = (gs[i] + gs[i - 1]) / 2; }
+      let l = null; U.forEach(u => { const c = u.c, g = l ? u.x - l.e : 1e9, same = l && u.wd && l.wd ? u.wd === l.wd || g < em * .09 : g <= th; if (l && !c.box && !c.fx && !l.box && !l.fx && same) { l.L.push(...u.L); l.e = Math.max(l.e, u.e); l.x = Math.min(l.x, u.x); l.wd = l.wd || u.wd; return; } l = { x: u.x, e: u.e, L: [...u.L], box: c.box, fx: c.fx, cut: c.cut, wd: u.wd, r: ri }; A.push(l); });
+    });
+    A.forEach(a => { a.y = Math.min(...a.L.map(q => q.y)); a.h = Math.max(...a.L.map(q => q.y + q.h)) - a.y; a.w = a.e - a.x; });
+    A.forEach((a, i) => { a.i = i; }); const G = []; rows.forEach((r, ri) => {
+      const L = A.filter(a => a.r === ri).sort((a, b) => a.x - b.x), BX = L.filter(a => a.box), add = (L, o) => { if (L.length) { const g = { A: L.map(a => a.i), r: ri, box: L.some(a => a.box), ...o }; L.forEach(a => { a.g = G.length; }); G.push(g); } }; if (!BX.length) return L.forEach(a => add([a], {}));
+      /* المربع مع الكلمة التي بعده أو قبله، حسب الأقرب في السطر كله */
+      const lim = r.em * 3; let gl = 0, gr = 0; BX.forEach(b => { const i = L.indexOf(b), l = L[i - 1], q = L[i + 1]; gl += l && !l.box ? Math.min(lim, b.x - l.e) : lim; gr += q && !q.box ? Math.min(lim, q.x - b.e) : lim; }); const O = gl < gr || gl === gr && V.rtl !== false ? L.slice().reverse() : L, far = r.em * 1.5, gap = (a, b) => Math.max(b.x - a.e, a.x - b.e); let cur = [], bx = false; const end = () => { add(cur, { lab: !bx }); cur = []; bx = false; };
+      O.forEach((a, i) => { if (a.box) { end(); cur = [a]; bx = true; return; } if (cur.length && gap(cur[cur.length - 1], a) > far) end(); cur.push(a); }); end();
+    });
+    /* سطر الكتابة: من النص إن وُجد، وإلا من الحبر */
+    A.forEach(a => { const w = a.wd; a.t0 = a.box ? a.y : w ? w.base - w.size * .62 : rows[a.r].y0; a.t1 = a.box ? a.y + a.h : w ? w.base : rows[a.r].y1; });
+    return p.mvS = { key, A, G, rows };
+  },
+
+  /* ---- المكان الحالي ---- */
+  mvOf(p, a) { if (a.fx) { const f = V.items.find(i => i.id === a.fx); return f && f.mv ? V.items.find(i => i.k === f.mv) : null; } const x = a.x + a.w / 2, y = a.y + a.h / 2; return mvOn(p).filter(m => mvIn(m, x, y)).sort((p, q) => Math.hypot(p.ox + p.w / 2 - x, p.oy + p.h / 2 - y) - Math.hypot(q.ox + q.w / 2 - x, q.oy + q.h / 2 - y))[0] || null; },
+  at(p, a) { const m = this.mvOf(p, a), dx = m ? m.x - m.ox : 0, dy = m ? m.y - m.oy : 0; return { x: a.x + dx, y: a.y + dy, w: a.w, h: a.h, t0: a.t0 + dy, t1: a.t1 + dy, dx, dy }; },
+  rect(p, L) { const B = L.map(i => this.at(p, p.mvS.A[i])), x = Math.min(...B.map(b => b.x)), y = Math.min(...B.map(b => b.y)), bi = L.findIndex(i => p.mvS.A[i].box), bx = bi < 0 ? null : B[bi], o = { x, y, w: Math.max(...B.map(b => b.x + b.w)) - x, h: Math.max(...B.map(b => b.y + b.h)) - y, box: bx }; o.t0 = bx ? bx.t0 : Math.min(...B.map(b => b.t0)); o.t1 = bx ? bx.t1 : Math.max(...B.map(b => b.t1)); return o; },
+  live() { const s = this.s; if (!s || !V || V.tool !== 'mv' || !V.pages.includes(s.p) || !s.p.mvS || s.p.mvS.key !== this.fixKey(s.p)) { this.s = null; return null; } return s; },
+  /* العناصر الأخرى حول التحديد */
+  units(p, sel) { const S = new Set(sel); return p.mvS.G.map((g, i) => ({ i, lab: g.lab, g, L: g.A.filter(a => !S.has(a)) })).filter(u => u.L.length).map(u => ({ ...u, ...this.rect(p, u.L), box: u.g.box && u.L.some(a => p.mvS.A[a].box) ? this.rect(p, u.L).box : null })); },
+  sameRow: (a, b) => Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > .4 * Math.min(a.h, b.h),
+  /* عناصر الصف من اليمين، وعناصر العمود من الأعلى. المربعات التي يفصل بينها كلام ليست قائمة واحدة */
+  line(p, me, U) {
+    const R = U.filter(u => this.sameRow(u, me)), hasB = !!me.box && R.some(u => u.box), L = [me, ...R].sort((a, b) => b.x + b.w - a.x - a.w); let i = L.indexOf(me), a = i, b = i; const ok = u => u && !u.lab && (!hasB || u.box) && (hasB || !u.box); while (ok(L[a - 1])) a--; while (ok(L[b + 1])) b++; return { all: L, at: i, run: L.slice(a, b + 1) };
+  },
+  col(p, me, U) {
+    const em = Math.max(8, (me.t1 - me.t0) * 1.3), near = u => { if (this.sameRow(u, me)) return false; if (me.box) return u.box && Math.abs(u.box.x + u.box.w / 2 - me.box.x - me.box.w / 2) < em * 1.6; return Math.min(u.x + u.w, me.x + me.w) - Math.max(u.x, me.x) > 0; }; let L = U.filter(near);
+    if (!me.box) { const K = []; L.sort((a, b) => a.t0 - b.t0).forEach(u => { const l = K[K.length - 1]; if (l && this.sameRow(l, u)) return; K.push(u); }); L = K; }
+    L = [me, ...L].sort((a, b) => a.t0 - b.t0); const i = L.indexOf(me), between = (a, b) => me.box && U.some(u => !u.box && u.t0 > a.t1 - 1 && u.t1 < b.t0 + 1 && Math.min(u.x + u.w, a.x + a.w) > Math.max(u.x, a.x)); let a = i, b = i; const ok = (u, v) => u && v && v.t0 - u.t1 < em * 7 && !between(u, v); while (ok(L[a - 1], L[a])) a--; while (ok(L[b], L[b + 1])) b++; const run = L.slice(a, b + 1); return { run, at: run.indexOf(me) };
+  },
+
+  /* صورة PNG بألوان النقاط الشفافة كما هي. المتصفح القديم بلا ضغط مدمج يستخدم طريقته */
+  async png(im) {
+    const w = im.width, h = im.height, d = im.data, by = b => ({ type: 'image/png', bytes: b }); if (typeof CompressionStream === 'undefined') { const t = document.createElement('canvas'); t.width = w; t.height = h; t.getContext('2d').putImageData(im, 0, 0); const b = await blobBytes(await cvBlob(t, 'image/png')); freeCv(t); return by(b); }
+    const R = w * 4, raw = new Uint8Array((R + 1) * h); for (let y = 0; y < h; y++) { const o = y * (R + 1); raw[o] = y ? 2 : 0; for (let x = 0; x < R; x++) raw[o + 1 + x] = d[y * R + x] - (y ? d[(y - 1) * R + x] : 0); }
+    const z = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer()), T = this.crcT || (this.crcT = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n; })), be = n => [n >>> 24, n >>> 16 & 255, n >>> 8 & 255, n & 255], part = (t, b) => { const q = new Uint8Array(b.length + 12); q.set(be(b.length)); q.set([...t].map(c => c.charCodeAt(0)), 4); q.set(b, 8); let c = -1; for (let i = 4; i < b.length + 8; i++) c = T[(c ^ q[i]) & 255] ^ (c >>> 8); q.set(be((c ^ -1) >>> 0), b.length + 8); return q; };
+    return by(await blobBytes(new Blob([Uint8Array.of(137, 80, 78, 71, 13, 10, 26, 10), part('IHDR', Uint8Array.from([...be(w), ...be(h), 8, 6, 0, 0, 0])), part('IDAT', z), part('IEND', new Uint8Array(0))])));
+  },
+  /* ---- القص: الحبر بشفافيته، وتغطية مكانه بلون الورقة حوله ---- */
+  async cut(p, need) {
+    if (!need.length) return []; const HL = ((await p.mvC) || {}).ln || [], TH = need.map(a => !a.cut && HL.some(l => l.y > a.y - 1 && l.y < a.y + a.h + 1 && l.x < a.x + 1 && l.x + l.w > a.x + a.w - 1)), R = need.map((a, n) => { if (a.cut) return { ...a.cut }; const v = TH[n] ? 4 : 1.2; return { x: a.x - 1.2, y: a.y - v, w: a.w + 2.4, h: a.h + 2 * v }; }), PX = 48, PY = 18, x0 = Math.max(0, Math.min(...R.map(r => r.x)) - PX), y0 = Math.max(0, Math.min(...R.map(r => r.y)) - PY), x1 = Math.min(p.w, Math.max(...R.map(r => r.x + r.w)) + PX), y1 = Math.min(p.h, Math.max(...R.map(r => r.y + r.h)) + PY), z = Math.min(6, Math.sqrt(7e6 / ((x1 - x0) * (y1 - y0)))), W = Math.ceil((x1 - x0) * z), H = Math.ceil((y1 - y0) * z), c = document.createElement('canvas'); c.width = W; c.height = H;
+    const vp = p.pg.getViewport({ scale: z, offsetX: -x0 * z, offsetY: -y0 * z }), g = c.getContext('2d', { willReadFrequently: true }); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); await p.pg.render({ canvas: c, canvasContext: g, viewport: vp }).promise; const d = g.getImageData(0, 0, W, H).data; freeCv(c);
+    const N = W * H, L = new Uint8Array(N), I = new Uint8Array(N); for (let i = 0; i < N; i++) L[i] = d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11; const out = [];
+    /* لون الورقة قرب كل ذرة، ثم الحبر والخطوط */
+    const bgOf = R.map(r => this.mode(L, W, Math.max(0, Math.floor((r.x - x0 - 3) * z)), Math.max(0, Math.floor((r.y - y0 - 2) * z)), Math.min(W, Math.ceil((r.x + r.w - x0 + 3) * z)), Math.min(H, Math.ceil((r.y + r.h - y0 + 2) * z)))), all = this.mode(L, W, 0, 0, W, H); for (let i = 0; i < N; i++) I[i] = Math.abs(L[i] - all) > 40 ? 1 : 0; const Ln = new Uint8Array(N), sh = bgOf.some(b => Math.abs(b - all) > 30);
+    if (sh) need.forEach((a, n) => { const r = R[n], b = bgOf[n]; for (let y = Math.max(0, Math.floor((r.y - y0 - 3) * z)); y < Math.min(H, (r.y + r.h - y0 + 3) * z); y++) for (let x = Math.max(0, Math.floor((r.x - x0 - 3) * z)); x < Math.min(W, (r.x + r.w - x0 + 3) * z); x++) I[y * W + x] = Math.abs(L[y * W + x] - b) > 40 ? 1 : 0; });
+    this.noLines(I, W, 0, 0, W, H, z).forEach(([o, n, st]) => { const e = st === 1 ? W : 1; for (let j = 0; j < n; j++) { const q = o + j * st; Ln[q] = 1; for (const g of [-1, 1]) { const f = q + 3 * g * e; if (f >= 0 && f < N && I[f]) continue; /* حبر أبعد من حافة الخط: حرف يلمسه */ for (let v = 1; v < 3; v++) { const w = q + v * g * e; if (w >= 0 && w < N) Ln[w] = 1; } } } });
+    for (let n = 0; n < need.length; n++) {
+      const a = need[n], r = R[n], X0 = Math.max(0, Math.round((r.x - x0) * z)), Y0 = Math.max(0, Math.round((r.y - y0) * z)), w = Math.max(2, Math.min(W - X0, Math.round(r.w * z))), h = Math.max(2, Math.min(H - Y0, Math.round(r.h * z))), own = new Uint8Array(w * h), near = new Uint8Array(w * h), q = Math.max(1, Math.round(.9 * z));
+      /* حبر هذه الكلمة فقط، لا ما يجاورها */
+      const Z = a.cut ? [[0, 0, w, h]] : a.L.map(o => [(o.x - .7 - x0) * z - X0, (o.y - .7 - y0) * z - Y0, (o.x + o.w + .7 - x0) * z - X0, (o.y + o.h + .7 - y0) * z - Y0]); Z.forEach(b => { for (let y = Math.max(0, Math.floor(b[1])); y < Math.min(h, b[3]); y++) for (let x = Math.max(0, Math.floor(b[0])); x < Math.min(w, b[2]); x++) { const i = (Y0 + y) * W + X0 + x; if (I[i] && !Ln[i]) own[y * w + x] = 1; } });
+      /* خط مطبوع يمر بالكلمة: ما قطعه الخط من حروفها يتبعها، وما امتد خارجها فهو من الخط أو من جارتها */
+      if (TH[n]) { const G = new Uint8Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (Y0 + y) * W + X0 + x; G[y * w + x] = I[i] && !Ln[i] && !own[y * w + x] ? 1 : 0; } for (let o = 0; o < w * h; o++) if (G[o]) { const Q = [o]; let out_ = false; G[o] = 0; for (let j = 0; j < Q.length; j++) { const x = Q[j] % w, y = (Q[j] - x) / w; if (!x || !y || x === w - 1 || y === h - 1) out_ = true; for (let v = -1; v <= 1; v++) for (let u = -1; u <= 1; u++) { const X = x + u, Y = y + v; if (X >= 0 && Y >= 0 && X < w && Y < h && G[Y * w + X]) { G[Y * w + X] = 0; Q.push(Y * w + X); } } } if (!out_) Q.forEach(j => { own[j] = 1; }); } }
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (own[y * w + x]) for (let v = Math.max(0, y - q); v <= Math.min(h - 1, y + q); v++) for (let u = Math.max(0, x - q); u <= Math.min(w - 1, x + q); u++) near[v * w + u] = 1;
+      /* لون الورقة تحت كل نقطة: متوسط ما حولها بلا حبر، فيتبع التظليل */
+      const S = Math.max(4, Math.round(3 * z)), cw = Math.ceil(w / S) + 2, ch = Math.ceil(h / S) + 2, P = new Float32Array(cw * ch * 4); for (let y = -S; y < (ch - 1) * S; y++) for (let x = -S; x < (cw - 1) * S; x++) { const X = X0 + x, Y = Y0 + y; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const i = Y * W + X; if (I[i] || Ln[i] || x >= 0 && y >= 0 && x < w && y < h && near[y * w + x] || Math.abs(L[i] - bgOf[n]) > 36) continue; const o = ((Math.floor(y / S) + 1) * cw + Math.floor(x / S) + 1) * 4; P[o] += d[i * 4]; P[o + 1] += d[i * 4 + 1]; P[o + 2] += d[i * 4 + 2]; P[o + 3]++; }
+      for (let i = 0; i < cw * ch; i++) if (P[i * 4 + 3] < S) P[i * 4 + 3] = 0; else for (let j = 0; j < 3; j++) P[i * 4 + j] /= P[i * 4 + 3]; const has = i => P[i * 4 + 3] > 0; let left = cw * ch, any = false; for (let i = 0; i < cw * ch; i++) if (has(i)) any = true; if (!any) for (let i = 0; i < cw * ch; i++) { P.fill(bgOf[n], i * 4, i * 4 + 3); P[i * 4 + 3] = 1; }
+      while (left) { left = 0; const F = []; for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) { const i = y * cw + x; if (has(i)) continue; const M = [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]].filter(v => v[0] >= 0 && v[1] >= 0 && v[0] < cw && v[1] < ch).map(v => v[1] * cw + v[0]).filter(has); if (M.length) F.push([i, [0, 1, 2].map(j => M.reduce((s, m) => s + P[m * 4 + j], 0) / M.length)]); else left++; } F.forEach(([i, v]) => { P[i * 4] = v[0]; P[i * 4 + 1] = v[1]; P[i * 4 + 2] = v[2]; P[i * 4 + 3] = 1; }); if (!F.length) break; }
+      const bgAt = (x, y, j) => { const u = (x + .5) / S + .5, v = (y + .5) / S + .5, a = Math.min(cw - 2, Math.floor(u)), b = Math.min(ch - 2, Math.floor(v)), s = u - a, t = v - b, f = (m, n) => P[(n * cw + m) * 4 + j]; return (f(a, b) * (1 - s) + f(a + 1, b) * s) * (1 - t) + (f(a, b + 1) * (1 - s) + f(a + 1, b + 1) * s) * t; };
+      const ink = new ImageData(w, h), cov = new ImageData(w, h); let sum = 0, sq = 0, cnt = 0; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const o = y * w + x, i = (Y0 + y) * W + X0 + x, u = o * 4; if (!near[o]) { if (!I[i] && !Ln[i]) { const v = L[i] - (bgAt(x, y, 0) * .3 + bgAt(x, y, 1) * .59 + bgAt(x, y, 2) * .11); sum += v; sq += v * v; cnt++; } continue; } if (Ln[i]) continue; const b = [bgAt(x, y, 0), bgAt(x, y, 1), bgAt(x, y, 2)]; for (let j = 0; j < 3; j++) cov.data[u + j] = b[j]; cov.data[u + 3] = 255; if (I[i] && !own[o]) { cov.data[u + 3] = 0; continue; }
+        /* الشفافية الصحيحة لكل نقطة: القصاصة فوق الورقة نفسها تساوي الأصل */
+        let al = 0; for (let j = 0; j < 3; j++) { const v = d[i * 4 + j], e = v < b[j] ? (b[j] - v) / Math.max(1, b[j]) : (v - b[j]) / Math.max(1, 255 - b[j]); if (Math.abs(v - b[j]) > 9 && e > al) al = e; } if (!al) continue; al = Math.min(1, al); for (let j = 0; j < 3; j++) ink.data[u + j] = Math.max(0, Math.min(255, (d[i * 4 + j] - b[j]) / al + b[j])); ink.data[u + 3] = al * 255; }
+      /* النقاط الشفافة تأخذ لون ما حولها، وإلا ظهر حد رمادي عند تنعيم الصورة في الملف */
+      let ic = [0, 0, 0], in_ = 0; for (let i = 0; i < w * h; i++) if (ink.data[i * 4 + 3] > 200) { in_++; for (let j = 0; j < 3; j++) ic[j] += ink.data[i * 4 + j]; } ic = ic.map(v => in_ ? v / in_ : 0); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const u = (y * w + x) * 4; for (let j = 0; j < 3; j++) { if (!cov.data[u + 3]) cov.data[u + j] = bgAt(x, y, j); if (!ink.data[u + 3]) ink.data[u + j] = ic[j]; } }
+      /* حافة التغطية تتلاشى تدريجياً، فلا يرسم محرك أبل حداً حولها */
+      { const A = new Uint8Array(w * h), n5 = (F, x, y, dx, dy) => { let v = 0; for (let t = -2; t <= 2; t++) { const u = x + t * dx, q = y + t * dy; if (u >= 0 && q >= 0 && u < w && q < h) v += F(u, q); } return v / 5; }; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) A[y * w + x] = n5((u, v) => near[v * w + u] * 255, x, y, 1, 0); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const u = (y * w + x) * 4 + 3; if (cov.data[u]) cov.data[u] = n5((a, b) => A[b * w + a], x, y, 0, 1); } }
+      out.push({ i: a.i, box: { x: x0 + X0 / z, y: y0 + Y0 / z, w: w / z, h: h / z }, ink: await this.png(ink), cov: await this.png(cov), busy: cnt > 20 && Math.sqrt(Math.max(0, sq / cnt - (sum / cnt) ** 2)) > 13 });
+    } return out;
+  },
+  /* القصاصات تُجهّز بعد التحديد مباشرة، فيبدأ السحب بلا انتظار */
+  ready(s) { const p = s.p, A = p.mvS.A, C = p.mvK || (p.mvK = new Map()), need = s.L.map(i => A[i]).filter(a => !this.mvOf(p, a) && !C.has(this.id(a))); if (!need.length) return Promise.resolve(); return s.wait = (s.wait || Promise.resolve()).then(async () => { const N = need.filter(a => !C.has(this.id(a))); (await this.cut(p, N)).forEach((o, i) => C.set(this.id(N[i]), o)); }); },
+  id: a => (a.fx || '') + [a.cut ? a.cut.x : a.x, a.cut ? a.cut.y : a.y, a.w].map(v => v.toFixed(1)).join(),
+  hasAll(s) { const p = s.p, C = p.mvK || new Map(); return s.L.every(i => this.mvOf(p, p.mvS.A[i]) || C.has(this.id(p.mvS.A[i]))); },
+  /* عنصر لكل ذرة في التحديد. ما لم يتحرك من قبل يُنشأ له عنصر في مكانه */
+  own(p, L) { return L.map(i => { const a = p.mvS.A[i]; let m = this.mvOf(p, a); if (m) return m; const o = p.mvK.get(this.id(a)), k = uid(); V.imgs['m' + k] = o.ink; V.imgs['c' + k] = o.cov; m = { type: 'mv', id: uid(), k, p: p.n, x: o.box.x, y: o.box.y, w: o.box.w, h: o.box.h, ox: o.box.x, oy: o.box.y, src: 'm' + k, cov: 'c' + k }; V.items.unshift(m); if (a.fx) { const f = V.items.find(i => i.id === a.fx); if (f) f.mv = k; } return m; }); },
+  put(m, x, y) { const f = mvFix(m.k); if (f) mvShift(f, x - m.x, y - m.y); m.x = x; m.y = y; },
+  /* ما رجع إلى مكانه لا يبقى له عنصر */
+  tidy(p) { mvOn(p).forEach(m => { if (Math.abs(m.x - m.ox) > .02 || Math.abs(m.y - m.oy) > .02) return; const f = mvFix(m.k); this.put(m, m.ox, m.oy); if (f) delete f.mv; V.items = V.items.filter(i => i !== m); }); if (p.mvS) p.mvS.key = this.fixKey(p); },
+
+  /* ---- التحديد ---- */
+  async tap(p, q) {
+    const me = V, old = this.s; if (!p.mvS || p.mvS.key !== this.fixKey(p)) { try { await busy('جارٍ قراءة الصفحة…', () => this.scan(p)); } catch (e) { return tell('تعذّرت قراءة الصفحة', errText(e)); } } if (V !== me || V.tool !== 'mv') return;
+    let b = null, bd = 9; p.mvS.A.forEach(a => { const r = this.at(p, a), dx = Math.max(r.x - q.x, q.x - r.x - r.w, 0), dy = Math.max(r.y - q.y, q.y - r.y - r.h, 0), v = Math.hypot(dx, dy); if (v < bd) { bd = v; b = a; } });
+    if (!b) { this.s = null; if (old) this.paint(old.p); drawBar(); return toast(p.mvS.A.length ? 'اضغط فوق كلمة أو مربع في الملف' : 'لا يوجد كلام في هذه الصفحة'); }
+    this.s = { p, L: p.mvS.G[b.g].A.slice() }; if (old && old.p !== p) this.paint(old.p); this.zoom(); this.paint(p); drawBar(); const s = this.s; this.ready(s).then(() => this.warn(s)).catch(e => { console.warn('mv', e); if (this.s === s) { this.s = null; this.paint(p); drawBar(); tell('تعذّرت قراءة الكلمة', errText(e)); } });
+  },
+  warn(s) { if (this.s !== s || s.told) return; const C = s.p.mvK; if (C && s.L.some(i => { const o = C.get(this.id(s.p.mvS.A[i])); return o && o.busy; })) { s.told = true; toast('الخلفية ملونة أو مزخرفة، فقد يظهر أثر في المكان القديم.'); } },
+  /* تكبير يكفي لقراءة السطر وسحبه بالإصبع */
+  zoom() {
+    const s = this.s, p = s.p, me = this.rect(p, s.L), U = this.units(p, s.L), R = U.filter(u => this.sameRow(u, me)), x0 = Math.min(me.x, ...R.map(u => u.x)), x1 = Math.max(me.x + me.w, ...R.map(u => u.x + u.w)), S = $('vwS').getBoundingClientRect(), k = vBase() / p.w, fit = S.width / (x1 - x0 + 34), z = Math.max(1, Math.min(6, Math.max(1.35, Math.min(2.2, fit)) / k)), full = x1 - x0 + 20 < S.width / (Math.max(V.z, z) * k);
+    if (V.z < z * .92) { V.mvZ = [V.mvZ && V.mvZ[1] === V.z ? V.mvZ[0] : V.z, z]; V.z = z; vFit(); vSoon(120); } const r = p.el.getBoundingClientRect(), q = r.width / p.w, cx = full ? (x0 + x1) / 2 : Math.max(x0 + S.width / q / 2 - 12, Math.min(x1 - S.width / q / 2 + 12, me.x + me.w / 2)), X = r.left + cx * q, Y = r.top + (me.y + me.h / 2) * q; $('vwS').scrollLeft += X - S.left - S.width / 2; if (Y < S.top + 90 || Y > S.bottom - 110) $('vwS').scrollTop += Y - S.top - S.height * .42;
+  },
+  leave() { const s = this.s; this.s = null; if (s && V) this.paint(s.p); if (V && V.mvZ) { const [z, was] = V.mvZ; delete V.mvZ; if (V.z !== was) return; const S = $('vwS').getBoundingClientRect(), x = S.left + S.width / 2, y = S.top + S.height * .42; vZoom(z, vAnchor(x, y), x, y); } },
+
+  /* ---- السحب ---- */
+  px: p => p.w / (p.el.getBoundingClientRect().width || p.w),
+  grab(e) {
+    const s = this.live(); if (!s) return null; const t = e.touches ? e.touches[0] : e, r = s.p.el.getBoundingClientRect(), k = this.px(s.p), x = (t.clientX - r.left) * k, y = (t.clientY - r.top) * k, b = this.rect(s.p, s.L), pd = 5 * k, h = Math.max(b.h / 2 + pd, 24 * k), cy = b.y + b.h / 2; if (Math.abs(y - cy) > h) return null;
+    const l = b.x - pd, q = b.x + b.w + pd, out = 30 * k, inn = Math.min(6 * k, b.w * .15); if (x > q - inn && x < q + out) return 'r'; if (x < l + inn && x > l - out) return 'l'; return x >= l && x <= q ? 'm' : null;
+  },
+  start(d) { const s = this.live(); d.s = s; if (!s) return; d.h = this.grab({ clientX: d.x, clientY: d.y }) || 'm'; if (d.h !== 'm') { d.L0 = s.L.slice(); return; } d.U = this.units(s.p, s.L); d.b0 = this.rect(s.p, s.L); d.new = new Set(mvOn(s.p).map(m => m.k)); d.hit = d.U.filter(u => this.over(u, d.b0)).map(u => u.i); d.last = [0, 0]; },
+  over: (a, b) => Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > .3 && Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > 1.5,
+  move(d) {
+    const s = d.s; if (!s || this.s !== s) return; if (d.h !== 'm') return this.size(d); if (!d.M) { if (!this.hasAll(s)) return; d.M = this.own(s.p, s.L).map(m => ({ m, x: m.x, y: m.y })); drawItems(s.p); d.el = d.M.map(q => [...s.p.ov.querySelectorAll(`.is [data-mv="${q.m.k}"]`), ...(f => f ? [...s.p.ov.querySelectorAll(`.is [data-it="${f.id}"]`)] : [])(mvFix(q.m.k))]); }
+    const k = this.px(s.p), ux = d.p.x - d.q.x, uy = d.p.y - d.q.y, G = this.snap(d, ux, uy, k); let [dx, dy] = G.at; const free = (x, y) => { const b = { ...d.b0, x: d.b0.x + x, y: d.b0.y + y }; return b.x >= 0 && b.y >= 0 && b.x + b.w <= s.p.w && b.y + b.h <= s.p.h && !d.U.some(u => !d.hit.includes(u.i) && this.over(u, b)); };
+    if (!free(dx, dy)) { if (free(dx, d.last[1])) dy = d.last[1]; else if (free(d.last[0], dy)) dx = d.last[0]; else [dx, dy] = d.last; } d.last = [dx, dy]; d.M.forEach((q, i) => d.el[i].forEach(e => e.setAttribute('transform', `translate(${dx} ${dy})`))); s.g = this.guides(d, dx, dy); this.paint(s.p); const t = s.g.eq ? 'المسافات متساوية. ارفع إصبعك.' : ''; if (s.tip !== t) { s.tip = t; toolStrip(); }
+  },
+  /* أقرب مكان تتساوى فيه المسافات أو يستوي فيه السطر. الاتجاه الأقل حركة يثبت على مكانه */
+  snap(d, ux, uy, k) {
+    const s = d.s, b = d.b0, hz = Math.abs(ux) >= Math.abs(uy), X = [[-0, hz ? 5 : 16, 'o']], Y = [[0, hz ? 16 : 5, 'o']], me = { ...b, x: b.x + ux, y: b.y + (hz && Math.abs(uy) < 16 * k ? 0 : uy) }; me.t0 = b.t0 + me.y - b.y; me.t1 = b.t1 + me.y - b.y; const old = s.L.map(i => this.at(s.p, s.p.mvS.A[i])); if (old.length) { if (Math.abs(old[0].dx) > .02) X.push([-old[0].dx, 5, 'o']); if (Math.abs(old[0].dy) > .02) Y.push([-old[0].dy, hz ? 16 : 8, 'o']); }
+    const R = this.line(s.p, me, d.U), L = R.all, i = R.at, r = L[i - 1], l = L[i + 1], gp = (a, c) => a.x - c.x - c.w, T = this.SNAP; if (r && l) X.push([(r.x + l.x + l.w) / 2 - b.w / 2 - b.x, T, 'e']); if (r && L[i - 2] && !L[i - 2].lab) { const g = gp(L[i - 2], r); if (g > 0) X.push([r.x - g - b.w - b.x, T, 'e']); } if (l && L[i + 2] && !l.lab) { const g = gp(l, L[i + 2]); if (g > 0) X.push([l.x + l.w + g - b.x, T, 'e']); }
+    const C = this.col(s.p, me, d.U), K = C.run, j = C.at, u = K[j - 1], w = K[j + 1]; if (u && w) Y.push([(u.t1 + w.t0) / 2 - (b.t1 - b.t0) / 2 - b.t0, T, 'e']); if (u && K[j - 2]) Y.push([u.t1 + (u.t0 - K[j - 2].t1) - b.t0, T, 'e']); if (w && K[j + 2]) Y.push([w.t0 - (K[j + 2].t0 - w.t1) - (b.t1 - b.t0) - b.t0, T, 'e']);
+    /* استواء الحافة مع ما فوقه وتحته، واستواء السطر مع ما بجانبه */
+    [u, w].forEach(q => { if (!q) return; if (b.box && q.box) X.push([q.box.x + q.box.w / 2 - b.box.x - b.box.w / 2, T]); else { X.push([q.x + q.w - b.x - b.w, T]); X.push([q.x - b.x, T * .7]); } }); [r, l].forEach(q => { if (q && !!q.box === !!b.box) Y.push([q.t1 - b.t1, T]); });
+    const pick = (C, v, own, stay) => { let o = null, m = 1e9, w1 = ''; C.forEach(([t, lim, q]) => { let e = Math.abs(v - t) / k; if (e >= lim) return; if (own && q === 'o') e *= stay ? .02 : .3; if (e < m) { m = e; o = t; w1 = q; } }); /* التساوي أولى من المكان الأصلي إذا كان بينهما أقل من ثلث مليمتر */ if (w1 === 'o' && !stay) { const z = C.filter(c => c[2] === 'e' && Math.abs(c[0] - o) < 1).sort((a, c) => Math.abs(a[0] - o) - Math.abs(c[0] - o))[0]; if (z) o = z[0]; } return o === null ? v : o; }; /* سطرها الأصلي أولى من سطر جارتها المائل قليلاً */ return { at: [pick(X, ux), pick(Y, uy, true, hz)] };
+  },
+  guides(d, dx, dy) {
+    const s = d.s, b = d.b0, me = { ...b, x: b.x + dx, y: b.y + dy, t0: b.t0 + dy, t1: b.t1 + dy, box: b.box && { ...b.box, x: b.box.x + dx, y: b.box.y + dy, t0: b.box.t0 + dy, t1: b.box.t1 + dy } }, o = { b: me, h: [], v: [], l: [], eq: false }, near = (a, c) => Math.abs(a - c) < .12, R = this.line(s.p, me, d.U), L = R.all, i = R.at, gp = (a, c) => ({ a: c.x + c.w, b: a.x, y: Math.min(a.y, c.y), y1: Math.max(a.y + a.h, c.y + c.h) }), H = []; for (let n = Math.max(0, i - 2); n < Math.min(L.length - 1, i + 2); n++) H.push({ ...gp(L[n], L[n + 1]), my: n === i - 1 || n === i, lab: !!L[n].lab });
+    const C = this.col(s.p, me, d.U), K = C.run, j = C.at, W = []; for (let n = Math.max(0, j - 2); n < Math.min(K.length - 1, j + 2); n++) W.push({ a: K[n].t1, b: K[n + 1].t0, x: Math.min(K[n].x, K[n + 1].x), x1: Math.max((K[n].box || K[n]).x + (K[n].box || K[n]).w, (K[n + 1].box || K[n + 1]).x + (K[n + 1].box || K[n + 1]).w), my: n === j - 1 || n === j });
+    [H, W].forEach((G, vi) => { const A = G.filter(g => g.my), mv = vi ? Math.abs(dy) > .05 : true; if (vi && !mv) return; A.forEach(g => { g.eq = G.some(q => q !== g && !(q.lab && !q.my) && near(q.b - q.a, g.b - g.a)); }); G.forEach(g => { if (!g.my) g.eq = !g.lab && A.some(q => q.eq && near(q.b - q.a, g.b - g.a)); }); /* المسافة إلى العنوان تظهر إذا لم يوجد غيرها */ const S = G.filter(g => g.my && (!g.lab || g.eq || A.length < 2) || g.eq || !g.my && !g.lab && !A.some(q => q.eq) && !vi); (vi ? o.v : o.h).push(...S.filter(g => g.b - g.a > .2)); if (S.some(g => g.eq)) o.eq = true; });
+    if (Math.abs(dy) < .05 || [L[i - 1], L[i + 1]].some(q => q && !!q.box === !!me.box && near(q.t1, me.t1))) o.l.push(['h', me.t1 + 1.2]); const e = q => (q.box ? q.box.x + q.box.w : q.x + q.w); [K[j - 1], K[j + 1]].forEach(q => { if (!q) return; if (near(e(q), e(me)) && (Math.abs(dy) > .05 || Math.abs(dx) > .05)) o.l.push(['v', e(me)]); }); return o;
+  },
+  end(d) {
+    const s = d.s; if (!s) return; if (d.h !== 'm') { s.g = null; this.paint(s.p); return this.ready(s).then(() => this.warn(s)).catch(() => {}); } s.tip = ''; if (!d.M) { s.g = null; return toast('جارٍ تجهيز الكلمة، حاول مرة أخرى'); } const [dx, dy] = d.last; if (Math.abs(dx) < .02 && Math.abs(dy) < .02) return this.no(d); d.M.forEach(q => this.put(q.m, q.x + dx, q.y + dy)); this.done(s.p);
+  },
+  /* إلغاء السحب (إصبع ثانٍ مثلاً): لا يبقى له أثر */
+  no(d) { const s = d.s; if (!s) return; s.g = null; s.tip = ''; if (d.L0) s.L = d.L0; if (d.M) { this.tidy(s.p); drawItems(s.p); } this.paint(s.p); toolStrip(); },
+  done(p) { this.tidy(p); drawItems(p); this.paint(p); drawBar(); touch(); },
+  /* طرفا الإطار: توسيع التحديد أو تضييقه كلمة كلمة في السطر نفسه */
+  size(d) { const s = d.s, p = s.p, A = p.mvS.A, b = this.rect(p, d.L0), L = A.map(a => ({ i: a.i, ...this.at(p, a) })).filter(a => this.sameRow(a, b)), x0 = d.h === 'l' ? d.p.x : b.x - 1, x1 = d.h === 'r' ? d.p.x : b.x + b.w + 1; let N = L.filter(a => { const c = a.x + a.w / 2; return c > x0 && c < x1; }).map(a => a.i); if (!N.length) N = [L.filter(a => d.L0.includes(a.i)).sort((a, c) => d.h === 'l' ? c.x - a.x : a.x - c.x)[0].i]; if (N.join() !== s.L.join()) { s.L = N; this.paint(p); } },
+
+  /* ---- مسافات متساوية: الأول والأخير ثابتان، وما بينهما يتوزع ---- */
+  async even() {
+    const s = this.live(); if (!s) return toast('اضغط كلمة من السطر أولاً'); const p = s.p, me = this.rect(p, s.L); me.me = true; const U = this.units(p, s.L), R = this.line(p, me, U).run, C = this.col(p, me, U).run; let k = R.length > 2 ? 'r' : C.length > 2 ? 'c' : ''; if (!k) return toast('يلزم ثلاثة عناصر على الأقل في الصف أو العمود'); if (R.length > 2 && C.length > 2 && (me.box || 0)) { k = await ask('توزيع المسافات', 'لهذا العنصر جيران في الصف وفي العمود. أيهما تريد توزيعه؟', [['الصف', 'r'], ['العمود', 'c'], ['إلغاء', null, 'ghost']]); if (!k || this.live() !== s) return; }
+    const L = k === 'r' ? R : C, n = L.length, at = []; if (k === 'r') { const a = L[0], z = L[n - 1], g = (a.x + a.w - z.x - L.reduce((v, u) => v + u.w, 0)) / (n - 1); if (g < 0) return toast('السطر لا يتسع لمسافات متساوية'); let x = a.x + a.w; L.forEach((u, i) => { x -= u.w; at[i] = i && i < n - 1 ? [x - u.x, 0] : [0, 0]; x -= g; }); } else { const a = L[0], z = L[n - 1], g = (z.t1 - a.t0 - L.reduce((v, u) => v + u.t1 - u.t0, 0)) / (n - 1); if (g < 0) return toast('العمود لا يتسع لمسافات متساوية'); let y = a.t0; L.forEach((u, i) => { at[i] = i && i < n - 1 ? [0, y - u.t0] : [0, 0]; y += u.t1 - u.t0 + g; }); }
+    if (at.every(v => Math.abs(v[0]) < .06 && Math.abs(v[1]) < .06)) return toast('المسافات متساوية من قبل'); const J = L.map((u, i) => ({ L: u.me ? s.L : u.L, d: at[i] })).filter(j => Math.abs(j.d[0]) > .02 || Math.abs(j.d[1]) > .02), all = J.flatMap(j => j.L);
+    try { const go = this.ready(Object.assign({}, { p, L: all, wait: s.wait })); if (all.some(i => !this.mvOf(p, p.mvS.A[i]) && !(p.mvK && p.mvK.has(this.id(p.mvS.A[i]))))) await busy('جارٍ توزيع المسافات…', () => go); else await go; } catch (e) { return tell('لم تكتمل العملية', errText(e)); } if (this.live() !== s) return; J.forEach(j => this.own(p, j.L).forEach(m => this.put(m, m.x + j.d[0], m.y + j.d[1]))); const b = this.rect(p, s.L), d = { s, b0: b, U: this.units(p, s.L) }; s.g = this.guides(d, 0, k === 'c' ? 1e-9 : 0); if (k === 'c') { const g = this.guides({ ...d, b0: { ...b, y: b.y - 1, t0: b.t0 - 1, t1: b.t1 - 1, box: b.box && { ...b.box, y: b.box.y - 1, t0: b.box.t0 - 1, t1: b.box.t1 - 1 } } }, 0, 1); s.g = { ...g, h: [] }; } else s.g.v = []; this.done(p); toast(k === 'r' ? 'المسافات في الصف متساوية' : 'المسافات في العمود متساوية', 'تراجع', UN.back());
+  },
+
+  /* ---- الرسم فوق الصفحة: أحجام ثابتة على الشاشة مهما كان التكبير ---- */
+  paint(p) {
+    const g = p && p.ov.querySelector('.ss'); if (!g) return; const s = this.live(); if (!s || s.p !== p) { if (!V.sel) g.innerHTML = ''; return; } const k = this.px(p), at = this.rect(p, s.L); if (s.g && !(DG && DG.s === s) && Math.abs(s.g.b.x - at.x) + Math.abs(s.g.b.y - at.y) > .1) s.g = null; const G = s.g, b = G ? G.b : at, pd = 5 * k, x = b.x - pd, y = b.y - pd, w = b.w + 2 * pd, h = b.h + 2 * pd, n = v => +v.toFixed(2); let o = '';
+    const chip = (cx, cy, v, eq) => { const t = Math.round(v / 2.835 * 2) / 2 + ' مم', cw = (t.length * 6.6 + 17) * k; return `<g><rect x="${n(cx - cw / 2)}" y="${n(cy - 12 * k)}" width="${n(cw)}" height="${n(24 * k)}" rx="${n(12 * k)}" fill="${eq ? '#1E7A3C' : '#FF9D1C'}"/><text x="${n(cx)}" y="${n(cy + 4.7 * k)}" font-size="${n(13 * k)}" font-weight="700" text-anchor="middle" direction="rtl" fill="${eq ? '#fff' : '#17171A'}" style="font-family:-apple-system,system-ui,sans-serif">${t}</text></g>`; }, col = e => (e ? '#1E7A3C' : '#FF9D1C'), ar = 3.5 * k;
+    if (G) { G.l.forEach(l => { o += `<path d="${l[0] === 'h' ? `M0 ${n(l[1])}H${p.w}` : `M${n(l[1])} 0V${p.h}`}" stroke="${col(G.eq)}" stroke-width="${n(1.2 * k)}" stroke-dasharray="${n(5 * k)} ${n(4 * k)}" fill="none"/>`; });
+      const T = Math.min(b.y, ...G.h.map(q => q.y)) - 14 * k, cH = []; G.h.forEach(q => { const c = col(q.eq); let cy = T - 18 * k; const cx = (q.a + q.b) / 2; if (cH.some(v => Math.abs(v - cx) < 58 * k)) cy -= 26 * k; else cH.push(cx); o += `<path d="M${n(q.a)} ${n(T - 5 * k)}V${n(q.y1)}M${n(q.b)} ${n(T - 5 * k)}V${n(q.y1)}" stroke="${c}" stroke-width="${n(1.2 * k)}" stroke-dasharray="${n(3 * k)} ${n(2.5 * k)}" fill="none"/><path d="M${n(q.a)} ${n(T)}H${n(q.b)}${q.b - q.a > 12 * k ? `M${n(q.a + ar)} ${n(T - ar)}L${n(q.a)} ${n(T)}l${n(ar)} ${n(ar)}M${n(q.b - ar)} ${n(T - ar)}L${n(q.b)} ${n(T)}l${n(-ar)} ${n(ar)}` : ''}" stroke="${c}" stroke-width="${n(1.8 * k)}" fill="none"/>` + chip(cx, cy, q.b - q.a, q.eq); });
+      if (G.v.length) { const right = Math.max(b.x + b.w, ...G.v.map(q => q.x1)) + 16 * k, side = right + 66 * k < p.w || right + 66 * k < (Math.min(innerWidth, p.el.getBoundingClientRect().right) - p.el.getBoundingClientRect().left) * k, X = side ? right : Math.min(b.x, ...G.v.map(q => q.x)) - 16 * k; G.v.forEach(q => { const c = col(q.eq), e = side ? q.x1 : q.x; o += `<path d="M${n(e)} ${n(q.a)}H${n(X + (side ? 5 : -5) * k)}M${n(e)} ${n(q.b)}H${n(X + (side ? 5 : -5) * k)}" stroke="${c}" stroke-width="${n(1.2 * k)}" stroke-dasharray="${n(3 * k)} ${n(2.5 * k)}" fill="none"/><path d="M${n(X)} ${n(q.a)}V${n(q.b)}${q.b - q.a > 12 * k ? `M${n(X - ar)} ${n(q.a + ar)}L${n(X)} ${n(q.a)}l${n(ar)} ${n(ar)}M${n(X - ar)} ${n(q.b - ar)}L${n(X)} ${n(q.b)}l${n(ar)} ${n(-ar)}` : ''}" stroke="${c}" stroke-width="${n(1.8 * k)}" fill="none"/>` + chip(X + (side ? 1 : -1) * 36 * k, (q.a + q.b) / 2, q.b - q.a, q.eq); }); } }
+    const kb = X => `<rect x="${n(X - 4 * k)}" y="${n(y + h / 2 - 10 * k)}" width="${n(8 * k)}" height="${n(20 * k)}" rx="${n(4 * k)}" fill="#fff" stroke="#B4201B" stroke-width="${n(2 * k)}"/>`; g.innerHTML = `<g pointer-events="none">${o}<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${n(5 * k)}" fill="#B4201B" fill-opacity=".07" stroke="#B4201B" stroke-width="${n(2 * k)}"/>${kb(x)}${kb(x + w)}</g>`;
+  }
+};
+DRAG.mv = { pan: true, solo: true, tip: () => { const s = MV.s; return s && s.tip ? s.tip : s ? 'اسحبها، أو وسّع الإطار من طرفيه.' : 'اضغط الكلمة أو المربع الذي تريد تحريكه.'; }, main: () => bbtn('even', 'even', 'مسافات متساوية', !!MV.s), act(k) { if (k === 'even') MV.even(); }, move() {}, end() {}, tap(d) { MV.tap(d.pg, d.q); return true; }, grab: e => !!MV.grab(e),
+  hold: { move: d => MV.move(d), start: d => MV.start(d), end: d => MV.end(d), no: d => MV.no(d), tap(d) { const s = MV.live(), q = d.q, b = s && MV.rect(s.p, s.L); if (!b || q.x < b.x || q.x > b.x + b.w) MV.tap(d.pg, d.q); return true; } } };
+ITEM_X.mv = (o, i) => { o.ox = +i.ox || 0; o.oy = +i.oy || 0; o.cov = String(i.cov || ''); o.k = chars(i.k, 40); return o.k && o.src && o.w > 0 && o.h > 0 ? o : null; };
+ITEM_X.fix = (f => (o, i) => { o = f(o, i); if (o && i.mv) o.mv = chars(i.mv, 40); return o; })(ITEM_X.fix);
 /* ===== القلم والممحاة ===== */
 const INK = {
   mode: 'pen',
@@ -4149,8 +4403,8 @@ async function insertGo(me, kind, at) {
 function askRange(T, name, word) { return new Promise(res => { let out = null; const l = openSheet({ title: 'أي صفحات؟', html: `<p class="note" style="padding-top:0"><bdi>${esc(name)}</bdi>، ${nPages(T)}.</p><label class="lab" for="irT" style="padding-top:0">أرقام الصفحات</label><input class="inp" id="irT" dir="ltr" style="text-align:right" autocomplete="off" inputmode="text" enterkeyhint="done" value="1-${T}"><p class="note" style="padding-bottom:0">مثل: <bdi dir="ltr">1-3, 5</bdi></p><p class="err hide">اكتب أرقاماً بين 1 و${T}.</p>`, foot: `<button class="btn" data-ok>${word || 'إضافة'}</button>`, onClose: () => res(out) }), t = l.q('#irT'), go = () => { const L = []; normAr(t.value).replace(/[–—]/g, '-').replace(/[،؛;\s]+/g, ',').split(',').forEach(s => { const m = s.match(/^(\d+)(?:-(\d+))?$/); if (!m) return; const a = +m[1], b = m[2] ? +m[2] : a; if (a <= b) for (let i = Math.max(1, a); i <= Math.min(T, b); i++) L.push(i - 1); else for (let i = Math.min(T, a); i >= Math.max(1, b); i--) L.push(i - 1); }); if (!L.length) { l.q('.err').classList.remove('hide'); return t.focus(); } out = [...new Set(L)]; t.blur(); Nav.close(l); }; l.q('[data-ok]').onclick = go; t.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }; if (!TOUCH) t.select(); }); }
 
 /* ===== قائمة «المزيد»: مجموعات ===== */
-MORE.push(['find', 'search', 'بحث في الملف', 'عن كلمة أو رقم داخل الصفحات', () => openFind(), null, 1], ['show', 'show', 'وضع العرض', 'ملء الشاشة، مع مؤشر وقلم', () => openShow(), null, 1], ['hl', 'mark', 'تظليل النص', 'تظليل، أو تسطير، أو شطب', () => setTool('hl')], ['note', 'note', 'ملاحظة', 'تعليق في مكان من الصفحة', () => setTool('note')], ['pen', 'pen', 'قلم', 'كتابة ورسم بالإصبع أو بالقلم', () => { INK.mode = 'pen'; setTool('pen'); }], ['fix', 'fix2', 'تصحيح كلمة', 'تغيير كلمة أو سطر من نص الملف', () => { setTool('fix'); FIX.warm(); }], ['grade', 'grade', 'تصحيح ورقة', 'صح وخطأ ودرجات وأختام، والمجموع', () => { INK.mode = 'check'; setTool('grade'); }]);
-const MORE_G = [['القراءة', ['unlock', 'find', 'cmp', 'exp', 'show']], ['النص والتحويل', ['text', 'word', 'trans', 'sum']], ['الكتابة والعلامات', ['hl', 'note', 'pen', 'fix', 'grade', 'qr']], ['النماذج', ['me', 'design', 'mkform', 'bulk']], ['الصفحات', ['pn', 'hand', 'copies']], ['قبل الإرسال', ['redact', 'wm', 'pw', 'small']]];
+MORE.push(['find', 'search', 'بحث في الملف', 'عن كلمة أو رقم داخل الصفحات', () => openFind(), null, 1], ['show', 'show', 'وضع العرض', 'ملء الشاشة، مع مؤشر وقلم', () => openShow(), null, 1], ['hl', 'mark', 'تظليل النص', 'تظليل، أو تسطير، أو شطب', () => setTool('hl')], ['note', 'note', 'ملاحظة', 'تعليق في مكان من الصفحة', () => setTool('note')], ['pen', 'pen', 'قلم', 'كتابة ورسم بالإصبع أو بالقلم', () => { INK.mode = 'pen'; setTool('pen'); }], ['fix', 'fix2', 'تصحيح كلمة', 'تغيير كلمة أو سطر من نص الملف', () => { setTool('fix'); FIX.warm(); }], ['mv', 'move', 'تحريك كلمة', 'ترتيب المسافات في السطر دون تغيير الحجم', () => { setTool('mv'); MV.warm(); }], ['grade', 'grade', 'تصحيح ورقة', 'صح وخطأ ودرجات وأختام، والمجموع', () => { INK.mode = 'check'; setTool('grade'); }]);
+const MORE_G = [['القراءة', ['unlock', 'find', 'cmp', 'exp', 'show']], ['النص والتحويل', ['text', 'word', 'trans', 'sum']], ['الكتابة والعلامات', ['hl', 'note', 'pen', 'fix', 'mv', 'grade', 'qr']], ['النماذج', ['me', 'design', 'mkform', 'bulk']], ['الصفحات', ['pn', 'hand', 'copies']], ['قبل الإرسال', ['redact', 'wm', 'pw', 'small']]];
 
 /* ===== فك حماية ملف: بكلمة سر صاحبه، في نسخة جديدة ===== */
 async function unlockFile(id, pw) {
@@ -4575,8 +4829,8 @@ async function inkCols(p, OPS) {
   const L = [...M.values()]; return L.some(c => Math.max(...c) - Math.min(...c) > 45) ? L.slice(0, 200) : [];
 }
 /* صور الصفحة وأماكنها، من أوامر الرسم */
-async function pageImgs(p, OPS) {
-  const O = []; await opWalk(p, OPS, (f, a, box) => { if (f !== OPS.paintImageXObject && f !== OPS.paintInlineImageXObject && f !== OPS.paintImageMaskXObject) return; const b = box(0, 0, 1, 1), x = Math.max(0, b.x), y = Math.max(0, b.y), w = Math.min(p.w, b.e) - x, h = Math.min(p.h, b.g) - y; if (w > 0 && h > 0) O.push({ x, y, w, h }); });
+async function pageImgs(p, OPS, mv) {
+  const O = []; await opWalk(p, OPS, (f, a, box) => { if (f !== OPS.paintImageXObject && f !== OPS.paintInlineImageXObject && f !== OPS.paintImageMaskXObject) return; const b = box(0, 0, 1, 1), x = Math.max(0, b.x), y = Math.max(0, b.y), w = Math.min(p.w, b.e) - x, h = Math.min(p.h, b.g) - y; if (w > 0 && h > 0 && !(mv && mv.some(m => Math.abs(w - m.w) < 1 && Math.abs(h - m.h) < 1 && (Math.abs(x - m.x) < 1 && Math.abs(y - m.y) < 1 || Math.abs(x - m.ox) < 1 && Math.abs(y - m.oy) < 1)))) O.push({ x, y, w, h }); });
   for (let i = 0; i < O.length; i++) for (let j = i + 1; j < O.length; j++) { const a = O[i], b = O[j]; if (a.x < b.x + b.w + 1 && b.x < a.x + a.w + 1 && a.y < b.y + b.h + 1 && b.y < a.y + a.h + 1) { const x = Math.min(a.x, b.x), y = Math.min(a.y, b.y); O[i] = { x, y, w: Math.max(a.x + a.w, b.x + b.w) - x, h: Math.max(a.y + a.h, b.y + b.h) - y }; O.splice(j, 1); i = -1; break; } } return O.filter(o => o.w > 14 && o.h > 14);
 }
 /* الرسم المتجه الكبير (مثل الشعار): أشكال متجاورة فيها منحنى أو خط مائل، ولا كلام فوقها.
@@ -4646,10 +4900,15 @@ const FG = {
   }
 };
 /* محتوى PDF كفقرات وجداول وصور */
-async function pdfBlocks(bytes, say) {
+/* النص المخفي فوق صورة الورقة أصغر من المكتوب فيها، فيؤخذ حجمه من الحبر. الأحجام المتقاربة في الصفحة حجم واحد */
+async function hidSize(p, T) {
+  const F = await hidFonts(p); if (!F.size || !T.words.some(w => F.has(w.f))) return; const K = await inkText(p), L = []; K.segs.forEach((s, i) => { if (T.segs[i] && (s.hid || s.w.every(w => F.has(w.f)))) L.push([T.segs[i], s.hid ? s.fit || s.size : s.size / .6]); }); L.sort((a, b) => a[1] - b[1]);
+  for (let i = 0; i < L.length;) { let j = i; while (j < L.length && L[j][1] <= L[i][1] * 1.22) j++; const z = L[(i + j - 1) >> 1][1]; for (; i < j; i++) { L[i][0].size = z; L[i][0].w.forEach(w => { w.size = z; }); } }
+}
+async function pdfBlocks(bytes, say, items) {
   const lib = await loadPdfjs(), doc = await pdfOpen(bytes, { silent: true }), out = { blocks: [], imgs: {}, scan: [], unread: [], back: false, words: 0, form: false }; let ar = 0, la = 0, L0 = 1e9, R0 = 0, T0 = 1e9, B0 = 0;
   try { for (let n = 0; n < doc.numPages; n++) { say && say(`صفحة ${n + 1} من ${doc.numPages}`); const pg = await doc.getPage(n + 1), vp = pg.getViewport({ scale: 1 }), p = { n, pg, vp, w: vp.width, h: vp.height }; if (!n) { out.W = p.w; out.H = p.h; } else out.blocks.push({ k: 'pb' });
-    const T = await pageText(p), I = await pageImgs(p, lib.OPS).catch(() => []), cv = await renderPage(pg, 2), G = cv.getContext('2d'), big = I.filter(o => o.w * o.h > p.w * p.h * .6), crop = async (o, max) => { const c = document.createElement('canvas'), k = 2; c.width = Math.max(1, Math.round(o.w * k)); c.height = Math.max(1, Math.round(o.h * k)); c.getContext('2d').drawImage(cv, o.x * k, o.y * k, o.w * k, o.h * k, 0, 0, c.width, c.height); const id = 'i' + Object.keys(out.imgs).length; out.imgs[id] = { type: 'image/jpeg', bytes: await blobBytes(await cvBlob(c, 'image/jpeg', .86)) }; freeCv(c); return { k: 'i', src: id, w: o.w, h: o.h, al: 'c', y: o.y }; };
+    const T = await pageText(p); await hidSize(p, T).catch(() => {}); const I = await pageImgs(p, lib.OPS, (items || []).filter(i => i.type === 'mv' && i.p === n)).catch(() => []), cv = await renderPage(pg, 2), G = cv.getContext('2d'), big = I.filter(o => o.w * o.h > p.w * p.h * .6), crop = async (o, max) => { const c = document.createElement('canvas'), k = 2; c.width = Math.max(1, Math.round(o.w * k)); c.height = Math.max(1, Math.round(o.h * k)); c.getContext('2d').drawImage(cv, o.x * k, o.y * k, o.w * k, o.h * k, 0, 0, c.width, c.height); const id = 'i' + Object.keys(out.imgs).length; out.imgs[id] = { type: 'image/jpeg', bytes: await blobBytes(await cvBlob(c, 'image/jpeg', .86)) }; freeCv(c); return { k: 'i', src: id, w: o.w, h: o.h, al: 'c', y: o.y }; };
     if (T.words.length < 4 && (big.length || !T.words.length && I.length)) { const m = 24, k = Math.min(1, (p.w - 2 * m) / p.w, (p.h - 2 * m - 20) / p.h), b = await crop({ x: 0, y: 0, w: p.w, h: p.h }); b.w *= k; b.h *= k; out.blocks.push(b); out.scan.push(n + 1); L0 = Math.min(L0, m); R0 = Math.max(R0, p.w - m); T0 = Math.min(T0, m); B0 = Math.max(B0, p.h - m); freeCv(cv); pg.cleanup(); continue; }
     if (big.length) out.back = true; out.words += T.words.length; const bold = {}, isB = f => { if (bold[f] === undefined) { let o = null; try { o = pg.commonObjs.has(f) ? pg.commonObjs.get(f) : null; } catch (e) {} bold[f] = !!o && (o.bold === true || o.black === true || /bold|black|heavy|semibold/i.test(o.name || '')); } return bold[f]; };
     const PAL = await inkCols(p, lib.OPS).catch(() => []), colOf = w => {
@@ -4739,7 +4998,7 @@ function docReady(o) {
 }
 async function toWord(rec, pw) {
   if (rec.meta.locked) return lockedMsg(rec.id, pw, async id => toWord(await loadRec(id)));
-  try { const r = await busy('جارٍ التحويل إلى Word…', async say => { let b = rec.bytes; if (rec.items.length || Object.keys(rec.values).length || rec.form) { await loadCore(); b = await Bake(rec, { lock: true, rtl: rec.rtl }); } const D = await pdfBlocks(b, say); return { D, bytes: await Word.make(D) }; }), s = r.D.scan;
+  try { const r = await busy('جارٍ التحويل إلى Word…', async say => { let b = rec.bytes; if (rec.items.length || Object.keys(rec.values).length || rec.form) { await loadCore(); b = await Bake(rec, { lock: true, rtl: rec.rtl }); } const D = await pdfBlocks(b, say, rec.items); return { D, bytes: await Word.make(D) }; }), s = r.D.scan;
     docReady({ title: 'ملف Word جاهز', name: rec.meta.name, ext: 'docx', mime: DOCX, bytes: r.bytes, note: `<p class="note">نُقل النص والجداول والصور للتعديل عليها، ومعها الرسومات الكبيرة مثل الشعار. قد يختلف التوزيع عن الأصل، ولا تُنقل الخطوط والرسومات الصغيرة، فراجع الملف.</p>${s.length ? `<p class="err">صفحات مصورة نُقلت كصورة، ولا يمكن تعديل نصها: ${s.slice(0, 20).join('، ')}.</p>` : ''}${r.D.unread.length ? `<p class="err">${UNREAD(r.D.unread)}</p>` : ''}`, more: s.length ? '<button class="btn ghost" data-ai>قراءة نص الصفحات المصورة</button>' : '', ready: l => { const b = l.q('[data-ai]'); if (b) b.onclick = () => l.go(() => openText(rec, s.map(n => n - 1))); } });
   } catch (e) { if (e && e.cancel) return; console.warn('toword', e); tell('لم يكتمل التحويل', errText(e)); }
 }
@@ -4829,7 +5088,7 @@ const AIX = {
   text(B) { return B.map(b => b.k === 'p' ? this.txt(b) : b.k === 't' ? b.rows.map((r, y) => r.filter((c, i) => !b.m || c.length).map(c => c.map(q => this.txt(q)).join(' ')).join('\t')).filter(t => !b.m || t).join('\n') : b.k === 'pb' ? '' : null).filter(x => x !== null).join('\n'); },
   /* محتوى الملف: النص من الملف نفسه، والصفحات المصورة بالقراءة */
   async load(rec, say, pages, noai) {
-    const bytes = await aiBytes(rec), D = await pdfBlocks(bytes, say), G = [[]]; D.blocks.forEach(b => b.k === 'pb' ? G.push([]) : G[G.length - 1].push(b)); const st = { ok: true, fixed: 0, ai: 0, bad: [] }; D.src = bytes; D.read = []; const sc = noai ? [] : D.scan.filter(n => !pages || pages.includes(n - 1)); if (sc.length) { const doc = await pdfOpen(bytes, { silent: true }); try { let i = 0; for (const n of sc) { if (st.ai && GEM.over()) { st.bad.push(n); st.ok = false; st.why = GEM.err({ status: 0, over: true }); continue; } const pre = sc.length > 1 ? `${++i} من ${sc.length}: ` : ''; try { const r = await this.ocr(doc, n - 1, m => say(pre + m)); G[n - 1] = this.toBlocks(r.B); if (r.B.length) D.read.push(n - 1); st.ai++; st.fixed += r.fixed; if (!r.ok) st.ok = false; if (!r.B.length) st.bad.push(n); D.scan = D.scan.filter(x => x !== n); } catch (e) { if (e && e.stop || !st.ai) throw e; st.bad.push(n); st.ok = false; st.why = e.gem; } } } finally { pdfClose(doc); } }
+    const bytes = await aiBytes(rec), D = await pdfBlocks(bytes, say, rec.items), G = [[]]; D.blocks.forEach(b => b.k === 'pb' ? G.push([]) : G[G.length - 1].push(b)); const st = { ok: true, fixed: 0, ai: 0, bad: [] }; D.src = bytes; D.read = []; const sc = noai ? [] : D.scan.filter(n => !pages || pages.includes(n - 1)); if (sc.length) { const doc = await pdfOpen(bytes, { silent: true }); try { let i = 0; for (const n of sc) { if (st.ai && GEM.over()) { st.bad.push(n); st.ok = false; st.why = GEM.err({ status: 0, over: true }); continue; } const pre = sc.length > 1 ? `${++i} من ${sc.length}: ` : ''; try { const r = await this.ocr(doc, n - 1, m => say(pre + m)); G[n - 1] = this.toBlocks(r.B); if (r.B.length) D.read.push(n - 1); st.ai++; st.fixed += r.fixed; if (!r.ok) st.ok = false; if (!r.B.length) st.bad.push(n); D.scan = D.scan.filter(x => x !== n); } catch (e) { if (e && e.stop || !st.ai) throw e; st.bad.push(n); st.ok = false; st.why = e.gem; } } } finally { pdfClose(doc); } }
     D.G = G; D.st = st; return D;
   },
   /* مكان كل سطر في صورة الصفحة: المربع من الخدمة تقريبي، فيُضبط على الحبر نفسه. cv بنقطتين لكل وحدة */
@@ -4894,7 +5153,7 @@ function aiView(o) {
       if (e.target.closest('[data-pdf]')) { const how = o.paper ? await paperSheet() : 'text'; if (!how || TV !== T) return; try { const m = await busy('جارٍ إنشاء PDF…', async say => { if (how === 'paper') return { name: o.paper, bytes: await AIX.paper(o.D, say) }; const r = await Word.toPdf(await Word.read(await doc())); return { name: o.name, bytes: r.bytes }; }), r = await previewDocs({ files: [m] }); if (r.act === 'save') await pvEnd(r, { layer: T.layer }); if (r.act === 'edit') { if (how === 'paper') await paperEdit(m, T); else toast('اضغط السطر الذي تريد تعديله'); } } catch (x) { console.warn('aipdf', x); tell('لم يكتمل الملف', errText(x)); } } } }); if (T) $('tvB').innerHTML = body(); return T;
 }
 /* «تعديل» من معاينة صورة الورقة: تُفتح الورقة على «تصحيح كلمة»، ولا تبقى في «ملفاتي» إلا بعد «حفظ» */
-async function paperEdit(m, T) { if (V && V.dirty && !await saveFile(true)) return; const f = await busy('جارٍ فتح الورقة…', () => saveNew(m.name, m.bytes)); await Nav.close(T.layer); if (V) await Nav.close(V.layer); await openFile(f.id, { tmp: true }); if (V && V.id === f.id && V.pages.length) { setTool('fix'); FIX.warm(); } }
+async function paperEdit(m, T) { if (V && V.dirty && !await saveFile(true)) return; const f = await busy('جارٍ فتح الورقة…', () => saveNew(m.name, m.bytes, { tmp: true })); await Nav.close(T.layer); if (V) await Nav.close(V.layer); await openFile(f.id, { tmp: true }); if (V && V.id === f.id && V.pages.length) { setTool('fix'); FIX.warm(); } }
 const aiSt = (st, n, word) => n ? `<div class="aiS bad">${ic('info')}<span>راجع ${plural(n, 'سطراً واحداً', 'سطرين', 'أسطر', 'سطراً')} باللون الأحمر: اضغط السطر لتصحيحه أو تأكيده.</span></div>` : '';
 function aiState(D, n, extra) { const s = D.st; let h = aiSt(s, n); if (s.bad.length) h += `<div class="aiS bad">${ic('info')}<span>صفحات لم تُقرأ: ${s.bad.join('، ')}. ${esc(s.why || 'قد لا يكون فيها نص.')}</span></div>`; (s.warn || []).forEach(w => { h += `<div class="aiS bad">${ic('info')}<span>${esc(w)}</span></div>`; }); if (!s.ok) h += `<div class="aiS bad">${ic('info')}<span>لم تكتمل المراجعة الثانية، فقارن النص بالأصل.</span></div><button class="btn ghost" data-re style="width:100%;margin-bottom:12px">المحاولة من جديد</button>`; else if (!h) h = `<div class="aiS">${ic('check')}<span>${extra}${s.fixed ? ` وصُحّح في المراجعة: ${s.fixed}.` : ''}${s.added ? ` وأُضيف ما كان ناقصاً: ${s.added}.` : ''}</span></div>`; return h; }
 /* ---- استخراج النص ---- */
@@ -4974,7 +5233,7 @@ MORE.push(['word', 'word', 'تحويل إلى <bdi>Word</bdi>', 'ملف تعدّ
 
 /* ===== التشغيل ===== */
 applyLook(); showTab('home');
-(async () => { try { [files, sigs] = await Promise.all([DB.all('files'), DB.all('sigs')]); } catch (e) { console.warn('db', e); $('recent').innerHTML = '<div class="grp"><div class="empty"><b>التخزين غير متاح</b>افتح التطبيق في نافذة عادية، لا في وضع التصفح الخاص.</div></div>'; drawSigs(); drawFiles(); return; } drawHome(); drawFiles(); drawSigs(); takeShared(); })();
+(async () => { try { [files, sigs] = await Promise.all([DB.all('files'), DB.all('sigs')]); /* نسخة «تعديل» مؤقتة لم تُحفظ قبل إغلاق التطبيق */ for (const f of files.filter(f => f.tmp)) { files = files.filter(x => x !== f); DB.del(['files', 'data', 'drafts'], f.id).catch(() => {}); } } catch (e) { console.warn('db', e); $('recent').innerHTML = '<div class="grp"><div class="empty"><b>التخزين غير متاح</b>افتح التطبيق في نافذة عادية، لا في وضع التصفح الخاص.</div></div>'; drawSigs(); drawFiles(); return; } drawHome(); drawFiles(); drawSigs(); takeShared(); })();
 /* تحميل الأدوات مبكراً بعد الفتح، حتى تفتح الملفات بسرعة */
 setTimeout(() => { loadFont(); loadPdfjs().catch(() => {}); }, 1200);
 if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
