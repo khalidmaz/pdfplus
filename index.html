@@ -234,7 +234,8 @@ label.row{cursor:pointer}.setl{min-height:56px}.setl .i:first-child{color:var(--
 .chs1{display:flex;gap:8px;overflow-x:auto;padding:0 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.chs1::-webkit-scrollbar{display:none}.chs1 .chip{flex:none;background:var(--card);display:inline-flex;align-items:center;gap:5px}.chs1 .chip.on{background:var(--soft)}.dirs:empty{display:none}
 .vbar.many button{min-width:0;padding-inline:4px}@media (max-width:699px){.vbar.many{display:grid;grid-template-columns:repeat(var(--vc,4),minmax(0,1fr))}.vbar.many button{max-width:none;min-height:54px;padding-block:6px;border-radius:12px}.vbar.many button.on{background:var(--soft)}}.subbar .nt{max-height:26vh;overflow-y:auto;white-space:pre-wrap}
 .fdbar{display:none;gap:4px;align-items:center;color:#fff}.finding .fdbar{display:flex}.finding .vhd:not(.fdbar),.finding .vbar,.finding .subbar,.finding .tbar,.finding .qbar,.finding .ubar{display:none}
-.fdin{flex:1;min-width:0;display:flex;align-items:center;background:var(--card);border-radius:12px;padding-inline-start:12px;height:44px}.fdin input{flex:1;min-width:0;width:100%;border:0;background:none;outline:none;height:44px}.fdin .ib{color:var(--mu)}.fdin span{color:var(--mu);font-size:.875rem;white-space:nowrap;padding-inline:4px 8px}.fdbar .ib:disabled{opacity:.4}
+.fdin{flex:1;min-width:0;display:flex;align-items:center;background:var(--card);border-radius:12px;padding-inline-start:12px;height:44px}.fdin input{flex:1;min-width:0;width:100%;border:0;background:none;outline:none;height:44px}.fdin .ib{margin:0}.fdin .ib:active{background:none}.fdin .ib i{width:22px;height:22px;border-radius:50%;background:#8E8E93;color:#fff;display:flex;align-items:center;justify-content:center}.fdin .ib .i{width:12px;height:12px;stroke-width:3}.fdin span{color:var(--mu);font-size:.875rem;white-space:nowrap;padding-inline-start:8px}.fdin span:has(+.hide){padding-inline-end:12px}
+#fdQ:placeholder-shown{direction:rtl}.fdud{display:flex;flex:none;margin-inline-start:6px;border-radius:12px;background:rgba(255,255,255,.18);overflow:hidden}.fdud .ib{margin:0;border-radius:0}.fdud .ib+.ib{border-inline-start:1px solid rgba(255,255,255,.4);width:45px}.fdud .ib:active{transform:none;background:rgba(255,255,255,.22)}.fdud .ib:disabled .i{opacity:.45}
 .fdm{position:absolute;inset-inline:16px;top:calc(var(--sat) + 76px);z-index:3;background:var(--card);border-radius:12px;padding:12px 16px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.2)}
 #showV{z-index:38;background:#000;color:#fff}#swP{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}.swpg{position:relative;background:#fff;flex:none}.swpg canvas,.swpg svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #swB{position:absolute;inset-inline:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:2px;padding:6px calc(8px + var(--sar)) calc(6px + var(--sab)) calc(8px + var(--sal));background:rgba(20,20,22,.86);transition:opacity .2s}.quiet #swB{opacity:0;pointer-events:none}#swB button{min-width:44px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.75rem;font-weight:600;color:#fff;border-radius:12px;padding:2px 4px}#swB button.on{background:#fff;color:#B4201B}#swB button:disabled{opacity:.35}#swB button:active{transform:scale(.94)}#swB [data-w=prev] .i{transform:rotate(180deg)}#swN{position:absolute;top:calc(10px + var(--sat));inset-inline-end:calc(12px + var(--sal));background:rgba(20,20,22,.8);border-radius:10px;padding:4px 12px;font-size:.875rem;white-space:nowrap;transition:opacity .2s}.quiet #swN{opacity:0}#pgBar [data-pb=add].btn{flex:1.5;padding-inline:8px;white-space:nowrap}#swB .sw{width:1.4rem;height:1.4rem;border-radius:50%;border:2px solid #fff}
@@ -248,7 +249,7 @@ label.row{cursor:pointer}.setl{min-height:56px}.setl .i:first-child{color:var(--
 #gate{display:none;position:fixed;inset:0;z-index:200;background:var(--bg);justify-content:center;padding:calc(env(safe-area-inset-top) + min(11vh,90px)) 20px 20px;overflow:auto}#gate.on,#gate.cov{display:flex}
 .gtB{width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px;margin:0 auto auto}.gtB>b{text-align:center;font-size:1.25rem;padding-bottom:8px}.gtI{text-align:center;color:var(--acc)}.gtI .i{width:44px;height:44px}.gtB .btn{width:100%}.gtB .inp{text-align:center;letter-spacing:.3em}.gtB .lab{text-align:center}
 
-.aiT{background:var(--card);border-radius:14px;box-shadow:var(--sh);padding:12px 16px;line-height:1.8;overflow-wrap:anywhere}.aiT p{margin:0 0 8px}.aiT p.q{background:rgba(217,45,32,.1);border:1.500px solid var(--acc);border-radius:10px;padding:8px 10px;min-height:44px;cursor:pointer}.aiT p.q:active{opacity:.7}.aiT hr{border:0;border-top:1px solid var(--line);margin:14px 0}.aiT img{max-width:100%;border-radius:8px;border:1px solid var(--line);margin-bottom:8px}.aiT .many{overflow-x:auto;margin-bottom:10px}.aiT table{border-collapse:collapse;width:100%}.aiT td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;min-width:56px;overflow-wrap:normal}.aiT td p{margin:0}
+.aiT{background:var(--card);border-radius:14px;box-shadow:var(--sh);padding:12px 16px;line-height:1.8;overflow-wrap:anywhere}.aiT p{margin:0 0 8px;white-space:pre-wrap}.aiT p.q{background:rgba(217,45,32,.1);border:1.500px solid var(--acc);border-radius:10px;padding:8px 10px;min-height:44px;cursor:pointer}.aiT p.q:active{opacity:.7}.aiT hr{border:0;border-top:1px solid var(--line);margin:14px 0}.aiT img{max-width:100%;border-radius:8px;border:1px solid var(--line);margin-bottom:8px}.aiT .many{overflow-x:auto;margin-bottom:10px}.aiT table{border-collapse:collapse;width:100%}.aiT td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;min-width:56px;overflow-wrap:normal}.aiT td p{margin:0}
 .aiS{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:14px;box-shadow:var(--sh);padding:12px 14px;margin-bottom:12px;line-height:1.7;font-size:.9375rem}.aiS .i{flex:none;color:var(--ok);margin-top:2px}.dark .aiS .i{color:#6CC487}.aiS.bad .i,.dark .aiS.bad .i{color:var(--acc)}.aiS span{flex:1}
 #tvB>.aiS:first-child{margin-top:14px}
 .kst{margin:0;padding:4px 22px 6px;line-height:1.9}.kst a{color:var(--acc);overflow-wrap:anywhere}
@@ -406,7 +407,7 @@ select.inp{font:inherit;font-size:max(1.0625rem,16px);color:var(--tx);height:50p
 </div>
 
 <div class="full" id="viewer" role="dialog" aria-modal="true" aria-label="الملف المفتوح">
-  <header class="hd"><div class="hrow vhd"><button class="ib" id="vBack" aria-label="رجوع"><svg class="i"><use href="#i-back"/></svg></button><button class="vname" id="vName"></button><button class="savebtn" id="vSave">حفظ</button></div><div class="hrow vhd fdbar"><button class="ib" id="fdB" aria-label="إغلاق البحث"><svg class="i"><use href="#i-back"/></svg></button><div class="fdin"><input id="fdQ" type="text" inputmode="search" enterkeyhint="search" placeholder="ابحث في الملف" aria-label="ابحث في الملف" autocomplete="off" dir="auto"><span id="fdN" aria-live="polite"></span><button class="ib hide" id="fdX" aria-label="مسح البحث"><svg class="i"><use href="#i-x"/></svg></button></div><button class="ib" id="fdU" aria-label="النتيجة السابقة"><svg class="i"><use href="#i-up"/></svg></button><button class="ib" id="fdD" aria-label="النتيجة التالية"><svg class="i"><use href="#i-dn"/></svg></button></div></header><div class="fdm hide" id="fdM"></div>
+  <header class="hd"><div class="hrow vhd"><button class="ib" id="vBack" aria-label="رجوع"><svg class="i"><use href="#i-back"/></svg></button><button class="vname" id="vName"></button><button class="savebtn" id="vSave">حفظ</button></div><div class="hrow vhd fdbar"><button class="ib" id="fdB" aria-label="إغلاق البحث"><svg class="i"><use href="#i-back"/></svg></button><div class="fdin"><input id="fdQ" type="text" inputmode="search" enterkeyhint="search" placeholder="ابحث في الملف" aria-label="ابحث في الملف" autocomplete="off" dir="auto"><span id="fdN" aria-live="polite"></span><button class="ib hide" id="fdX" aria-label="مسح البحث"><i><svg class="i"><use href="#i-x"/></svg></i></button></div><div class="fdud"><button class="ib" id="fdU" aria-label="النتيجة السابقة"><svg class="i"><use href="#i-up"/></svg></button><button class="ib" id="fdD" aria-label="النتيجة التالية"><svg class="i"><use href="#i-dn"/></svg></button></div></div></header><div class="fdm hide" id="fdM"></div>
   <div class="vws" id="vwS" tabindex="-1"><div class="vwp" id="vwP"></div><div class="vwmsg hide" id="vwMsg"></div></div>
   <div class="vpos hide" id="vPos" aria-hidden="true"></div>
   <div class="subbar hide" id="subBar"></div>
@@ -628,14 +629,25 @@ const TextEngine = (() => {
       }
       return id.toString(16).padStart(4, '0');
     }
-    /* أوامر رسم سطر يبدأ من x,y. الناتج نص يوضع داخل BT..ET */
+    /* شكل الحرف كرسم لا كنص */
+    draw(gl, size, x, y) {
+      const k = size / this.upm, f = v => String(+v.toFixed(3)), X = v => f(x + v * k), Y = v => f(y + v * k); let s = '', a = 0, b = 0;
+      for (const { command: c, args: q } of gl.path.commands) {
+        if (c === 'moveTo' || c === 'lineTo') { s += `${X(q[0])} ${Y(q[1])} ${c === 'moveTo' ? 'm' : 'l'}\n`; [a, b] = q; }
+        else if (c === 'quadraticCurveTo') { s += `${X(a + (q[0] - a) * 2 / 3)} ${Y(b + (q[1] - b) * 2 / 3)} ${X(q[2] + (q[0] - q[2]) * 2 / 3)} ${Y(q[3] + (q[1] - q[3]) * 2 / 3)} ${X(q[2])} ${Y(q[3])} c\n`; a = q[2]; b = q[3]; }
+        else if (c === 'bezierCurveTo') { s += `${X(q[0])} ${Y(q[1])} ${X(q[2])} ${Y(q[3])} ${X(q[4])} ${Y(q[5])} c\n`; a = q[4]; b = q[5]; }
+        else if (c === 'closePath') s += 'h\n';
+      }
+      return s;
+    }
+    /* أوامر رسم سطر يبدأ من x,y. الناتج نص يوضع داخل BT..ET. bare: true بدون نقاط الحروف، و'f' أو 'B' لرسمها أشكالاً */
     ops(shaped, size, x, y, fontKey, bare) {
       const k = 1000 / this.upm, f = v => String(+v.toFixed(3));
-      let s = `/Span <</ActualText <FEFF${utf16(shaped.text)}>>> BDC\nBT /${fontKey} ${f(size)} Tf 1 0 0 1 ${f(x)} ${f(y)} Tm\n`, arr = '', rise = 0, pend = 0, pen = 0, dots = '';
+      let s = `/Span <</ActualText <FEFF${utf16(shaped.text)}>>> BDC\nBT /${fontKey} ${f(size)} Tf 1 0 0 1 ${f(x)} ${f(y)} Tm\n`, arr = '', rise = 0, pend = 0, pen = 0, dots = '', art = '';
       const flush = () => { if (arr) s += `[${arr}] TJ\n`; arr = ''; };
       for (const g of shaped.glyphs) {
         /* نقاط الحروف أشكال منفصلة في الخط: تُرسم وحدها حتى لا تفصل الكلمة عند النسخ */
-        if (!g.adv && !g.gl.codePoints.length) { if (!bare) dots += `1 0 0 1 ${f(x + (pen + g.dx) * size / this.upm)} ${f(y + g.dy * size / this.upm)} Tm <${this.hex(g.gl)}> Tj\n`; continue; }
+        if (!g.adv && !g.gl.codePoints.length) { if (bare && bare !== true) art += this.draw(g.gl, size, x + (pen + g.dx) * size / this.upm, y + g.dy * size / this.upm); else if (!bare) dots += `1 0 0 1 ${f(x + (pen + g.dx) * size / this.upm)} ${f(y + g.dy * size / this.upm)} Tm <${this.hex(g.gl)}> Tj\n`; continue; }
         pen += g.adv;
         const dy = g.dy * size / this.upm;
         if (Math.abs(dy - rise) > 1e-6) { flush(); s += `${f(dy)} Ts\n`; rise = dy; }
@@ -645,7 +657,7 @@ const TextEngine = (() => {
       }
       flush(); if (rise) s += '0 Ts\n';
       s += dots;
-      return s + 'ET\nEMC\n';
+      return s + 'ET\nEMC\n' + (art ? art + bare + '\n' : '');
     }
   }
   const utf16 = t => { let h = ''; for (let i = 0; i < t.length; i++) h += t.charCodeAt(i).toString(16).padStart(4, '0'); return h; };
@@ -968,12 +980,12 @@ const Core = (() => {
         if (s.t === 'rect') ops += 'q ' + (s.fill ? rgb(s.fill) : '') + (s.c ? rgb(s.c, true) + num(s.sw || .8) + ' w ' + dash : '') + `${num(s.x)} ${num(H - s.y - s.h)} ${num(s.w)} ${num(s.h)} re ${s.fill && s.c ? 'B' : s.fill ? 'f' : 'S'} Q\n`;
         else if (s.t === 'line') ops += `q ${rgb(s.c, true)}${num(s.sw || .8)} w ${dash}${num(s.x1)} ${num(H - s.y1)} m ${num(s.x2)} ${num(H - s.y2)} l S Q\n`;
         else if (s.t === 'circ') { const r = s.r, k = r * .5523, x = s.x, y = H - s.y, q = (...a) => a.map(num).join(' '); ops += `q ${rgb(s.c, true)}${num(s.sw || .8)} w ${q(x + r, y)} m ${q(x + r, y + k, x + k, y + r, x, y + r)} c ${q(x - k, y + r, x - r, y + k, x - r, y)} c ${q(x - r, y - k, x - k, y - r, x, y - r)} c ${q(x + k, y - r, x + r, y - k, x + r, y)} c S Q\n`; }
-        else if (s.t === 'txt') { if (!s.text) return ''; ops += `q ${rgb(s.c || '#000000')}` + (s.b ? `${rgb(s.c || '#000000', true)}2 Tr ${num(s.size * boldW(s.b))} w ` : '') + '\n' + F.ops(F.shape(s.text, s.dir), s.size, s.x, H - s.y, '{F}') + 'Q\n'; }
+        else if (s.t === 'txt') { if (!s.text) return ''; ops += `q ${rgb(s.c || '#000000')}` + (s.b ? `${rgb(s.c || '#000000', true)}2 Tr ${num(s.size * boldW(s.b))} w ` : '') + '\n' + F.ops(F.shape(s.text, s.dir), s.size, s.x, H - s.y, '{F}', F.art && (s.b ? 'B' : 'f')) + 'Q\n'; }
         else if (s.t === 'qr') ops += 'q ' + qrOps(s, H) + 'Q\n';
         return ops;
   }
-  async function compile(base, parts, imgs, fid) {
-    const doc = await open(base), ctx = doc.context, pages = doc.getPages(), F = await font(doc, fid), cache = {}, used = new Set([...fieldMap(doc).keys()]), names = [], hex = t => L.PDFHexString.fromText(t), lit = t => L.PDFString.of(t);
+  async function compile(base, parts, imgs, fid, art) {
+    const doc = await open(base), ctx = doc.context, pages = doc.getPages(), F = await font(doc, fid), cache = {}, used = new Set([...fieldMap(doc).keys()]), names = [], hex = t => L.PDFHexString.fromText(t), lit = t => L.PDFString.of(t); F.art = art;
     const by = new Map(); parts.forEach(x => { if (pages[x.p]) { const o = by.get(x.p) || { s: [], f: [] }; o.s.push(...x.s); o.f.push(...x.f); by.set(x.p, o); } });
     let af = null, fs = null; const co = [];
     const form = () => { if (af) return; af = doc.catalog.lookup(N('AcroForm')); if (!isDict(af)) { af = ctx.obj({}); doc.catalog.set(N('AcroForm'), ctx.register(af)); } fs = af.lookup(N('Fields')); if (!(fs instanceof L.PDFArray)) { fs = ctx.obj([]); af.set(N('Fields'), fs); }
@@ -1149,9 +1161,9 @@ const Core = (() => {
 })();
 
 'use strict';
-const APP_VERSION = '1.9.1';
+const APP_VERSION = '1.9.1.1';
 /* نفس رقم الكاش في sw.js */
-const APP_BUILD = 23;
+const APP_BUILD = 24;
 /* true من الإصدارات السابقة تساوي 0.03 من حجم الخط */
 function boldW(b) { return b === true ? .03 : +b || 0; }
 const APP_URL = 'https://khalidmaz.github.io/pdfplus/';
@@ -2317,7 +2329,7 @@ const GUIDE = [
     ['<b>تقييم الدورة</b>: استبيان جاهز بدوائر اختيار. غيّر الأسئلة والدرجات، وشاهده في المعاينة، ثم احفظه وأرسله للمشاركين.', 'استبانة استطلاع راي تغذية راجعة مدرس مدرب'],
     ['الأسماء تبقى في هذا الجهاز فقط، وتُحفظ لتستخدمها في المرة القادمة.', 'خصوصية طلبة سرية']]],
   ['البحث داخل الملف', [
-    ['افتح الملف، ثم اضغط <b>بحث</b> فوق الأزرار، أو <b>بحث في الملف</b> من <b>المزيد</b>. اكتب الكلمة أو الرقم، وتظهر النتائج ملونة وعددها في الأعلى. السهمان ينقلانك بين النتائج.', 'ابحث إيجاد دور كلمة find'],
+    ['افتح الملف، ثم اضغط <b>بحث</b> فوق الأزرار، أو <b>بحث في الملف</b> من <b>المزيد</b>. اكتب الكلمة أو الرقم، وتظهر النتائج ملونة، وعددها داخل الخانة. السهمان بجانبها ينقلانك بين النتائج، وزر <b>X</b> يمسح الكلمة.', 'ابحث إيجاد دور كلمة find'],
     ['البحث يتجاهل الهمزات والتشكيل، ويشمل ما كتبته أنت في الخانات والملاحظات. والورقة المصوّرة لا نص فيها، فلا يظهر منها شيء، إلا إذا حفظتها باختيار <b>صورة الورقة مع النص</b> من <b>استخراج النص</b>.', 'همزة مصورة سكان لا نتائج']]],
   ['التظليل والملاحظات', [
     ['اضغط <b>تظليل</b> فوق الأزرار، أو <b>تظليل النص</b> من <b>المزيد</b>، ثم اسحب فوق الكلمات، أو اضغط كلمة واحدة. تحتها ثلاثة أشكال: <b>تظليل</b>، و<b>تسطير</b>، و<b>شطب</b>. للتظليل أربعة ألوان، وللتسطير والشطب أحمر وأسود وأزرق وأخضر. ولتغيير لون خط موجود اضغطه ثم <b>اللون</b>. وخط التسطير ينزل تحت نقاط الحروف.', 'هايلايت خط تحت لون فسفوري تحديد'],
@@ -2331,7 +2343,7 @@ const GUIDE = [
   ['تصحيح كلمة', [
     ['اضغط <b>تصحيح</b> فوق الأزرار، أو <b>تصحيح كلمة</b> من <b>المزيد</b>، ثم اضغط الكلمة في الصفحة. يظهر شريط الكتابة فوق لوحة المفاتيح، وترى التغيير في الصفحة أثناء الكتابة، ويمكنك تحريكها وتكبيرها. اختر <b>السطر</b> لتغيير السطر كله، ثم اضغط <b>تغيير</b>. زر <b>X</b> يلغي التغيير، وزر <b>تراجع</b> يعيد الكلمة السابقة.', 'تعديل نص غلط خطأ إملائي استبدال شريط سطر كامل'],
     ['الكلمة الجديدة بحجم الأصلية، وبخط عريض إذا كانت كذلك. غيّر <b>الحجم</b> و<b>السماكة</b> بزري الناقص والزائد في الشريط. السماكة ست درجات، من الخط العادي إلى الأعرض. واضغط الكلمة بعد تغييرها لتعديلها، أو لتغييرها من <b>أصغر</b> و<b>أكبر</b> و<b>أنحف</b> و<b>أعرض</b>.', 'حجم تكبير تصغير عريض غامق سماكة سميك رفيع نحيف بولد bold'],
-    ['الحدود: إذا كان النص أطول من مكانه تتحرك باقي كلمات السطر، ويصغر الخط إذا لم يكفِ السطر، ولا ينتقل الكلام إلى سطر جديد. والخط قريب من الأصلي وليس نفسه، والخلفية المزخرفة قد تُظهر التغطية. ولا يعمل في الورقة المصوّرة.', 'خط خلفية مصورة'],
+    ['الحدود: إذا كان النص أطول من مكانه تتحرك باقي كلمات السطر، ويصغر الخط إذا لم يكفِ السطر، ولا ينتقل الكلام إلى سطر جديد. والخط قريب من الأصلي وليس نفسه، والخلفية المزخرفة قد تُظهر التغطية. ولا يعمل في الورقة المصوّرة، إلا إذا حفظتها باختيار <b>صورة الورقة مع النص</b> من <b>استخراج النص</b>.', 'خط خلفية مصورة'],
     ['النص القديم يُغطّى لكنه يبقى داخل الملف. لإخفاء معلومة سرية استخدم <b>حجب نهائي</b>.', 'سري إخفاء حذف']]],
   ['تصحيح الأوراق', [
     ['من <b>أدوات المعلم</b> اختر <b>تصحيح ورقة</b>، أو من <b>المزيد</b> داخل الملف. اختر <b>صح</b> أو <b>خطأ</b> ثم اضغط مكان العلامة، أو <b>قلم</b> للكتابة.', 'مدرس طالب اختبار واجب علامة امتحان'],
@@ -2368,7 +2380,7 @@ const GUIDE = [
   ['Word والنص والترجمة', [
     ['<b>فتح ملف <bdi>Word</bdi>:</b> اضغط <b>فتح ملف</b> واختر ملف <bdi>docx</bdi>، أو من <b>تحويل</b> في الرئيسية. تظهر المعاينة، وبعد <b>حفظ</b> يصير ملف PDF في <b>ملفاتي</b>، بدون إنترنت. الصفحات قريبة من توزيعها في Word، وقد يختلف قليلاً لأن الخط خط التطبيق، فراجعه قبل إرساله.', 'وورد دوك doc docx تحويل ملف كتابة'],
     ['<b>من PDF إلى Word:</b> اضغط <b>Word</b> فوق الأزرار، أو <b>تحويل إلى Word</b> من <b>المزيد</b>. يُنقل النص والجداول والصور لتعدّلها، بدون إنترنت، ومعها الخط العريض والتشكيل، وتبقى الأرقام مثل <bdi>2026/03/01</bdi> بترتيبها. النماذج التي فيها مربعات مرسومة تُنقل بمربعاتها ودوائر الاختيار فيها، وكل كلمة في خانتها. ويُنقل لون الكلام أيضاً. الصفحة المصورة تُنقل كصورة، ومثلها أي جزء مكتوب بخط لا يُقرأ. لون خانات الجدول يُنقل أيضاً. الشعار أو الرسم الكبير يُنقل كصورة، إلا إذا كان فوقه كلام مكتوب.', 'دائرة دوائر اختيار ملون احمر شعار لوقو لوجو رسمة وورد docx لون جدول تعديل نص كتابة تحرير convert نموذج خانات مربعات ارقام مقلوب مقلوبة تشكيل حركات عريض غامق bold'],
-    ['<b>استخراج النص:</b> من <b>المزيد</b>. نص الملف العادي يظهر فوراً بدون إنترنت، وتنسخه أو تحفظه. والورقة المصورة تُقرأ بخدمة <bdi>Gemini</bdi> بعد موافقتك.', 'نسخ نص سكان مصور صورة قراءة ocr كلام ورقة خط اليد'],
+    ['<b>استخراج النص:</b> من <b>المزيد</b>. نص الملف العادي يظهر فوراً بدون إنترنت، وتنسخه أو تحفظه. والورقة المصورة تُقرأ بخدمة <bdi>Gemini</bdi> بعد موافقتك. والكلام الذي على سطر واحد في الورقة يُكتب في سطر واحد.', 'نسخ نص سكان مصور صورة قراءة ocr كلام ورقة خط اليد'],
     ['<b>حفظ نص الورقة المصورة:</b> بعد القراءة اضغط <b>حفظ PDF</b> واختر: <b>صورة الورقة مع النص</b>، فتبقى الورقة بشكلها ويمكن البحث في كلامها ونسخه، أو <b>نص فقط</b> بدون صورتها. الملف الأصلي يبقى في <b>ملفاتي</b> كما هو. وعند البحث قد يبتعد التظليل قليلاً عن الكلمة، لكنه على سطرها.', 'صورة مسح سكان قابل للبحث نسخ بحث ضاعت الصورة searchable'],
     ['<b>ترجمة:</b> من <b>المزيد</b>، بين العربية والإنجليزية، حتى 20 صفحة في كل مرة. تخرج الترجمة ملفاً جديداً بالفقرات والجداول نفسها. الترجمة آلية وليست للمعاملات الرسمية.', 'ترجم انجليزي عربي translate لغة'],
     ['<b>ملخص:</b> اضغط <b>ملخص</b> فوق الأزرار، أو من <b>المزيد</b>. أهم النقاط والتواريخ والمبالغ، و<b>شروط مهمة</b> مثل التجديد التلقائي والإنهاء والغرامات والمهل، والمطلوب منك، مع رقم الصفحة. <b>مختصر</b>: نحو ثلث طول الملف، وكل معلومة مرة واحدة. <b>مفصّل</b>: نقاط أكثر وشرح أطول. لا يغني عن قراءة العقد قبل التوقيع.', 'تلخيص اختصار مختصر خلاصة عقد summary شروط تجديد إنهاء غرامة مهلة'],
@@ -3760,7 +3772,9 @@ async function pageCv(p) { if (!p.cvx) p.cvx = (async () => { const s = Math.min
 /* ثم تثبيتها على الفراغات الحقيقية بين الكلمات في صورة السطر */
 async function snapText(p) {
   const T = await pageText(p); if (T.snap) return T; if (!T.words.length) return T; const { s: k, c } = await pageCv(p), cc = document.createElement('canvas'), g = cc.getContext('2d', { willReadFrequently: true });
-  T.segs.forEach(s => {
+  T.segs.forEach(s => snapSeg(s, k, c, cc, g)); freeCv(cc); T.snap = true; return T;
+}
+function snapSeg(s, k, c, cc, g) {
     const z = s.size, X0 = Math.max(0, Math.floor((s.x - z * .3) * k)), X1 = Math.min(c.width, Math.ceil((s.e + z * .3) * k)), Y0 = Math.max(0, Math.floor((s.base - z * .8) * k)), H = Math.min(c.height - Y0, Math.ceil(z * 1.05 * k)), W = X1 - X0; if (W < 3 || H < 3) return; cc.width = W; cc.height = H; g.drawImage(c, -X0, -Y0); const d = g.getImageData(0, 0, W, H).data, L = new Uint8Array(W * H), hs = new Uint32Array(256);
     for (let i = 0; i < L.length; i++) { L[i] = d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11; hs[L[i]]++; } const bg = hs.indexOf(Math.max(...hs)), lim = Math.max(2, H * .97), run = []; let on = -1;
     for (let x = 0; x <= W; x++) { let n = 0; if (x < W) for (let y = 0; y < H; y++) if (Math.abs(L[y * W + x] - bg) > 45) n++; const ink = n > 0 && n < lim; if (ink && on < 0) on = x; if (!ink && on >= 0) { run.push([(X0 + on) / k, (X0 + x) / k]); on = -1; } } if (!run.length) return;
@@ -3768,7 +3782,27 @@ async function snapText(p) {
     const n = m.length, N = G.length, cost = (w, j) => ((w - m[j]) / (z * .3)) ** 2 / (1 + m[j] / (z * 3)), gain = q => Math.min(q[1] - q[0], z * .4) / (z * .1); let D = G.map(q => cost(q[0] - A, 0) - gain(q)); const bk = [];
     for (let j = 1; j < n - 1; j++) { const E = new Array(N).fill(1e9), b = new Int32Array(N).fill(-1); for (let v = j; v < N; v++) for (let u = j - 1; u < v; u++) { const w = G[v][0] - G[u][1]; if (w < 0 || D[u] > 1e8) continue; const q = D[u] + cost(w, j) - gain(G[v]); if (q < E[v]) { E[v] = q; b[v] = u; } } D = E; bk.push(b); }
     let bi = -1, bq = 1e9; D.forEach((q, i) => { const v = q + cost(B - G[i][1], n - 1); if (v < bq) { bq = v; bi = i; } }); if (bi < 0) return; const P = [bi]; for (let j = bk.length - 1; j >= 0; j--) P.unshift(bk[j][P[0]]); if (P.some(v => v < 0)) return; s.w.forEach((w, i) => { w.x = i ? G[P[i - 1]][1] : A; w.w = (i < n - 1 ? G[P[i]][0] : B) - w.x; });
-  }); freeCv(cc); T.snap = true; return T;
+}
+/* النص غير المرئي فوق صورة الورقة: حجمه ومكانه تقريبيان، فيُقاسان من الحبر نفسه لأداة «تصحيح كلمة». البحث يبقى على النص كما هو */
+async function hidFonts(p) {
+  const { OPS } = await loadPdfjs(), q = await p.pg.getOperatorList(), S = [], hid = new Set(), vis = new Set(); let m = 0, f = null;
+  q.fnArray.forEach((k, i) => { const a = q.argsArray[i]; if (k === OPS.save || k === OPS.paintFormXObjectBegin) S.push([m, f]); else if (k === OPS.restore || k === OPS.paintFormXObjectEnd) [m, f] = S.pop() || [m, f]; else if (k === OPS.setTextRenderingMode) m = a[0]; else if (k === OPS.setFont) f = a[0]; else if (k === OPS.showText || k === OPS.showSpacedText) (m === 3 ? hid : vis).add(f); }); vis.forEach(x => hid.delete(x)); return hid;
+}
+async function inkText(p) {
+  const T = await snapText(p); if (T.ink || !T.words.length) return T.ink || T; const F = await hidFonts(p).catch(() => new Set()); if (!F.size || !T.words.some(w => F.has(w.f))) return T.ink = T;
+  const by = new Map(T.words.map(w => [w, { ...w }])), { s: k, c } = await pageCv(p), cc = document.createElement('canvas'), g = cc.getContext('2d', { willReadFrequently: true });
+  const segs = T.segs.map(s => {
+    const n = { ...s, w: s.w.map(w => by.get(w)), ...(s.o ? { o: s.o.map(w => by.get(w)) } : {}) }; n.w.forEach(w => { w.seg = n; }); if (!s.w.every(w => F.has(w.f))) return n;
+    const z = s.size, X0 = Math.max(0, Math.floor((s.x - z * .3) * k)), X1 = Math.min(c.width, Math.ceil((s.e + z * .3) * k)), Y0 = Math.max(0, Math.floor((s.base - z * 2.6) * k)), W = X1 - X0, H = Math.min(c.height, Math.ceil((s.base + z * 1.2) * k)) - Y0; if (W < 3 || H < 3) return n;
+    cc.width = W; cc.height = H; g.drawImage(c, -X0, -Y0); const d = g.getImageData(0, 0, W, H).data, L = new Uint8Array(W * H), hs = new Uint32Array(256); for (let i = 0; i < L.length; i++) { L[i] = d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11; hs[L[i]]++; } const bg = hs.indexOf(Math.max(...hs)), I = L.map(v => (Math.abs(v - bg) > 60 ? 1 : 0));
+    /* خط الكتابة والإطار ليسا من الكلمة */
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (I[y * W + x]) { let e = x; while (e < W && I[y * W + e]) e++; if (e - x > 40 * k || e - x > W * .9 && W > z * 3 * k) I.fill(0, y * W + x, y * W + e); x = e; } for (let x = 0; x < W; x++) { let y = 0; while (y < H && I[y * W + x]) y++; if (y >= H) for (y = 0; y < H; y++) I[y * W + x] = 0; }
+    const R = [], gap = Math.max(2, Math.min(1.6 * k, z * .3 * k)); for (let y = 0; y < H; y++) { let q = 0; for (let x = 0; x < W; x++) q += I[y * W + x]; if (q < 2) continue; const l = R[R.length - 1]; if (l && y - l[1] <= gap) l[1] = y + 1; else R.push([y, y + 1]); }
+    const a = (s.base - z * 1.1) * k - Y0, b = (s.base + z * .1) * k - Y0, r = R.map(q => [Math.min(q[1], b) - Math.max(q[0], a), q]).sort((x, y) => y[0] - x[0])[0]; if (!r || r[0] <= 0) return n; const top = (Y0 + r[1][0]) / k, bot = (Y0 + r[1][1]) / k, h = bot - top; if (h < z * .6 || h > z * 3.4) return n;
+    /* الحجم من عرض الكلمات وارتفاعها في خط التطبيق، وسطر الكتابة من أعلاها وأسفلها */
+    const t = s.w.map(w => arFix(w.t)); mctx.font = '100px ' + FONTS.sans[1]; mctx.direction = s.rtl ? 'rtl' : 'ltr'; const M = t.map(v => mctx.measureText(v)), up = Math.max(...M.map(m => m.actualBoundingBoxAscent)) / 100, dn = Math.max(...M.map(m => m.actualBoundingBoxDescent)) / 100, sw = s.w.reduce((v, w) => v + w.w, 0) / Math.max(.1, M.reduce((v, m) => v + m.width / 100, 0)), sh = h / Math.max(.2, up + dn);
+    const size = Math.max(sh * .8, Math.min(sh * 1.25, sw)), base = (top + up * size + bot - dn * size) / 2; n.size = size; n.base = base; n.y = top; n.h = h; n.w.forEach(w => { w.size = size; w.base = base; w.y = top; w.h = h; }); snapSeg(n, k, c, cc, g); return n;
+  }); freeCv(cc); return T.ink = { words: T.words.map(w => by.get(w)), segs, snap: true };
 }
 const wordAt = (T, q, pad) => { let b = null, bd = 1e9; T.words.forEach(w => { const dx = Math.max(w.x - q.x, q.x - w.x - w.w, 0), dy = Math.max(w.y - q.y, q.y - w.y - w.h, 0); if (dx <= pad && dy <= pad && dx + dy < bd) { bd = dx + dy; b = w; } }); return b; };
 
@@ -3776,7 +3810,7 @@ const wordAt = (T, q, pad) => { let b = null, bd = 1e9; T.words.forEach(w => { c
 let FD = null, fdT = null;
 const NODOC = 'هذا الملف صورة، ولا يوجد فيه نص يمكن البحث فيه.';
 function openFind() {
-  if (!V || FD) return; const me = V; setTool(null); unselect(); FD = { me, hits: [], at: -1, q: '', run: 0 }; $('viewer').classList.add('finding'); $('fdQ').value = LS.get('findQ', ''); $('fdN').textContent = '';
+  if (!V || FD) return; const me = V; setTool(null); unselect(); FD = { me, hits: [], at: -1, q: '', run: 0 }; $('viewer').classList.add('finding'); $('fdQ').value = LS.get('findQ', ''); $('fdN').textContent = ''; $('fdU').disabled = $('fdD').disabled = true;
   FD.layer = Nav.push({ close: closeFind }); $('fdQ').focus(); $('fdQ').select(); if ($('fdQ').value) runFind();
 }
 function closeFind() { if (!FD) return; const me = FD.me; FD = null; clearTimeout(fdT); $('viewer').classList.remove('finding'); $('fdQ').blur(); if (V === me) { me.pages.forEach(p => { const g = p.ov.querySelector('.fd'); if (g) g.innerHTML = ''; }); drawBar(); } }
@@ -3936,7 +3970,7 @@ const FIX = {
     return { F, bg: b.bg, ink: b.ink, busy: b.busy, al: rtl ? 'r' : 'l', rtl, bold: boldOf(p, whole ? s.w[0] : w), s0, old, wi: whole ? -1 : w.i };
   },
   /* النص يُقرأ مع فتح الأداة، فيظهر الشريط ولوحة المفاتيح مع الضغطة نفسها */
-  warm() { const p = V && V.pages.length && curPage(); if (p) snapText(p).catch(() => {}); },
+  warm() { const p = V && V.pages.length && curPage(); if (p) inkText(p).catch(() => {}); },
   start(p, w, T, moved) {
     const L = moved && this.line(p, w.seg, [w, null]), s = this.open({ p, w, T, isNew: true, z: 1, mode: L ? 'line' : 'one', B: {}, old: [] }, L ? L.t : arFix(w.t), !L && w.seg.w.length > 1), me = V; if (L) $('edTx').setSelectionRange(...L.at);
     (async () => { s.B.one = await this.box(p, w, false, T); if (w.seg.w.length > 1) s.B.line = await this.box(p, w, true, T); if (this.s !== s || V !== me) return; if (!s.B[s.mode]) return ED.close(); if (L) s.B.line.old = L.t; this.make(); })().catch(e => { console.warn('fix', e); if (this.s !== s) return; this.cancel(); tell('تعذّرت قراءة الكلمة', errText(e)); });
@@ -3969,7 +4003,7 @@ const FIX = {
 };
 function fixAt(p, q, wi) {
   const me = V, go = T => { const w = wi >= 0 ? T.words.find(x => x.i === wi) : wordAt(T, q, 6); if (w) return FIX.start(p, w, T, wi >= 0); if (ED.on) return ED.close(); if (!T.words.length) return tell('لا يوجد نص في هذه الصفحة', 'الصفحة صورة. لتغيير كلمة فيها استخدم «حجب نهائي» لتغطيتها، أو اكتب فوقها بأداة «كتابة».'); toast('اضغط فوق كلمة مكتوبة في الملف'); };
-  if (p.tx && p.tx.then === undefined && p.tx.snap) return go(p.tx); busy('جارٍ قراءة الصفحة…', () => snapText(p)).then(T => { if (V === me) go(T); }).catch(e => tell('تعذّرت قراءة الصفحة', errText(e)));
+  if (p.tx && p.tx.then === undefined && p.tx.ink) return go(p.tx.ink); busy('جارٍ قراءة الصفحة…', () => inkText(p)).then(T => { if (V === me) go(T); }).catch(e => tell('تعذّرت قراءة الصفحة', errText(e)));
 }
 ['pointerdown', 'mousedown'].forEach(n => ['fxRow', 'edX'].forEach(i => $(i).addEventListener(n, e => e.preventDefault())));
 $('fxRow').onclick = e => { const b = e.target.closest('button'); if (!b || !FIX.s) return; if (b.dataset.m) FIX.mode(b.dataset.m); else if (FIX.s.it) { if (b.dataset.w) FIX.weight(+b.dataset.w); else FIX.size(b.dataset.z === '+' ? 1.08 : 1 / 1.08); } };
@@ -4493,7 +4527,7 @@ const Word = {
   },
   /* نص المستند كاملاً، لفحص الحروف التي ليست في الخط */
   textOf(D) { const o = [], W = B => B.forEach(b => { if (b.k === 'p') { o.push(b.lab || ''); b.runs.forEach(r => r.t && o.push(r.t)); } else if (b.k === 't') b.rows.forEach(r => r.c.forEach(c => W(c.b))); }); D.sec.forEach(s => { W(s.blocks); Object.values(s.H).forEach(W); Object.values(s.F).forEach(W); }); return this.FIX(o.join(' ')).replace(/\u00a0/g, ' '); },
-  async toPdf(D) { const fid = D.serif ? 'naskh' : 'sans'; await loadFont(fid); await loadCore(); const lost = await Core.unsup(this.textOf(D), fid), P = this.layout(D, mIn(fid)), bytes = (await Core.compile(await Core.blank(P.map(p => [p.w, p.h])), P.map((p, i) => ({ p: i, s: p.s, f: [] })), D.imgs, fid)).bytes; return { bytes, pages: P.length, lost }; },
+  async toPdf(D) { const fid = D.serif ? 'naskh' : 'sans'; await loadFont(fid); await loadCore(); const lost = await Core.unsup(this.textOf(D), fid), P = this.layout(D, mIn(fid)), bytes = (await Core.compile(await Core.blank(P.map(p => [p.w, p.h])), P.map((p, i) => ({ p: i, s: p.s, f: [] })), D.imgs, fid, true)).bytes; return { bytes, pages: P.length, lost }; },
   /* ---- الكتابة: blocks = [{k:'p', runs:[{t, b, z, c, u}], al, rtl, sb, sa, lv}, {k:'t', rows:[[blocks]], g, rtl}, {k:'i', src, w, h, al}, {k:'pb'}] ---- */
   async make(o) {
     const X = s => esc(String(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g, '')), tw = v => Math.round(v * 20), used = new Map(); let id = 1;
@@ -4769,10 +4803,23 @@ const AIX = {
     const im = await this.pageJpg(doc, n); say('قراءة صفحة ' + (n + 1)); const P = 'Transcribe ALL text in this scanned page exactly as written (mostly Arabic, may include English and handwriting). Keep the reading order, original wording, spelling and digits. Write mixed Arabic and English in reading order (\"Windows 11\", never \"11 Windows\"). Do not translate, summarise, correct or invent. For a word you cannot read write [غير واضح]. Use one block per paragraph, heading, list item or table. Give each block its place as "box":[ymin,xmin,ymax,xmax], normalised to 0-1000. Respond ONLY with JSON: {"blocks":[{"k":"h" or "p" or "li" or "t","t":"text","rows":[["cell"]],"box":[0,0,0,0]}]}. Use "rows" only for k="t". If the page has no text return {"blocks":[]}.', j = await GEM.json([{ text: P }, im]), B = (Array.isArray(j) ? j : Array.isArray(j.blocks) ? j.blocks : []).map(b => b && b.k === 't' && Array.isArray(b.rows) ? { k: 't', box: b.box, rows: b.rows.filter(Array.isArray).map(r => r.map(c => ({ t: String(c == null ? '' : c).trim() }))) } : b && String(b.t || '').trim() ? { k: /^(h|li)$/.test(b.k) ? b.k : 'p', t: String(b.t).trim(), box: b.box } : null).filter(b => b && (b.t || b.rows && b.rows.length)); if (!B.length) return { B, ok: true, fixed: 0 };
     const U = []; B.forEach((b, i) => b.rows ? b.rows.forEach((r, y) => r.forEach((c, x) => { c.id = `${i}.${y}.${x}`; U.push(c); })) : (b.id = String(i), U.push(b))); U.forEach(u => { if (/\[غير واضح\]/.test(u.t)) u.q = 'كلمة غير واضحة'; else if (this.talk.test(u.t)) u.q = 'قد لا يكون من الورقة'; }); let ok = true, fixed = 0;
     try { say('مراجعة صفحة ' + (n + 1)); const v = await GEM.json([{ text: 'Below is a transcription of the attached page, as numbered items. Compare every item with the image, letter by letter and digit by digit. Respond ONLY with JSON: {"fixes":[{"id":"..","t":"full corrected text of the item"}],"missing":[{"after":"id of the item before it, or empty","t":"text on the page that is missing"}],"unsure":["ids of items that cannot be read with certainty"]}. Leave out items that are already right. Never invent.\n' + JSON.stringify(U.map(u => ({ id: u.id, t: u.t }))) }, im]), by = new Map(U.map(u => [u.id, u])), F = (Array.isArray(v.fixes) ? v.fixes : []).filter(f => f && by.has(String(f.id)) && String(f.t || '').trim()); if (F.length <= Math.max(3, U.length * .5)) F.forEach(f => { const u = by.get(String(f.id)), t = String(f.t).trim(); if (t !== u.t) { u.t = t; fixed++; if (!/\[غير واضح\]/.test(t)) delete u.q; } }); else ok = false;
-      (Array.isArray(v.unsure) ? v.unsure : []).forEach(i => { const u = by.get(String(i && i.id !== undefined ? i.id : i)); if (u) u.q = u.q || 'قراءة غير مؤكدة'; }); (Array.isArray(v.missing) ? v.missing : []).slice(0, 40).reverse().forEach(m => { const t = String(m && m.t || '').trim(); if (!t) return; const i = parseInt(m.after, 10); B.splice(isNaN(i) ? 0 : Math.min(B.length, i + 1), 0, { k: 'p', t }); fixed++; }); } catch (e) { if (e && e.stop) throw e; ok = false; } return { B, ok, fixed };
+      (Array.isArray(v.unsure) ? v.unsure : []).forEach(i => { const u = by.get(String(i && i.id !== undefined ? i.id : i)); if (u) u.q = u.q || 'قراءة غير مؤكدة'; }); (Array.isArray(v.missing) ? v.missing : []).slice(0, 40).reverse().forEach(m => { const t = String(m && m.t || '').trim(); if (!t) return; const i = parseInt(m.after, 10); B.splice(isNaN(i) ? 0 : Math.min(B.length, i + 1), 0, { k: 'p', t }); fixed++; }); } catch (e) { if (e && e.stop) throw e; ok = false; } const v = (await doc.getPage(n + 1)).getViewport({ scale: 1 }); return { B: this.order(B, v.height / v.width), ok, fixed };
   },
   /* شكل موحد للنتيجة: فقرات Word، مع علامة شك q */
-  toBlocks(B) { const rt = t => hasAr(t) || !/[A-Za-z]/.test(t); return B.map(b => b.rows ? { k: 't', bx: b.box || 0, rtl: rt(b.rows.flat().map(c => c.t).join(' ')), rows: b.rows.map(r => r.map(c => [{ k: 'p', runs: [{ t: c.t, z: 11 }], rtl: rt(c.t), q: c.q }])) } : { k: 'p', bx: b.box || 0, runs: [{ t: b.t, z: b.k === 'h' ? 16 : 12, b: b.k === 'h' }], lv: b.k === 'h' ? 2 : 0, rtl: rt(b.t), sa: 6, sb: b.k === 'h' ? 8 : 0, q: b.q }); },
+  toBlocks(B) { const rt = t => hasAr(t) || !/[A-Za-z]/.test(t); return B.map(b => b.rows ? { k: 't', bx: b.box || 0, rtl: rt(b.rows.flat().map(c => c.t).join(' ')), rows: b.rows.map(r => r.map(c => [{ k: 'p', runs: [{ t: c.t, z: 11 }], rtl: rt(c.t), q: c.q }])) } : { k: 'p', bx: b.box || 0, ps: b.ps, runs: [{ t: b.t, z: b.k === 'h' ? 16 : 12, b: b.k === 'h' }], lv: b.k === 'h' ? 2 : 0, rtl: rt(b.t), sa: 6, sb: b.k === 'h' ? 8 : 0, q: b.q }); },
+  /* القطع التي على سطر واحد في الورقة تُرتّب من اليمين (ومن اليسار في الإنجليزي) وتُكتب في سطر واحد. الفقرات متعددة الأسطر (الأعمدة) والجداول تبقى كما هي. r: ارتفاع الصفحة إلى عرضها */
+  order(B, r) {
+    const bx = B.map(b => { const q = !b.rows && Array.isArray(b.box) && b.box.length === 4 ? b.box.map(Number) : null; return q && q.every(v => v >= 0 && v <= 1001) && q[2] > q[0] && q[3] > q[1] ? q : null; }), one = i => bx[i] && bx[i][3] - bx[i][1] > (bx[i][2] - bx[i][0]) * r * B[i].t.length * .2, cut = (a, b, k) => (Math.min(a[k + 2], b[k + 2]) - Math.max(a[k], b[k])) / Math.min(a[k + 2] - a[k], b[k + 2] - b[k]);
+    const page = B.reduce((n, b) => { const t = b.rows ? b.rows.flat().map(c => c.t).join(' ') : b.t; return n + (t.match(/[\u0600-\u06ff]/g) || []).length - (t.match(/[A-Za-z]/g) || []).length; }, 0) >= 0, out = [];
+    for (let i = 0; i < B.length;) {
+      const G = [i]; let j = i + 1; const on = n => n < B.length && one(n) && G.some(g => bx[g] && cut(bx[g], bx[n], 0) >= .4) && G.every(g => !bx[g] || cut(bx[g], bx[n], 1) <= .2);
+      if (one(i)) while (j < B.length) { if (on(j)) G.push(j++); else if (!bx[j] && !B[j].rows && B[j].t.length < 40 && on(j + 1)) { G.push(j, j + 1); j += 2; } else break; }
+      i = j; if (G.length < 2) { out.push(B[G[0]]); continue; } const t = G.map(g => B[g].t).join(' '), rtl = hasAr(t) || (!/[A-Za-z]/.test(t) && page), mid = G.map(g => (bx[g] ? (bx[g][1] + bx[g][3]) / 2 : 0)); G.forEach((g, n) => { if (!bx[g]) mid[n] = (mid[n - 1] + mid[n + 1]) / 2; });
+      const L = G.map((g, n) => [mid[n], B[g]]).sort((a, b) => (rtl ? b[0] - a[0] : a[0] - b[0])).map(q => q[1]); if (!L.some(b => /[:：]$/.test(b.t)) && (L.some(b => b.k === 'h') || L.every(b => b.k === 'li'))) { out.push(...L); continue; }
+      const N = G.filter(g => bx[g]).map(g => bx[g]), ps = L.map(b => ({ t: b.t.replace(/\s+/g, ' '), box: b.box })), q = L.map(b => b.q).find(Boolean); out.push({ k: 'p', t: ps.map(p => p.t).join('    '), box: [0, 1, 2, 3].map(k => Math[k < 2 ? 'min' : 'max'](...N.map(v => v[k]))), ps, ...(q ? { q } : {}) });
+    }
+    return out;
+  },
   units(B) { const U = []; const go = b => { if (b.k === 'p' && b.runs.length) U.push(b); else if (b.k === 't') b.rows.forEach(r => r.forEach(c => c.forEach(go))); }; B.forEach(go); return U; }, txt: b => (b.runs || []).map(r => r.t).join(''),
   text(B) { return B.map(b => b.k === 'p' ? this.txt(b) : b.k === 't' ? b.rows.map((r, y) => r.filter((c, i) => !b.m || c.length).map(c => c.map(q => this.txt(q)).join(' ')).join('\t')).filter(t => !b.m || t).join('\n') : b.k === 'pb' ? '' : null).filter(x => x !== null).join('\n'); },
   /* محتوى الملف: النص من الملف نفسه، والصفحات المصورة بالقراءة */
@@ -4782,6 +4829,7 @@ const AIX = {
   },
   /* مكان كل سطر في صورة الصفحة: المربع من الخدمة تقريبي، فيُضبط على الحبر نفسه. cv بنقطتين لكل وحدة */
   place(cv, B) {
+    B = B.flatMap(b => { const t = b.ps && this.txt(b).trim().split(/\s{3,}/); return t && t.length === b.ps.length ? b.ps.map((p, i) => ({ k: 'p', bx: p.box || 0, runs: [{ t: t[i] }] })) : [b]; });
     const W = cv.width, H = cv.height, d = cv.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, W, H).data, K = new Uint8Array(W * H), hs = new Uint32Array(256); for (let i = 0; i < W * H; i++) hs[(d[i * 4] * 3 + d[i * 4 + 1] * 6 + d[i * 4 + 2]) / 10 | 0]++; let bg = 255, m = 0; for (let i = 120; i < 256; i++) if (hs[i] > m) { m = hs[i]; bg = i; } for (let i = 0; i < W * H; i++) K[i] = (d[i * 4] * 3 + d[i * 4 + 1] * 6 + d[i * 4 + 2]) / 10 < bg - 70 ? 1 : 0;
     /* خطوط الجداول والكتابة ليست كلاماً */
     const cut = []; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { if (!K[y * W + x]) continue; let e = x; while (e < W && K[y * W + e]) e++; if (e - x > 70) for (let q = x; q < e; q++) cut.push(y * W + q); x = e; } for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) { if (!K[y * W + x]) continue; let e = y; while (e < H && K[e * W + x]) e++; if (e - y > 60) for (let q = y; q < e; q++) cut.push(q * W + x); y = e; } cut.forEach(i => { const x = i % W; K[i] = 0; if (x) K[i - 1] = 0; if (x < W - 1) K[i + 1] = 0; if (i >= W) K[i - W] = 0; if (i < W * (H - 1)) K[i + W] = 0; });
@@ -4789,15 +4837,28 @@ const AIX = {
     const rows = (x0, x1, y0, y1) => runs(y0, y1, y => { let c = 0; for (let x = x0; x < x1; x++) if (K[y * W + x] && ++c > 1) return true; return false; }, 3, 7), cols = (r, x0, x1, gap) => runs(x0, x1, x => { for (let y = r[0]; y < r[1]; y++) if (K[y * W + x]) return true; return false; }, gap, 2);
     /* تجميع القطع في n مجموعة عند أوسع الفراغات */
     const group = (R, n) => { if (R.length <= n) return R.map(r => [r]); const g = R.slice(1).map((r, i) => [r[0] - R[i][1], i + 1]).sort((a, b) => b[0] - a[0]).slice(0, n - 1).map(v => v[1]).sort((a, b) => a - b), o = []; let a = 0; [...g, R.length].forEach(i => { o.push(R.slice(a, i)); a = i; }); return o; };
-    const out = [], line = (t, x0, x1, r) => { const h = (r[1] - r[0]) / 2, z = Math.max(5, Math.min(40, h * .82)); out.push({ t, x: x0 / 2, w: Math.max(2, (x1 - x0) / 2), base: r[1] / 2 - z * .22, size: z }); }, wd = t => { mctx.font = '100px ' + FONTS.sans[1]; return mctx.measureText(t).width; };
+    const out = [], used = [], late = [], done = new Set(); let cur = 0; const line = (t, x0, x1, r) => { used.push({ i: cur, t, x0, x1, r }); const h = (r[1] - r[0]) / 2, z = Math.max(5, Math.min(40, h * .82)); out.push({ t, x: x0 / 2, w: Math.max(2, (x1 - x0) / 2), base: r[1] / 2 - z * .22, size: z }); }, wd = t => { mctx.font = '100px ' + FONTS.sans[1]; return mctx.measureText(t).width; };
     /* كلمات الفقرة تتوزع على قطع الحبر بترتيب القراءة، حسب العرض */
     const text = (t, x0, x1, R) => { t = t.replace(/[_.…·]{3,}/g, ' ').replace(/\s+/g, ' ').trim(); if (!t) return; const rtl = hasAr(t) || !/[A-Za-z]/.test(t), S = []; R.forEach(r => { const c = cols(r, x0, x1, Math.max(22, (r[1] - r[0]) * 1.1)); (rtl ? c.reverse() : c).forEach(q => S.push({ r, q, t: [] })); }); if (!S.length) return false; const w = t.split(' '), L = w.map(wd), all = L.reduce((a, b) => a + b, 0) || 1, ink = S.reduce((a, s) => a + s.q[1] - s.q[0], 0); let at = 0, i = 0, end = S[0].q[1] - S[0].q[0]; w.forEach((s, j) => { const c = (at + L[j] / 2) / all * ink; at += L[j]; while (c > end && i < S.length - 1) { i++; end += S[i].q[1] - S[i].q[0]; } S[i].t.push(s); }); S.forEach(s => { if (s.t.length) line(s.t.join(' '), s.q[0], s.q[1], s.r); }); return true; };
+    /* مربع اختيار: ضلعان عموديان كاملان */
+    const sq = (c, R) => { const Y = rows(c[0], c[1], R[0], R[1]); if (!Y.length) return true; const a = Y[0][0], b = Y[Y.length - 1][1], w = c[1] - c[0]; if (w < (b - a) * .7 || w > (b - a) * 1.4) return false; const side = (x0, x1) => { let n = 0; for (let y = a; y < b; y++) for (let x = x0; x < x1; x++) if (K[y * W + x]) { n++; break; } return n > (b - a) * .75; }; return side(c[0], c[0] + 5) && side(c[1] - 5, c[1]); };
     const cl = (v, a, b) => Math.max(a, Math.min(b, Math.round(v))), box = B.map(b => { const q = Array.isArray(b.bx) && b.bx.length === 4 ? b.bx.map(Number) : null; return q && q.every(v => v >= 0 && v <= 1001) && q[2] > q[0] && q[3] > q[1] ? { x0: cl(q[1] / 1000 * W - 10, 0, W), x1: cl(q[3] / 1000 * W + 10, 0, W), y0: q[0] / 1000 * H, y1: q[2] / 1000 * H } : null; });
-    B.forEach((b, i) => { let q = box[i], near = q && rows(q.x0, q.x1, cl(q.y0 - 24, 0, H), cl(q.y1 + 24, 0, H)).filter(r => (r[0] + r[1]) / 2 > q.y0 - 5 && (r[0] + r[1]) / 2 < q.y1 + 5); if (!q || !near.length) { let u = i - 1, v = i + 1; while (u >= 0 && !box[u]) u--; while (v < B.length && !box[v]) v++; const a = u < 0 ? 0 : box[u].y1, z = v >= B.length ? H : box[v].y0; q = { x0: 0, x1: W, y0: a, y1: Math.max(a, z) }; near = rows(0, W, cl(a, 0, H), cl(q.y1, 0, H)); if (box[i] && !near.length) q = box[i]; if (!box[i]) { if (i && !box[i - 1]) return; const J = B.slice(i, v).map(z => z.k === 't' ? z.rows.map(r => r.map(c => c.map(y => this.txt(y)).join(' ')).join(' ')).join(' ') : this.txt(z)).join(' '); if (near.length && text(J, 0, W, near)) return; } }
-      const lost = t => { const h = Math.max(12, Math.min(28, (q.y1 - q.y0) || 20)), y = cl(q.y0, 0, H - h); if (t.trim()) line(t.trim(), q.x0, Math.min(q.x1, q.x0 + wd(t) * h / 100), [y, y + h]); };
-      if (b.k !== 't') { const t = this.txt(b); if (t.trim() && text(t, q.x0, q.x1, near) === false) lost(t); return; }
-      const T = b.rows.map(r => r.map(c => c.map(z => this.txt(z)).join(' ').trim())).filter(r => r.some(Boolean)), G = group(near, T.length); if (G.length < T.length) { const t = T.flat().filter(Boolean).join(' '); if (text(t, q.x0, q.x1, near) === false) lost(t); return; }
+    const say = z => z.k === 't' ? z.rows.map(r => r.map(c => c.map(y => this.txt(y)).join(' ')).join(' ')).join(' ') : this.txt(z), lost = (t, q) => { const h = Math.max(12, Math.min(28, (q.y1 - q.y0) || 20)), y = cl(q.y0, 0, H - h); if (t.trim()) line(t.trim(), q.x0, Math.min(q.x1, q.x0 + wd(t) * h / 100), [y, y + h]); };
+    B.forEach((b, i) => { cur = i; let q = box[i], near = q && rows(q.x0, q.x1, cl(q.y0 - 24, 0, H), cl(q.y1 + 24, 0, H)).filter(r => (r[0] + r[1]) / 2 > q.y0 - 5 && (r[0] + r[1]) / 2 < q.y1 + 5); if (!q || !near.length) { let u = i - 1, v = i + 1; while (u >= 0 && !box[u]) u--; while (v < B.length && !box[v]) v++; const a = u < 0 ? 0 : box[u].y1, z = v >= B.length ? H : box[v].y0; q = { x0: 0, x1: W, y0: a, y1: Math.max(a, z) }; near = rows(0, W, cl(a, 0, H), cl(q.y1, 0, H)); if (box[i] && !near.length) q = box[i]; if (!box[i]) { if (done.has(i)) return; if (near.length && text(B.slice(i, v).map(say).join(' '), 0, W, near)) { for (let k = i; k < v; k++) done.add(k); return; } late.push({ i, u, v, q }); return; } }
+      if (b.k !== 't') { const t = this.txt(b); if (t.trim() && text(t, q.x0, q.x1, near) === false) lost(t, q); return; }
+      const T = b.rows.map(r => r.map(c => c.map(z => this.txt(z)).join(' ').trim())).filter(r => r.some(Boolean)), G = group(near, T.length); if (G.length < T.length) { const t = T.flat().filter(Boolean).join(' '); if (text(t, q.x0, q.x1, near) === false) lost(t, q); return; }
       T.forEach((r, y) => { const R = G[y], C = r.filter(Boolean), g = group(cols([R[0][0], R[R.length - 1][1]], q.x0, q.x1, 5), C.length); if (b.rtl !== false) g.reverse(); if (g.length < C.length) return text(C.join(' '), q.x0, q.x1, R); C.forEach((t, k) => text(t, g[k][0][0], g[k][g[k].length - 1][1], R.length > 1 ? rows(g[k][0][0], g[k][g[k].length - 1][1], R[0][0], R[R.length - 1][1]) : R)); }); });
+    /* كلمة لم يصل مكانها: الحبر الذي لم تأخذه كلمة أخرى في سطر جاراتها، والأقرب إلى عرضها. مربع الاختيار ليس كلمة */
+    late.forEach(({ i, u, v, q }) => {
+      const t = say(B[i]).replace(/\s+/g, ' ').trim(); if (!t) return; let best = null; const hit = (a, b) => Math.min(a.r[1], b.r[1]) - Math.max(a.r[0], b.r[0]) > Math.min(a.r[1] - a.r[0], b.r[1] - b.r[0]) * .4;
+      used.filter(a => a.i === u || a.i === v).forEach(a => {
+        const row = used.filter(b => hit(a, b)), h = a.r[1] - a.r[0], R = [cl(a.r[0] - h * .3, 0, H), cl(a.r[1] + h * .3, 0, H)], ks = row.map(b => (b.x1 - b.x0) / Math.max(1, wd(b.t))).sort((x, y) => x - y), k = ks[ks.length >> 1], U = row.filter(b => b.i === u), V = row.filter(b => b.i === v); let lo = 0, hi = W;
+        if (U.length && V.length) { const [A, Z] = U[0].x0 < V[0].x0 ? [U, V] : [V, U]; lo = Math.max(...A.map(b => b.x1)); hi = Math.min(...Z.map(b => b.x0)); }
+        const S = cols(R, 0, W, Math.max(4, h * .25)).filter(c => c[0] >= lo - 2 && c[1] <= hi + 2).map(c => ({ x0: c[0], x1: c[1], no: row.some(b => c[0] < b.x1 && c[1] > b.x0) || sq(c, R) }));
+        S.forEach((s, n) => { for (let m = n; m < S.length && !S[m].no; m++) { const e = Math.abs(Math.log((S[m].x1 - s.x0) / Math.max(1, wd(t) * k))); if (e < .45 && (!best || e < best.e)) best = { e, x0: s.x0, x1: S[m].x1, R }; } });
+      });
+      cur = i; const y = best && rows(best.x0, best.x1, ...best.R); if (y && y.length) line(t, best.x0, best.x1, [y[0][0], y[y.length - 1][1]]); else lost(t, q);
+    });
     return out;
   },
   /* ملف بصورة الورقة نفسها وفوقها النص المقروء غير مرئي */
