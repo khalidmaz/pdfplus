@@ -261,7 +261,7 @@ select.inp{font:inherit;font-size:max(1.0625rem,16px);color:var(--tx);height:50p
 .cpv{position:sticky;top:0;z-index:3;background:var(--bg);padding:12px 0 8px;margin-inline:-4px}.cpv svg{display:block;margin:0 auto;width:auto;max-width:100%;height:auto;max-height:min(38dvh,340px);aspect-ratio:841.89/595.28;background:#fff;border:1px solid var(--thumb);border-radius:4px}
 .zw{overflow:hidden}.zw svg{transform-origin:0 0}.cpv.own .zw,.cpv.pv .zw{touch-action:none}.cpv.zin .zw{border-radius:4px;background:var(--soft)}.cpv.pv.zin:not(.own) .zw{cursor:grab}.cpv .zr{position:absolute;left:4px;bottom:14px;width:auto;min-height:44px;padding:4px 14px;font-size:.9375rem;margin:0;box-shadow:0 2px 8px rgba(0,0,0,.25)}.cpv.own svg{cursor:move}.cpv.own svg .hit{fill:transparent}.cpv.pv{top:-1px;margin:0;padding-top:4px}.pvN{align-items:center}.pvN b{flex:1;text-align:center}.pvN .btn{flex:1 1 0}.pvR.on{background:var(--soft)}.pvR .st{display:inline-flex;align-items:center;gap:6px;color:var(--ok)}.pvR .st.bad{color:var(--acc)}.ctE{flex-wrap:wrap}.ctE .stp{flex:1 1 150px;background:var(--card)}.ctE .btn{flex:1 1 90px}.cpv.pdv svg{max-height:min(52dvh,620px);aspect-ratio:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.cpv.pdv.mny svg{max-height:min(40dvh,620px)}.pvA .btn{padding-inline:6px}.pvN b{white-space:nowrap}.pvN .btn{padding-inline:6px}.cpv.wmv{margin-top:10px}.cpv.wmv svg{max-height:min(34dvh,340px);aspect-ratio:auto}.pvF{font-weight:600;text-align:center;overflow-wrap:anywhere;padding-bottom:4px}.pvN small{display:block;font-weight:400;color:var(--mu)}.typing .cpv{position:static}.typing .cpv.wmv svg{max-height:19dvh}@media (max-height:480px){.cpv{position:static}}
 /* الرسائل */
-.toast{position:fixed;left:50%;bottom:calc(6.6rem + var(--sab));transform:translate(-50%,20px);width:max-content;max-width:min(92vw,460px);background:var(--red);color:#fff;border-radius:16px;padding:13px 18px;font-size:1.125rem;font-weight:600;line-height:1.5;z-index:90;opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s;display:flex;align-items:center;gap:12px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.toast{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:fixed;left:50%;bottom:calc(6.6rem + var(--sab));transform:translate(-50%,20px);width:max-content;max-width:min(92vw,460px);background:var(--red);color:#fff;border-radius:16px;padding:13px 18px;font-size:1.125rem;font-weight:600;line-height:1.5;z-index:90;opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s;display:flex;align-items:center;gap:12px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 .toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}.toast button{color:#fff;font-weight:700;min-height:44px;margin:-6px 0;padding:0 14px;white-space:nowrap;border:1.5px solid rgba(255,255,255,.75);border-radius:12px}.toast button:active{background:rgba(255,255,255,.2);transform:scale(.97)}
 .upd{position:fixed;inset-inline:12px;top:calc(var(--sat) + 8px);z-index:20;background:var(--card);border:1.5px solid var(--org);border-radius:14px;padding:8px 14px;display:none;align-items:center;gap:8px;max-width:560px;margin:0 auto;box-shadow:0 6px 20px rgba(0,0,0,.2)}.upd.show{display:flex}.upd span{flex:1;font-weight:600}.upd .btn{min-height:44px;padding:4px 16px}
 /* التثبيت */
@@ -1178,9 +1178,9 @@ const Core = (() => {
 })();
 
 'use strict';
-const APP_VERSION = '1.9.3';
+const APP_VERSION = '1.9.3.1';
 /* نفس رقم الكاش في sw.js */
-const APP_BUILD = 28;
+const APP_BUILD = 29;
 /* true من الإصدارات السابقة تساوي 0.03 من حجم الخط */
 function boldW(b) { return b === true ? .03 : +b || 0; }
 const APP_URL = 'https://khalidmaz.github.io/pdfplus/';
@@ -1333,6 +1333,7 @@ function askText(title, label, val, ok, o) {
 let toastT = null, toastFn = null;
 function toast(m, btn, fn, ms) { clearTimeout(toastT); $('toastT').textContent = m; toastFn = fn || null; $('toastB').textContent = btn || ''; $('toastB').classList.toggle('hide', !btn); $('toast').classList.add('on'); placeToast(); toastT = setTimeout(hideToast, ms || (btn ? 6000 : 3200)); }
 function hideToast() { clearTimeout(toastT); $('toast').classList.remove('on'); }
+$('toast').addEventListener('click', e => { if (!e.target.closest('#toastB') && $('toastB').classList.contains('hide')) hideToast(); });
 $('toastB').onclick = () => { const f = toastFn; hideToast(); f && f(); };
 function placeToast() { const t = $('toast'), K = KB(); let b = ''; if (ED.on) b = window.innerHeight - $('edBar').getBoundingClientRect().top + 10 + 'px'; else if (K.on) b = window.innerHeight - K.bot + 12 + 'px'; else if (V && Nav.st.filter(l => !l.ok).pop() === V.layer) b = window.innerHeight - ['subBar', 'sgRow', 'tBar', 'uBar', 'qBar', 'vBar'].map($).find(x => x.offsetHeight).getBoundingClientRect().top + 14 + 'px'; else { const l = top_(), U = PG && l === PG.layer ? $('pgU') : MG && l === MG.layer ? $('mgU') : SC && l === SC.layer ? $('scU') : null; if (U && U.offsetHeight) b = window.innerHeight - U.getBoundingClientRect().top + 14 + 'px'; } t.style.bottom = b; }
 /* نافذة انتظار مع عدّاد. لا تدخل سجل التنقل */
@@ -1525,7 +1526,7 @@ async function openFile(id, o) {
     const rec = await loadRec(id); if (V !== me) return; if (!rec) { vMsg('الملف غير موجود في هذا الجهاز.'); return; }
     Object.assign(me, { bytes: rec.bytes, items: rec.items, values: rec.values, imgs: rec.imgs, font: rec.font, rtl: rec.rtl, form: rec.form, def: rec.def });
     const dr = await DB.get('drafts', id).catch(() => null); if (V !== me) return;
-    if (rec.def && (dr ? dr.design : o.design)) { const d = rec.def; Object.assign(me, { design: true, blank: d.blank, fresh: dr ? !!dr.fresh : !!o.fresh, keep: dr && dr.keep || { items: me.items, values: me.values, imgs: me.imgs }, bytes: d.base, items: d.els, values: {}, imgs: d.eimgs }); if (o.dirty) me.dirty = true; }
+    if (rec.def && (dr ? dr.design : o.design)) { const d = rec.def; Object.assign(me, { design: true, els0: JSON.stringify(d.els), blank: d.blank, fresh: dr ? !!dr.fresh : !!o.fresh, keep: dr && dr.keep || { items: me.items, values: me.values, imgs: me.imgs }, bytes: d.base, items: d.els, values: {}, imgs: d.eimgs }); if (o.dirty) me.dirty = true; }
     if (dr) { me.items = dr.items; me.values = dr.values; me.imgs = dr.imgs; if (dr.font) me.font = fontId(dr.font); if (dr.bytes) { me.bytes = dr.bytes; me.bytesDirty = true; if (!me.design) me.def = dr.def && dr.def.base ? dr.def : null; } me.dirty = true; toast('استُرجعت تعديلات لم تُحفظ'); }
     if (me.tmp) me.dirty = true; me.snap = JSON.stringify(me.items); UN.start(me); if (me.dirty) saveDraft(); syncSave(); $('vwP').classList.toggle('naskh', me.font === 'naskh'); await loadFont(me.font); await loadPages(me); if (V !== me) return; hlOld(me).then(() => UN.base(me)).catch(() => {});
     meta.opened = Date.now(); DB.put('files', meta).then(() => { drawHome(); drawFiles(); }).catch(() => {});
@@ -2330,7 +2331,7 @@ const GUIDE = [
     ['<b>ترتيب</b> يوزّع العناصر بمسافات متساوية، و<b>الصفحات</b> تضيف صفحة أو تحذفها، و<b>تراجع</b> فوق الأزرار يلغي آخر تغيير، و<b>إعادة</b> ترجعه.', 'رجوع الغاء مسافة اعادة'],
     ['<b>فوق ورقة موجودة</b>: يكتشف التطبيق خطوط الكتابة والمربعات ويحوّلها إلى خانات بأسمائها. راجعها قبل الحفظ. ويصلح لورقة مسحتها بالكاميرا، وأسماء خاناتها تُقرأ بعد الاكتشاف. الملف الأصلي لا يتغير.', 'كشف تلقائي تحويل ورقة سكان مصورة'],
     ['<b>أسماء الخانات في الورقة المصورة</b>: بعد الاكتشاف يظهر شريط بعدد الخانات التي بلا اسم. اضغط <b>قراءة الأسماء</b>، فتُقرأ من الورقة بخدمة <bdi>Gemini</bdi> بعد موافقتك، ثم راجعها. ويمكنك كتابة الاسم بنفسك: اضغط الخانة ثم <b>تعديل</b>.', 'اسم عنوان خانة مصورة سكان مسح ذكاء اصطناعي جيميني كاميرا'],
-    ['اضغط <b>تم</b> ليصبح النموذج جاهزاً للتعبئة أو للإرسال فارغاً. ولتغييره لاحقاً: <b>المزيد</b> ثم <b>تعديل النموذج</b>.', 'تصميم تحرير حفظ'],
+    ['اضغط <b>تم</b> ليصبح النموذج جاهزاً للتعبئة أو للإرسال فارغاً. ولتغييره لاحقاً: <b>المزيد</b> ثم <b>تعديل النموذج</b>، أو <b>تحريك</b> ثم اضغط الخانة.', 'تصميم تحرير حفظ'],
     ['الملف نموذج <bdi>PDF</bdi> عادي، تُعبّأ خاناته في برامج <bdi>PDF</bdi> الأخرى أيضاً. وقد يختلف فيها شكل الخط قليلاً.', 'اكروبات ادوبي معاينة']]],
   ['تعبئة لعدة أشخاص', [
     ['افتح النموذج، ثم <b>المزيد</b> و<b>تعبئة لعدة أشخاص</b>. أو من الصفحة الرئيسية مباشرة.', 'جماعي مجموعة دفعة بالجملة كثير'],
@@ -2375,6 +2376,7 @@ const GUIDE = [
     ['<b>عدة عناصر</b>: اضغط الزر ثم اضغط كل كلمة أو مربع تريده. الضغطة الأولى تحدده بإطار أحمر، والثانية تثبته بإطار أسود ودبوس، والثالثة تلغيه. اكتب المسافة بينها بالمليمتر، أو غيّرها بالزائد والناقص، فيتحرك الباقي حول الثابت من الجهتين. وإذا لم تثبّت شيئاً فالأول هو الثابت. وبدون رقم اضغط <b>مسافات متساوية</b>.', 'تحديد اكثر من كلمة مسافة رقم ثابت تثبيت دبوس توزيع مليمتر'],
     ['<b>الميلان</b>: اضغط الكلمة ووسّع الإطار إلى السطر كله إذا أردت، ثم <b>الميلان</b> ثم <b>تلقائي</b>، فيستوي السطر بضغطة واحدة. وللتعديل الدقيق اضغط الزائد أو الناقص، ومع التثبيت على الزر يستمر. الحجم لا يتغير، والإطار المتقطع يبيّن المكان السابق.', 'مائل ميل استقامة عدل السطر دوران تدوير زاوية درجة اعوج'],
     ['لتحريك أكثر من كلمة معاً اسحب أحد طرفي الإطار حتى يشملها، ولو كانت السطر كله. ولفصل المربع عن كلمته ضيّق الإطار. و<b>تراجع</b> يعيد آخر حركة، و<b>تم</b> في الشريط الأحمر ينهي الأداة، ثم اضغط <b>حفظ</b>.', 'توسيع تضييق تحديد اكثر من كلمة سطر كامل'],
+    ['في نموذج صنعته في التطبيق: اضغط الخانة نفسها فيُفتح تصميم النموذج والخانة محددة، فاسحبها مع عنوانها ثم اضغط <b>تم</b>. وخانات الملفات الأخرى لا تتحرك.', 'خانة خانات نموذج استمارة تعديل النموذج مربع تعبئة'],
     ['الحدود: الخلفية المظللة أو المزخرفة قد يظهر فيها أثر، والخط الذي يمر بالكلمة لا يتحرك معها. وفي ملف <bdi>PDF</bdi> العادي يبقى النص الأصلي في مكانه عند النسخ والبحث في التطبيقات الأخرى. وفي <b>صورة الورقة مع النص</b> ينتقل النص مع الكلمة.', 'خلفية اثر نسخ بحث']]],
   ['تصحيح الأوراق', [
     ['من <b>أدوات المعلم</b> اختر <b>تصحيح ورقة</b>، أو من <b>المزيد</b> داخل الملف. اختر <b>صح</b> أو <b>خطأ</b> ثم اضغط مكان العلامة، أو <b>قلم</b> للكتابة.', 'مدرس طالب اختبار واجب علامة امتحان'],
@@ -3161,14 +3163,19 @@ async function formOn(rec) {
     await openFile(m.id, { design: true, fresh: true }); if (V && V.id === m.id && !V.fields.size) FX.detect();
   } catch (e) { console.warn('form on', e); tell('تعذّر تجهيز الورقة', errText(e)); }
 }
-async function designThis() { const me = V; if (!me || !me.def || me.design) return; if (me.dirty && !await saveFile(true)) return; const id = me.id; await Nav.close(me.layer); openFile(id, { design: true }); }
+/* pick: الخانة التي تُحدد بعد الفتح. many: تُفتح مع «عدة عناصر» */
+async function designThis(pick, many) { const me = V; if (!me || !me.def || me.design) return; if (me.dirty && !await saveFile(true)) return; const id = me.id; await Nav.close(me.layer); await openFile(id, { design: true }); if (!pick || !V || V.id !== id || !V.design || !V.pages.length) return; const it = V.items.find(i => i.id === pick); if (!it) return; const p = V.pages[it.p], S = $('vwS'); if (!p) return; const R = p.el.getBoundingClientRect(), Q = S.getBoundingClientRect(); const y = R.top + (it.y + it.h / 2) * R.height / p.h; if (y < Q.top + 50 || y > Q.bottom - 60) S.scrollTop += y - Q.top - Q.height * .45; if (many) PK.items(it); else select(it); }
+/* خانة من نموذج صُنع هنا: عنصرها في التصميم */
+function defAt(p, q) { const m = 3 * MV.px(p); if (!V.def || V.design || !p.fw.some(w => q.x >= w.x - m && q.x <= w.x + w.w + m && q.y >= w.y - m && q.y <= w.y + w.h + m)) return null; return V.def.els.filter(i => i.p === p.n && q.x >= i.x - m && q.x <= i.x + i.w + m && q.y >= i.y - m && q.y <= i.y + i.h + m).sort((a, b) => a.w * a.h - b.w * b.h)[0] || null; }
+async function toDesign(it, many) { const me = V; if (me.dirty && !await ask('الانتقال إلى تصميم النموذج؟', 'الخانات تُحرَّك من تصميم النموذج، وستُحفظ تعديلاتك أولاً.', [['حفظ وانتقال', true], ['البقاء هنا', null, 'ghost']])) return; if (V === me) await designThis(it.id, many); }
 async function formFromView() { const me = V; if (!me) return; if (me.dirty && !await saveFile(true)) return; const id = me.id; await Nav.close(me.layer); formOn(await loadRec(id)); }
+const mvGone = (m, me) => { if (m.type !== 'mv') return false; const O = JSON.parse(me.els0 || '[]'), x = m.ox + m.w / 2, y = m.oy + m.h / 2, o = O.filter(i => i.p === m.p && x >= i.x && x <= i.x + i.w && y >= i.y && y <= i.y + i.h).sort((a, b) => a.w * a.h - b.w * b.h)[0]; return !!o && JSON.stringify(o) !== JSON.stringify(me.items.find(i => i.id === o.id)); };
 async function saveDesign(quiet) {
   const me = V; if (saving) return false; if (!me.items.length) { await tell('لا توجد خانات بعد', 'اضغط «إضافة» لوضع أول خانة في الورقة.'); return false; } saving = true; $('vSave').disabled = true; clearTimeout(draftT);
   try {
     const used = new Set(me.items.map(i => i.src)), eimgs = {}; Object.keys(me.imgs).forEach(k => { if (used.has(k)) eimgs[k] = me.imgs[k]; });
     const r = await busy('جارٍ إنشاء النموذج…', async () => { await loadCore(); await loadFont(me.font); const c = await Core.compile(me.bytes, fxParts(me.items), eimgs, me.font); return { ...c, inf: await inspect(c.bytes, { silent: true }) }; }), ok = new Set([...r.names, ...me.fields.keys()]), values = {}, K = me.keep; Object.keys(K.values).forEach(n => { if (ok.has(n)) values[n] = K.values[n]; });
-    delete me.meta.tmp; const m = { ...me.meta, size: r.bytes.length, pages: r.inf.pages, thumb: r.inf.thumb, form: true, hash: '', opened: Date.now() }; await DB.tx(['files', 'data', 'drafts'], 'readwrite', t => { t.objectStore('files').put(m); t.objectStore('data').put({ id: me.id, bytes: r.bytes, items: K.items, values, imgs: packImgs(K.imgs), font: me.font, ...packDef({ base: me.bytes, els: me.items, eimgs, blank: me.blank }) }); t.objectStore('drafts').delete(me.id); });
+    delete me.meta.tmp; const m = { ...me.meta, size: r.bytes.length, pages: r.inf.pages, thumb: r.inf.thumb, form: true, hash: '', opened: Date.now() }; await DB.tx(['files', 'data', 'drafts'], 'readwrite', t => { t.objectStore('files').put(m); t.objectStore('data').put({ id: me.id, bytes: r.bytes, items: K.items.filter(i => !mvGone(i, me)), values, imgs: packImgs(K.imgs), font: me.font, ...packDef({ base: me.bytes, els: me.items, eimgs, blank: me.blank }) }); t.objectStore('drafts').delete(me.id); });
     Object.assign(me.meta, m); me.dirty = me.bytesDirty = me.fresh = false; drawHome(); drawFiles(); saving = false; if (quiet) return true;
     const id = me.id; await Nav.close(me.layer); await openFile(id); if (V && V.id === id) { retumb(V); toast('النموذج جاهز. اضغط أي خانة برتقالية لتعبئتها'); } return true;
   } catch (e) { console.warn('design', e); await tell('لم يُحفظ النموذج', /quota/i.test(String(e && e.name)) ? dbErr(e) : errText(e)); return false; } finally { saving = false; syncSave(); }
@@ -4264,6 +4271,8 @@ const MV = {
 
   /* ---- التحديد ---- */
   async read(p) { const me = V; if (!p.mvS || p.mvS.key !== this.fixKey(p)) { try { await busy('جارٍ قراءة الصفحة…', () => this.scan(p)); } catch (e) { tell('تعذّرت قراءة الصفحة', errText(e)); return false; } } return V === me && V.tool === 'mv'; },
+  /* كلمة نُقلت فوق خانة: تبقى هي المقصودة */
+  over: (p, q) => mvOn(p).some(m => q.x >= m.x && q.x <= m.x + m.w && q.y >= m.y && q.y <= m.y + m.h),
   near(p, q) { let b = null, bd = 9; p.mvS.A.forEach(a => { const r = this.at(p, a), dx = Math.max(r.x - q.x, q.x - r.x - r.w, 0), dy = Math.max(r.y - q.y, q.y - r.y - r.h, 0), v = Math.hypot(dx, dy); if (v < bd) { bd = v; b = a; } }); return b; },
   /* عدة عناصر: التحديد الحالي أول المختار، وعند الرجوع يبقى أول عنصر محدداً */
   many() { if (PK.live()) { const o = PK.s.S[0], p = PK.s.p; PK.end(); if (o) { this.s = { p, L: o.u.L }; this.ready(this.s).catch(() => {}); this.paint(p); drawBar(); } return; } const s = this.live(), p = s ? s.p : curPage(); this.s = null; this.tw = false; PK.start(PKM, p, s && { L: s.L.slice() }); if (!p.mvS) this.warm(); },
@@ -4344,7 +4353,7 @@ const MV = {
     const kb = X => `<rect x="${n(X - 4 * k)}" y="${n(y + h / 2 - 10 * k)}" width="${n(8 * k)}" height="${n(20 * k)}" rx="${n(4 * k)}" fill="#fff" stroke="#B4201B" stroke-width="${n(2 * k)}"/>`; g.innerHTML = `<g pointer-events="none">${o}<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${n(5 * k)}" fill="#B4201B" fill-opacity=".07" stroke="#B4201B" stroke-width="${n(2 * k)}"/>${kb(x)}${kb(x + w)}</g>`;
   }
 };
-DRAG.mv = { pan: true, solo: true, bar: () => MV.tiltBar(), click(e) { if (e.target.closest('[data-auto]')) MV.flat(); else PK.click(e); }, tip: () => { const s = MV.s; return s && s.tip ? s.tip : s ? 'اسحبها، أو وسّع الإطار من طرفيه.' : 'اضغط الكلمة أو المربع الذي تريد تحريكه.'; }, main: () => bbtn('many', 'multi', 'عدة عناصر') + bbtn('even', 'even', 'مسافات متساوية', !!MV.s && !MV.tw) + bbtn('tilt', 'tilt', 'الميلان', MV.tw), act(k) { if (k === 'even') MV.even(); if (k === 'many') MV.many(); if (k === 'tilt') MV.tilt(); }, move() {}, end() {}, tap(d) { if (PK.s) PK.tap(d.pg, d.q); else MV.tap(d.pg, d.q); return true; }, grab: e => !!MV.grab(e),
+DRAG.mv = { pan: true, solo: true, bar: () => MV.tiltBar(), click(e) { if (e.target.closest('[data-auto]')) MV.flat(); else PK.click(e); }, tip: () => { const s = MV.s; return s && s.tip ? s.tip : s ? 'اسحبها، أو وسّع الإطار من طرفيه.' : 'اضغط الكلمة أو المربع الذي تريد تحريكه.'; }, main: () => bbtn('many', 'multi', 'عدة عناصر') + bbtn('even', 'even', 'مسافات متساوية', !!MV.s && !MV.tw) + bbtn('tilt', 'tilt', 'الميلان', MV.tw), act(k) { if (k === 'even') MV.even(); if (k === 'many') MV.many(); if (k === 'tilt') MV.tilt(); }, move() {}, end() {}, tap(d) { const f = MV.over(d.pg, d.q) ? null : defAt(d.pg, d.q); if (f && PK.live() && PK.s.S.length) toast('اختر كلمات فقط، أو خانات فقط'); else if (f) toDesign(f, !!PK.live()); else if (PK.s) PK.tap(d.pg, d.q); else MV.tap(d.pg, d.q); return true; }, grab: e => !!MV.grab(e),
   hold: { move: d => MV.move(d), start: d => MV.start(d), end: d => MV.end(d), no: d => MV.no(d), tap(d) { const s = MV.live(), q = d.q, b = s && MV.rect(s.p, s.L); if (!b || q.x < b.x || q.x > b.x + b.w) MV.tap(d.pg, d.q); return true; } } };
 ITEM_X.mv = (o, i) => { o.ox = +i.ox || 0; o.oy = +i.oy || 0; o.cov = String(i.cov || ''); o.k = chars(i.k, 40); if (+i.r) { o.r = Math.max(-45, Math.min(45, +i.r)); o.a = Math.max(-45, Math.min(45, +i.a || 0)); } return o.k && o.src && o.w > 0 && o.h > 0 ? o : null; };
 ITEM_X.fix = (f => (o, i) => { o = f(o, i); if (o && i.mv) o.mv = chars(i.mv, 40); return o; })(ITEM_X.fix);
