@@ -1195,9 +1195,9 @@ const Core = (() => {
 })();
 
 'use strict';
-const APP_VERSION = '1.9.6';
+const APP_VERSION = '1.9.7';
 /* نفس رقم الكاش في sw.js */
-const APP_BUILD = 32;
+const APP_BUILD = 33;
 /* true من الإصدارات السابقة تساوي 0.03 من حجم الخط */
 function boldW(b) { return b === true ? .03 : +b || 0; }
 const APP_URL = 'https://khalidmaz.github.io/pdfplus/';
@@ -5332,6 +5332,7 @@ const AIX = {
   toBlocks(B) { const rt = t => hasAr(t) || !/[A-Za-z]/.test(t); return B.map(b => b.rows ? { k: 't', bx: b.box || 0, rtl: rt(b.rows.flat().map(c => c.t).join(' ')), rows: b.rows.map(r => r.map(c => [{ k: 'p', runs: [{ t: c.t, z: 11 }], rtl: rt(c.t), q: c.q }])) } : { k: 'p', bx: b.box || 0, ps: b.ps, runs: [{ t: b.t, z: b.k === 'h' ? 16 : 12, b: b.k === 'h' }], lv: b.k === 'h' ? 2 : 0, rtl: rt(b.t), sa: 6, sb: b.k === 'h' ? 8 : 0, q: b.q }); },
   /* القطع التي على سطر واحد في الورقة تُرتّب من اليمين (ومن اليسار في الإنجليزي) وتُكتب في سطر واحد. الفقرات متعددة الأسطر (الأعمدة) والجداول تبقى كما هي. r: ارتفاع الصفحة إلى عرضها */
   order(B, r) {
+    const once = t => t.replace(/(^|\s)([^\s:：☐☑☒][^:：☐☑☒\n]{0,40}[:：]) \2/g, '$1$2'); B.forEach(b => b.rows ? b.rows.forEach(w => w.forEach(c => { c.t = once(c.t); })) : (b.t = once(b.t)));
     const bx = B.map(b => { const q = !b.rows && Array.isArray(b.box) && b.box.length === 4 ? b.box.map(Number) : null; return q && q.every(v => v >= 0 && v <= 1001) && q[2] > q[0] && q[3] > q[1] ? q : null; }), one = i => bx[i] && bx[i][3] - bx[i][1] > (bx[i][2] - bx[i][0]) * r * B[i].t.length * .2, cut = (a, b, k) => (Math.min(a[k + 2], b[k + 2]) - Math.max(a[k], b[k])) / Math.min(a[k + 2] - a[k], b[k + 2] - b[k]);
     const page = B.reduce((n, b) => { const t = b.rows ? b.rows.flat().map(c => c.t).join(' ') : b.t; return n + (t.match(/[\u0600-\u06ff]/g) || []).length - (t.match(/[A-Za-z]/g) || []).length; }, 0) >= 0, out = [];
     for (let i = 0; i < B.length;) {
@@ -5339,7 +5340,7 @@ const AIX = {
       if (one(i)) while (j < B.length) { if (on(j)) G.push(j++); else if (!bx[j] && !B[j].rows && B[j].t.length < 40 && on(j + 1)) { G.push(j, j + 1); j += 2; } else break; }
       i = j; if (G.length < 2) { out.push(B[G[0]]); continue; } const t = G.map(g => B[g].t).join(' '), rtl = hasAr(t) || (!/[A-Za-z]/.test(t) && page), mid = G.map(g => (bx[g] ? (bx[g][1] + bx[g][3]) / 2 : 0)); G.forEach((g, n) => { if (!bx[g]) mid[n] = (mid[n - 1] + mid[n + 1]) / 2; });
       const L = G.map((g, n) => [mid[n], B[g]]).sort((a, b) => (rtl ? b[0] - a[0] : a[0] - b[0])).map(q => q[1]); if (!L.some(b => /[:：]$/.test(b.t)) && (L.some(b => b.k === 'h') || L.every(b => b.k === 'li'))) { out.push(...L); continue; }
-      const N = G.filter(g => bx[g]).map(g => bx[g]), ps = L.map(b => ({ t: b.t.replace(/\s+/g, ' '), box: b.box })), q = L.map(b => b.q).find(Boolean); out.push({ k: 'p', t: ps.map(p => p.t).join('    '), box: [0, 1, 2, 3].map(k => Math[k < 2 ? 'min' : 'max'](...N.map(v => v[k]))), ps, ...(q ? { q } : {}) });
+      for (let n = 1; n < L.length; n++) [[n - 1, n], [n, n - 1]].forEach(([a, c]) => { const t = L[a].t, s = L[c].t; if (t.length <= s.length || !/[:：]$/.test(s)) return; const cut = t.startsWith(s + ' ') ? t.slice(s.length) : t.endsWith(' ' + s) ? t.slice(0, -s.length) : null; if (cut !== null) L[a] = { ...L[a], t: cut.trim() }; }); const N = G.filter(g => bx[g]).map(g => bx[g]), ps = L.map(b => ({ t: b.t.replace(/\s+/g, ' '), box: b.box })), q = L.map(b => b.q).find(Boolean); out.push({ k: 'p', t: ps.map(p => p.t).join('    '), box: [0, 1, 2, 3].map(k => Math[k < 2 ? 'min' : 'max'](...N.map(v => v[k]))), ps, ...(q ? { q } : {}) });
     }
     return out;
   },
