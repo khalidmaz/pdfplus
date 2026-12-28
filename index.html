@@ -106,12 +106,12 @@ h1,h2,h3,p{margin:0}.hide{display:none!important}
 .btn:active:not(:disabled){transform:scale(.97);filter:brightness(.88)}
 .btn.ghost{background:var(--card);color:var(--acc);border:1.5px solid var(--line)}
 .btn.danger{background:none;color:var(--acc);border:1.5px solid var(--acc)}
-.body>.btn{width:100%;margin-top:14px}
+.body>.btn,#sList>.btn,#lgList>.btn{width:100%;margin-top:14px}
 .savebtn{background:#fff;color:#B4201B;border-radius:10px;min-height:44px;padding:6px 16px;font-weight:600;font-size:1rem;flex:none;white-space:nowrap;transition:transform .08s}
 .savebtn:active:not(:disabled){transform:scale(.95);background:#F6DEDD}
 .savebtn:disabled{opacity:.55}
 .full{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column}.full.on{display:flex}
-#v-guide{z-index:34}#pagesV,#mergeV{z-index:36}#sigV{z-index:62}#scanV{z-index:36}
+#v-guide{z-index:34}#pagesV,#mergeV{z-index:36}#sigV{z-index:62}#logoV{z-index:58}#scanV{z-index:36}
 .scr{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .scr .body{padding-bottom:24px}
 .vhd{padding-inline:calc(16px + var(--sar)) calc(16px + var(--sal))}
@@ -211,6 +211,9 @@ h1,h2,h3,p{margin:0}.hide{display:none!important}
 .drag{z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.3);cursor:grabbing}
 .mr{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 4px;min-height:66px;border-bottom:1px solid var(--line);background:var(--card);position:relative}.mr:last-child{border:0}.mr .mn{flex:1;min-width:0}.mr .nm{font-weight:600;font-size:1rem;overflow-wrap:anywhere;line-height:1.4}.mr small{color:var(--mu);font-size:.875rem}.mr .ib{color:var(--mu)}
 .step{display:flex;align-items:center;justify-content:center;gap:16px;padding:12px}.step b{font-size:1.375rem;font-weight:600;min-width:3.2rem;text-align:center}.step .ib{background:var(--card);border:1.5px solid var(--line);color:var(--acc);width:50px;height:50px}
+/* الشعارات: مربعات رمادية خلف الشعار تبيّن الجزء الشفاف */
+.lgk,.lgc .im{background:repeating-conic-gradient(#ECECF0 0 25%,#fff 0 50%) 0 0/16px 16px!important}#sSeg{margin-top:16px}.lgg .pvw{height:min(36dvh,290px)}.lgg .pvw canvas{display:block}.lgp{gap:14px}.lgp .nm{flex:none}.lgp input{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--red)}.lgh .row{border-bottom:1px solid var(--line)}#lgU{padding-bottom:calc(8px + var(--sab))}
+@media (min-width:760px),(max-height:480px){.lgg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,1fr);gap:20px;align-items:start}.lgg .pvw{height:max(calc(100dvh - 250px - var(--sat) - var(--sab)),130px);max-height:440px}}
 /* التواقيع */
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
 .sc{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;border:1px solid var(--line)}.sc:active{transform:scale(.97)}
@@ -398,8 +401,8 @@ select.inp{font:inherit;font-size:max(1.0625rem,16px);color:var(--tx);height:50p
     <div class="in body"><div class="srch"><svg class="i"><use href="#i-search"/></svg><input id="fQ" type="text" inputmode="search" enterkeyhint="search" placeholder="ابحث في ملفاتك" aria-label="ابحث في ملفاتك" autocomplete="off"><button class="ib sx hide" id="fQx" aria-label="مسح البحث"><svg class="i"><use href="#i-x"/></svg></button></div><div class="chs1 dirs" id="fDirs"></div><div class="chs1 dirs" id="fDirM"></div><div id="fList"></div></div>
   </section>
   <section class="view" id="v-sigs">
-    <header class="hd"><div class="in hrow"><h1 class="t">التواقيع</h1><button class="ib" id="sAdd" aria-label="إضافة توقيع"><svg class="i"><use href="#i-plus"/></svg></button></div></header>
-    <div class="in body" id="sList"></div>
+    <header class="hd"><div class="in hrow"><h1 class="t">التواقيع والشعارات</h1><button class="ib" id="sAdd" aria-label="إضافة توقيع"><svg class="i"><use href="#i-plus"/></svg></button></div></header>
+    <div class="in body"><div class="seg" id="sSeg" role="group" aria-label="التواقيع والشعارات"><button data-v="sigs" class="on">التواقيع</button><button data-v="logos">الشعارات</button></div><div id="sList"></div><div id="lgList" class="hide"></div></div>
   </section>
   <section class="view" id="v-settings">
     <header class="hd"><div class="in hrow"><h1 class="t">الإعدادات</h1></div></header>
@@ -445,6 +448,12 @@ select.inp{font:inherit;font-size:max(1.0625rem,16px);color:var(--tx);height:50p
   <div class="scr" id="sgS"><div class="in body" id="sgB"></div></div>
 </div>
 
+<div class="full" id="logoV" role="dialog" aria-modal="true" aria-label="ضبط الشعار">
+  <header class="hd"><div class="hrow vhd"><button class="ib" data-back aria-label="رجوع"><svg class="i"><use href="#i-back"/></svg></button><h1 class="t" id="lgT"></h1><button class="savebtn" id="lgOk">حفظ</button></div></header>
+  <div class="scr" id="lgS"><div class="in body" id="lgB"></div></div>
+  <div class="ubar hide" id="lgU" role="group" aria-label="التراجع والإعادة"></div>
+</div>
+
 <div class="full" id="scanV" role="dialog" aria-modal="true" aria-label="مسح ورقة">
   <header class="hd"><div class="hrow vhd"><button class="ib" data-back aria-label="رجوع"><svg class="i"><use href="#i-back"/></svg></button><h1 class="t" id="scT"></h1><button class="savebtn" id="scOk"></button></div></header>
   <div class="scr" id="scS"><div class="in body" id="scB"></div></div>
@@ -473,6 +482,7 @@ select.inp{font:inherit;font-size:max(1.0625rem,16px);color:var(--tx);height:50p
 <input type="file" id="pickAny" class="hide" accept="application/pdf,.pdf,image/*,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple>
 <input type="file" id="pickCsv" class="hide" accept=".csv,.tsv,.txt,text/csv,text/plain,.xls,.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
 <input type="file" id="pickBg" class="hide" accept="application/pdf,.pdf,image/*">
+<input type="file" id="pickLogo" class="hide" accept="image/*,image/svg+xml,.svg,application/pdf,.pdf">
 <input type="file" id="pickZip" class="hide" accept=".zip,application/zip">
 <script>
 /* ===== رمز QR: مولّد داخلي، بمستوى تصحيح M ونص UTF-8 ===== */
@@ -1195,9 +1205,9 @@ const Core = (() => {
 })();
 
 'use strict';
-const APP_VERSION = '1.9.7';
+const APP_VERSION = '1.10';
 /* نفس رقم الكاش في sw.js */
-const APP_BUILD = 33;
+const APP_BUILD = 34;
 /* true من الإصدارات السابقة تساوي 0.03 من حجم الخط */
 function boldW(b) { return b === true ? .03 : +b || 0; }
 const APP_URL = 'https://khalidmaz.github.io/pdfplus/';
@@ -1352,7 +1362,7 @@ function toast(m, btn, fn, ms) { clearTimeout(toastT); $('toastT').textContent =
 function hideToast() { clearTimeout(toastT); $('toast').classList.remove('on'); }
 $('toast').addEventListener('click', e => { if (!e.target.closest('#toastB') && $('toastB').classList.contains('hide')) hideToast(); });
 $('toastB').onclick = () => { const f = toastFn; hideToast(); f && f(); };
-function placeToast() { const t = $('toast'), K = KB(); let b = ''; if (ED.on) b = window.innerHeight - $('edBar').getBoundingClientRect().top + 10 + 'px'; else if (K.on) b = window.innerHeight - K.bot + 12 + 'px'; else if (V && Nav.st.filter(l => !l.ok).pop() === V.layer) b = window.innerHeight - ['subBar', 'sgRow', 'tBar', 'uBar', 'qBar', 'vBar'].map($).find(x => x.offsetHeight).getBoundingClientRect().top + 14 + 'px'; else { const l = top_(), U = PG && l === PG.layer ? $('pgU') : MG && l === MG.layer ? $('mgU') : SC && l === SC.layer ? $('scU') : null; if (U && U.offsetHeight) b = window.innerHeight - U.getBoundingClientRect().top + 14 + 'px'; } t.style.bottom = b; }
+function placeToast() { const t = $('toast'), K = KB(); let b = ''; if (ED.on) b = window.innerHeight - $('edBar').getBoundingClientRect().top + 10 + 'px'; else if (K.on) b = window.innerHeight - K.bot + 12 + 'px'; else if (V && Nav.st.filter(l => !l.ok).pop() === V.layer) b = window.innerHeight - ['subBar', 'sgRow', 'tBar', 'uBar', 'qBar', 'vBar'].map($).find(x => x.offsetHeight).getBoundingClientRect().top + 14 + 'px'; else { const l = top_(), U = PG && l === PG.layer ? $('pgU') : MG && l === MG.layer ? $('mgU') : SC && l === SC.layer ? $('scU') : LG && l === LG.layer ? $('lgU') : null; if (U && U.offsetHeight) b = window.innerHeight - U.getBoundingClientRect().top + 14 + 'px'; } t.style.bottom = b; }
 /* نافذة انتظار مع عدّاد. لا تدخل سجل التنقل */
 let busyN = 0;
 async function busy(text, fn) {
@@ -1458,7 +1468,7 @@ function fileMenu(id) {
 }
 async function renameFile(id) { const f = files.find(x => x.id === id), v = await askText('تغيير الاسم', 'اسم الملف', f.name, 'حفظ'); if (!v) return; f.name = cleanName(v); await DB.put('files', f); drawHome(); drawFiles(); if (V && V.id === id) $('vName').textContent = f.name; toast('تغيّر اسم الملف'); }
 
-const TABS = [['home', 'home', 'الرئيسية'], ['files', 'folder', 'ملفاتي'], ['sigs', 'sign', 'التواقيع'], ['settings', 'gear', 'الإعدادات']]; let tab = 'home', tabL = null;
+const TABS = [['home', 'home', 'الرئيسية'], ['files', 'folder', 'ملفاتي'], ['sigs', 'sign', 'مكتبتي'], ['settings', 'gear', 'الإعدادات']]; let tab = 'home', tabL = null;
 $('tabs').innerHTML = TABS.map(t => `<button data-tab="${t[0]}">${ic(t[1])}<span>${t[2]}</span></button>`).join('');
 $('tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) setTab(b.dataset.tab); };
 function showTab(t) { tab = t; document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + t)); document.querySelectorAll('#tabs button').forEach(b => { b.classList.toggle('on', b.dataset.tab === t); b.setAttribute('aria-current', b.dataset.tab === t ? 'page' : 'false'); }); if (lockY !== null) { lockY = 0; document.body.style.top = '0px'; document.documentElement.style.setProperty('--ly', '0px'); } window.scrollTo(0, 0); if (t === 'settings') drawSettings(); }
@@ -1783,13 +1793,13 @@ function placeAt(p, x, y) {
 /* وسط الجزء الظاهر من الصفحة */
 function midSpot(p, w, h) { const S = $('vwS').getBoundingClientRect(), r = p.el.getBoundingClientRect(), k = p.w / r.width, cx = ((Math.max(S.left, r.left) + Math.min(S.right, r.right)) / 2 - r.left) * k, cy = ((Math.max(S.top, r.top) + Math.min(S.bottom, r.bottom)) / 2 - r.top) * k; return { x: Math.max(4, Math.min(p.w - w - 4, cx - w / 2)), y: Math.max(4, Math.min(p.h - h - 4, cy - h / 2)) }; }
 /* صورة أو توقيع في وسط الجزء الظاهر، أو داخل خانة التوقيع */
-function placeImg(src, iw, ih, sig, w) {
+function placeImg(src, iw, ih, sig, w, logo) {
   let p, x, y, W, H; if (w) { p = w.p; const k = Math.min(w.w * .94 / iw, w.h * .94 / ih); W = iw * k; H = ih * k; x = w.x + (w.w - W) / 2; y = w.y + (w.h - H) / 2; }
-  else { p = curPage(); const k2 = Math.min(p.w * (sig ? .3 : .5) / iw, p.h * (sig ? .12 : .4) / ih); W = iw * k2; H = ih * k2; ({ x, y } = midSpot(p, W, H)); }
+  else { p = curPage(); const k2 = Math.min(p.w * (sig || logo ? .3 : .5) / iw, p.h * (sig || logo ? .12 : .4) / ih); W = iw * k2; H = ih * k2; ({ x, y } = midSpot(p, W, H)); }
   setTool(null); const it = addItem({ type: 'img', p: p.n, x, y, w: W, h: H, src, sig: !!sig }); p.fw.forEach(f => /sig|pic/.test(f.f.type) && drawField(f)); select(it);
 }
 function placeSig(s, w) { if (!V) return; const k = 's' + s.id; V.imgs[k] = V.imgs[k] || { type: 'image/png', bytes: s.bytes }; placeImg(k, s.w, s.h, true, w); }
-async function placeImage(w) { const me = V, f = await chooseFiles('pickImg'); if (!f.length || V !== me) return; try { const im = await busy('جارٍ تجهيز الصورة…', () => normImg(f[0], 1600, true)); if (V !== me) return; const k = 'i' + uid(); V.imgs[k] = { type: im.type, bytes: im.bytes }; placeImg(k, im.w, im.h, false, w); } catch (e) { tell('تعذّر فتح الصورة', 'تأكد أن الملف صورة ثم حاول مرة أخرى.'); } }
+async function placeImage(w, F) { const me = V; if (!w && !F && logos.length) return pickLogo(placeLogo, x => { if (V === me) placeImage(null, x); }); const f = F ? [F] : await chooseFiles('pickImg'); if (!f.length || V !== me) return; try { const im = await busy('جارٍ تجهيز الصورة…', () => normImg(f[0], 1600, true)); if (V !== me) return; const k = 'i' + uid(); V.imgs[k] = { type: im.type, bytes: im.bytes }; placeImg(k, im.w, im.h, false, w); } catch (e) { tell('تعذّر فتح الصورة', 'تأكد أن الملف صورة ثم حاول مرة أخرى.'); } }
 async function readImg(file) { try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) { const u = URL.createObjectURL(file); try { const i = new Image(); i.src = u; await i.decode(); return i; } finally { setTimeout(() => URL.revokeObjectURL(u), 5000); } } }
 async function imgCanvas(file, max) { const b = await readImg(file), w = b.width || b.naturalWidth, h = b.height || b.naturalHeight, k = Math.min(1, max / Math.max(w, h)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k)); c.getContext('2d').drawImage(b, 0, 0, c.width, c.height); b.close && b.close(); return c; }
 async function normImg(file, max, alpha) { const c = await imgCanvas(file, max), png = alpha && /png|webp|gif/i.test(file.type); if (!png) { const g = c.getContext('2d'); g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); } const t = png ? 'image/png' : 'image/jpeg', b = await cvBlob(c, t, .88), o = { type: t, bytes: await blobBytes(b), w: c.width, h: c.height }; const th = document.createElement('canvas'), k = 160 / Math.max(c.width, c.height); th.width = Math.max(1, c.width * k); th.height = Math.max(1, c.height * k); th.getContext('2d').drawImage(c, 0, 0, th.width, th.height); o.thumb = th.toDataURL('image/jpeg', .7); freeCv(c); return o; }
@@ -2082,7 +2092,7 @@ const sigUrls = {}; const sigUrl = s => sigUrls[s.id] || (sigUrls[s.id] = URL.cr
 const SIG_KINDS = ['توقيع كامل', 'توقيع مختصر', 'ختم'];
 const sigCard = s => `<button class="sc" data-g="${s.id}"><span class="im"><img src="${sigUrl(s)}" alt=""></span><span class="n" dir="auto">${esc(s.name)}</span></button>`;
 function drawSigs() { $('sList').innerHTML = sigs.length ? `<div class="sgrid">${sigs.map(sigCard).join('')}</div><p class="note">اضغط التوقيع لتغيير اسمه أو حذفه. التواقيع محفوظة في هذا الجهاز فقط.</p><button class="btn" data-new>${ic('plus')}إضافة توقيع</button>` : `<div class="grp" style="margin-top:16px"><div class="empty"><b>لا توجد تواقيع بعد</b>صوّر توقيعك على ورقة بيضاء أو ارسمه بإصبعك، ثم ضعه في أي ملف. يبقى محفوظاً في هذا الجهاز فقط.</div></div><button class="btn" data-new>${ic('plus')}إضافة توقيع</button>`; }
-$('sAdd').onclick = () => newSig(); $('sList').onclick = e => { if (e.target.closest('[data-new]')) return newSig(); const b = e.target.closest('[data-g]'); if (b) sigMenu(b.dataset.g); };
+$('sAdd').onclick = () => libSeg === 'logos' ? newLogo() : newSig(); $('sList').onclick = e => { if (e.target.closest('[data-new]')) return newSig(); const b = e.target.closest('[data-g]'); if (b) sigMenu(b.dataset.g); };
 function sigMenu(id) { const s = sigs.find(x => x.id === id), l = openSheet({ title: s.name, html: `<div class="pvw" style="margin-top:0;height:150px"><img src="${sigUrl(s)}" alt="" style="max-width:100%;max-height:100%"></div><div class="grp" style="margin-top:12px">${menuRow('name', 'pen', 'تغيير الاسم')}${menuRow('del', 'trash', 'حذف')}</div>` });
   l.el.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; l.go(async () => { if (b.dataset.k === 'name') { const v = await askText('تغيير الاسم', 'اسم التوقيع', s.name, 'حفظ'); if (v) { s.name = v.slice(0, 60); await DB.put('sigs', s); drawSigs(); toast('تغيّر اسم التوقيع'); } } else if (await ask('حذف التوقيع؟', `سيُحذف «${esc(s.name)}» من هذا الجهاز. الملفات الموقّعة به لا تتغير.`, [['حذف', true], ['تراجع', null, 'ghost']])) { await DB.del('sigs', id); sigs = sigs.filter(x => x.id !== id); drawSigs(); toast('حُذف التوقيع'); } }); }); }
 function pickSig(cb) { if (!sigs.length) return newSig(cb); const l = openSheet({ title: 'اختر التوقيع', html: `<div class="sgrid" style="margin-top:0">${sigs.map(sigCard).join('')}</div>`, foot: `<button class="btn ghost" data-new>${ic('plus')}إضافة توقيع جديد</button>` }); l.el.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) l.go(() => cb(sigs.find(x => x.id === b.dataset.g))); else if (e.target.closest('[data-new]')) l.go(() => newSig(cb)); }); }
@@ -2155,6 +2165,23 @@ const Ink = {
     for (let i = 0; i < b.length; i++) { const p = i * 4; if (col) { px[p] = col[0]; px[p + 1] = col[1]; px[p + 2] = col[2]; } else { const ink = D.a[i] > t + .05; for (let k = 0; k < 3; k++) px[p + k] = (ink ? D.rgb[i * 3 + k] * .6 + avg[k] * .4 : avg[k]) * .92; } px[p + 3] = b[i] * 255; } g.putImageData(im, 0, 0); return c;
   }
 };
+/* إطار القص: للتوقيع وللشعار. R تتغير مع السحب */
+const CROP_HTML = `<div class="crop" id="cp"><div class="cin"><div class="cw"><div class="shade"></div></div><div class="cr">${[['t', 50, 0, 'e'], ['b', 50, 100, 'e'], ['l', 0, 50, 'e v'], ['r', 100, 50, 'e v'], ['tl', 0, 0, ''], ['tr', 100, 0, ''], ['bl', 0, 100, ''], ['br', 100, 100, '']].map(h => `<i data-c="${h[0]}" class="${h[3]}" style="left:${h[1]}%;top:${h[2]}%"></i>`).join('')}</div></div></div>`;
+function cropWire(src, R) {
+  const cp = $('cp'), v = document.createElement('canvas'), q = Math.min(1, 1000 / Math.max(src.width, src.height)); v.width = src.width * q; v.height = src.height * q; v.getContext('2d').drawImage(src, 0, 0, v.width, v.height); cp.querySelector('.cw').prepend(v); const cr = cp.querySelector('.cr'), sh = cp.querySelector('.shade'), put = () => { sh.style.cssText = cr.style.cssText = `left:${R.x * 100}%;top:${R.y * 100}%;width:${R.w * 100}%;height:${R.h * 100}%`; }; put(); let g = null;
+  /* اللمس يمسك أقرب زاوية أو ضلع، حتى لو كان الإصبع بعيداً عنها قليلاً. ومن وسط الإطار يتحرك كله */
+  const grab = e => { const b = v.getBoundingClientRect(), x = e.clientX - b.left - R.x * b.width, y = e.clientY - b.top - R.y * b.height, w = R.w * b.width, h = R.h * b.height, far = e.pointerType === 'mouse' ? .5 : 1, tx = Math.min(46 * far, w * .42), ty = Math.min(46 * far, h * .42), out = x < 0 || y < 0 || x > w || y > h;
+    const nx = x < w / 2 ? 'l' : 'r', ny = y < h / 2 ? 't' : 'b', dx = Math.min(Math.abs(x), Math.abs(w - x)), dy = Math.min(Math.abs(y), Math.abs(h - y)), cx = dx <= tx || x < 0 || x > w, cy = dy <= ty || y < 0 || y > h;
+    if (cx && cy) return ny + nx; if (cx && (out || dx <= tx * .7)) return nx; if (cy && (out || dy <= ty * .7)) return ny; return R.w > .97 && R.h > .97 ? ny + nx : ''; };
+  const lit = c => cr.querySelectorAll('i').forEach(n => n.classList.toggle('on', n.dataset.c === c)), stop = e => { if (g && e && e.pointerId !== g.id) return; g = null; lit(null); };
+  cp.addEventListener('touchmove', e => { if (e.cancelable) e.preventDefault(); }, { passive: false });
+  cp.onpointerdown = e => { if (g || (e.pointerType === 'mouse' && e.button)) return; e.preventDefault(); try { cp.setPointerCapture(e.pointerId); } catch (x) {} g = { id: e.pointerId, c: grab(e), x: e.clientX, y: e.clientY, R: { ...R } }; lit(g.c); };
+  cp.onpointermove = e => { if (!g || e.pointerId !== g.id) return; const b = v.getBoundingClientRect(), dx = (e.clientX - g.x) / b.width, dy = (e.clientY - g.y) / b.height, r = g.R, c = g.c, cl = (a, lo, hi) => Math.max(lo, Math.min(hi, a)), M = .06;
+    if (!c) { R.x = cl(r.x + dx, 0, 1 - r.w); R.y = cl(r.y + dy, 0, 1 - r.h); }
+    if (c.includes('l')) { R.x = cl(r.x + dx, 0, r.x + r.w - M); R.w = r.x + r.w - R.x; } else if (c.includes('r')) R.w = cl(r.w + dx, M, 1 - r.x);
+    if (c.includes('t')) { R.y = cl(r.y + dy, 0, r.y + r.h - M); R.h = r.y + r.h - R.y; } else if (c.includes('b')) R.h = cl(r.h + dy, M, 1 - r.y); put(); };
+  cp.onpointerup = cp.onpointercancel = cp.onlostpointercapture = stop;
+}
 async function photoSig(file, cb) {
   let src; try { src = await busy('جارٍ فتح الصورة…', () => imgCanvas(file, 2000)); } catch (e) { return tell('تعذّر فتح الصورة', 'تأكد أن الملف صورة ثم حاول مرة أخرى.'); }
   /* مكان التوقيع المقترح */
@@ -2163,20 +2190,7 @@ async function photoSig(file, cb) {
   const o = Object.assign({ thick: 0, clean: 35, smooth: 1 }, {}); let col = LS.get('sigCol2', '#1F5FD1'), kd = SIG_KINDS[0], D = null, out = null, two = null;
   const layer = openFull($('sigV'), { guard: () => true, ask: async () => { if (await ask('الخروج بدون حفظ؟', 'لم يُحفظ التوقيع.', [['البقاء', null], ['الخروج بدون حفظ', true, 'danger']])) Nav.close(layer); }, onClose: () => { freeCv(src); $('sgB').innerHTML = ''; $('sgB').onclick = null; } }); step1();
   function step1() {
-    two = null; $('sgT').textContent = 'تحديد التوقيع'; $('sgOk').textContent = 'التالي'; $('sgOk').disabled = false; $('sgB').onclick = null; $('sgB').innerHTML = `<p class="note">اسحب الزوايا أو الأضلاع حتى يحيط الإطار بالتوقيع فقط، ثم اضغط «التالي».</p><div class="crop" id="cp"><div class="cin"><div class="cw"><div class="shade"></div></div><div class="cr">${[['t', 50, 0, 'e'], ['b', 50, 100, 'e'], ['l', 0, 50, 'e v'], ['r', 100, 50, 'e v'], ['tl', 0, 0, ''], ['tr', 100, 0, ''], ['bl', 0, 100, ''], ['br', 100, 100, '']].map(h => `<i data-c="${h[0]}" class="${h[3]}" style="left:${h[1]}%;top:${h[2]}%"></i>`).join('')}</div></div></div>`;
-    const cp = $('cp'), v = document.createElement('canvas'), q = Math.min(1, 1000 / Math.max(src.width, src.height)); v.width = src.width * q; v.height = src.height * q; v.getContext('2d').drawImage(src, 0, 0, v.width, v.height); cp.querySelector('.cw').prepend(v); const cr = cp.querySelector('.cr'), sh = cp.querySelector('.shade'), put = () => { sh.style.cssText = cr.style.cssText = `left:${R.x * 100}%;top:${R.y * 100}%;width:${R.w * 100}%;height:${R.h * 100}%`; }; put(); let g = null;
-    /* اللمس يمسك أقرب زاوية أو ضلع، حتى لو كان الإصبع بعيداً عنها قليلاً. ومن وسط الإطار يتحرك كله */
-    const grab = e => { const b = v.getBoundingClientRect(), x = e.clientX - b.left - R.x * b.width, y = e.clientY - b.top - R.y * b.height, w = R.w * b.width, h = R.h * b.height, far = e.pointerType === 'mouse' ? .5 : 1, tx = Math.min(46 * far, w * .42), ty = Math.min(46 * far, h * .42), out = x < 0 || y < 0 || x > w || y > h;
-      const nx = x < w / 2 ? 'l' : 'r', ny = y < h / 2 ? 't' : 'b', dx = Math.min(Math.abs(x), Math.abs(w - x)), dy = Math.min(Math.abs(y), Math.abs(h - y)), cx = dx <= tx || x < 0 || x > w, cy = dy <= ty || y < 0 || y > h;
-      if (cx && cy) return ny + nx; if (cx && (out || dx <= tx * .7)) return nx; if (cy && (out || dy <= ty * .7)) return ny; return R.w > .97 && R.h > .97 ? ny + nx : ''; };
-    const lit = c => cr.querySelectorAll('i').forEach(n => n.classList.toggle('on', n.dataset.c === c)), stop = e => { if (g && e && e.pointerId !== g.id) return; g = null; lit(null); };
-    cp.addEventListener('touchmove', e => { if (e.cancelable) e.preventDefault(); }, { passive: false });
-    cp.onpointerdown = e => { if (g || (e.pointerType === 'mouse' && e.button)) return; e.preventDefault(); try { cp.setPointerCapture(e.pointerId); } catch (x) {} g = { id: e.pointerId, c: grab(e), x: e.clientX, y: e.clientY, R: { ...R } }; lit(g.c); };
-    cp.onpointermove = e => { if (!g || e.pointerId !== g.id) return; const b = v.getBoundingClientRect(), dx = (e.clientX - g.x) / b.width, dy = (e.clientY - g.y) / b.height, r = g.R, c = g.c, cl = (a, lo, hi) => Math.max(lo, Math.min(hi, a)), M = .06;
-      if (!c) { R.x = cl(r.x + dx, 0, 1 - r.w); R.y = cl(r.y + dy, 0, 1 - r.h); }
-      if (c.includes('l')) { R.x = cl(r.x + dx, 0, r.x + r.w - M); R.w = r.x + r.w - R.x; } else if (c.includes('r')) R.w = cl(r.w + dx, M, 1 - r.x);
-      if (c.includes('t')) { R.y = cl(r.y + dy, 0, r.y + r.h - M); R.h = r.y + r.h - R.y; } else if (c.includes('b')) R.h = cl(r.h + dy, M, 1 - r.y); put(); };
-    cp.onpointerup = cp.onpointercancel = cp.onlostpointercapture = stop;
+    two = null; $('sgT').textContent = 'تحديد التوقيع'; $('sgOk').textContent = 'التالي'; $('sgOk').disabled = false; $('sgB').onclick = null; $('sgB').innerHTML = `<p class="note">اسحب الزوايا أو الأضلاع حتى يحيط الإطار بالتوقيع فقط، ثم اضغط «التالي».</p>${CROP_HTML}`; cropWire(src, R);
     $('sgOk').onclick = async () => { await busy('جارٍ فصل التوقيع عن الورقة…', async () => { const w = R.w * src.width, h = R.h * src.height, q = Math.min(1, 1000 / Math.max(w, h)), c = document.createElement('canvas'); c.width = Math.max(8, Math.round(w * q)); c.height = Math.max(8, Math.round(h * q)); c.getContext('2d').drawImage(src, R.x * src.width, R.y * src.height, w, h, 0, 0, c.width, c.height); D = Ink.dark(c); freeCv(c); }); step2(); };
   }
   function step2() {
@@ -2186,6 +2200,148 @@ async function photoSig(file, cb) {
     SL.forEach(s => { $('s_' + s[0]).oninput = e => { o[s[0]] = +e.target.value; soon(); }; }); $('sgB').onclick = e => { const b = e.target.closest('button'); if (!b) return; if ('cl' in b.dataset) { col = b.dataset.cl; LS.set('sigCol2', col); $('sgB').querySelectorAll('[data-cl]').forEach(x => x.classList.toggle('on', x === b)); soon(); } if (b.dataset.kd) { kd = b.dataset.kd; $('sgK').innerHTML = kindChips(kd); if (kd === 'ختم' && col) { col = ''; $('sgB').querySelectorAll('[data-cl]').forEach(x => x.classList.toggle('on', x.dataset.cl === '')); soon(); } } }; $('sgOk').onclick = () => { if (out) storeSig(out, freeSig(kd), cb, layer); }; run();
   }
 }
+
+/* ===== مكتبة الشعارات (1.10): محفوظة في سجل واحد 'logos' داخل مخزن data، والصورة قبل الضبط في 'logo-src-' + الرقم ===== */
+let logos = [], LG = null, libSeg = 'sigs';
+const logoUrls = {}, logoUrl = g => logoUrls[g.id] || (logoUrls[g.id] = URL.createObjectURL(new Blob([g.bytes], { type: g.type })));
+const logoCard = g => `<button class="sc lgc" data-lg="${g.id}"><span class="im"><img src="${logoUrl(g)}" alt=""></span><span class="n" dir="auto">${esc(g.name)}</span></button>`;
+const saveLogos = L => DB.put('data', { id: 'logos', L });
+const freeLogo = (n, id) => { const b = (n || '').trim().slice(0, 60) || 'شعار'; let k = b, i = 2; while (logos.some(g => g.id !== id && g.name === k)) k = b + ' ' + i++; return k; };
+function drawLogos() { $('lgList').innerHTML = logos.length ? `<div class="sgrid">${logos.map(logoCard).join('')}</div><p class="note">اضغط الشعار لضبطه أو تغيير اسمه أو حذفه. يظهر في الشهادات، وفي إنشاء النماذج، وداخل أي ملف.</p><button class="btn" data-new>${ic('plus')}إضافة شعار</button>` : `<div class="grp" style="margin-top:16px"><div class="empty"><b>لا توجد شعارات بعد</b>أضف شعارك من صورة أو ملف <bdi>PDF</bdi> أو <bdi>SVG</bdi>. يزيل التطبيق الخلفية، ويبقى الشعار جاهزاً للشهادات والنماذج والملفات.</div></div><button class="btn" data-new>${ic('plus')}إضافة شعار</button>`; }
+function drawLib() { const g = libSeg === 'logos'; $('sList').classList.toggle('hide', g); $('lgList').classList.toggle('hide', !g); $('sAdd').setAttribute('aria-label', g ? 'إضافة شعار' : 'إضافة توقيع'); document.querySelectorAll('#sSeg button').forEach(b => { const y = b.dataset.v === libSeg; b.classList.toggle('on', y); b.setAttribute('aria-pressed', y); }); }
+$('sSeg').onclick = e => { const b = e.target.closest('[data-v]'); if (b) { libSeg = b.dataset.v; drawLib(); window.scrollTo(0, 0); } };
+$('lgList').onclick = e => { if (e.target.closest('[data-new]')) return newLogo(); const b = e.target.closest('[data-lg]'); if (b) logoMenu(b.dataset.lg); };
+function logoMenu(id) {
+  const g = logos.find(x => x.id === id); if (!g) return;
+  const l = openSheet({ title: g.name, html: `<div class="pvw lgk" style="margin-top:0;height:170px"><img src="${logoUrl(g)}" alt="" style="max-width:100%;max-height:100%"></div><div class="grp" style="margin-top:12px">${menuRow('fix', 'crop', 'ضبط الشعار')}${menuRow('name', 'pen', 'تغيير الاسم')}${menuRow('del', 'trash', 'حذف')}</div>` });
+  l.el.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; l.go(async () => {
+    if (b.dataset.k === 'fix') return editLogo(g);
+    if (b.dataset.k === 'name') { const v = await askText('تغيير الاسم', 'اسم الشعار', g.name, 'حفظ'); if (!v) return; const L = logos.map(x => x === g ? { ...g, name: freeLogo(v, g.id) } : x); try { await saveLogos(L); } catch (x) { return tell('لم يُحفظ الاسم', dbErr(x)); } logos = L; drawLogos(); return toast('تغيّر اسم الشعار'); }
+    if (await ask('حذف الشعار؟', `سيُحذف «${esc(g.name)}» من هذا الجهاز. الملفات التي فيها الشعار لا تتغير.`, [['حذف', true], ['تراجع', null, 'ghost']])) { const L = logos.filter(x => x.id !== id); try { await saveLogos(L); } catch (x) { return tell('لم يُحذف الشعار', dbErr(x)); } logos = L; DB.del('data', 'logo-src-' + id).catch(() => {}); drawLogos(); toast('حُذف الشعار'); }
+  }); });
+}
+/* اختيار شعار محفوظ أو إضافة جديد. dev: زر «صورة من الجهاز» */
+function pickLogo(cb, dev) {
+  const l = openSheet({ title: dev ? 'صورة أو شعار' : 'اختر الشعار', html: logos.length ? `<div class="sgrid" style="margin-top:0">${logos.map(logoCard).join('')}</div>` : '<div class="grp"><div class="empty"><b>لا توجد شعارات بعد</b>أضف شعارك مرة واحدة، ثم اختره من هنا في كل مرة.</div></div>', foot: `${dev ? `<button class="btn" data-dev>${ic('image')}صورة من الجهاز</button>` : ''}<button class="btn ${dev || logos.length ? 'ghost' : ''}" data-new>${ic('plus')}إضافة شعار جديد</button>` });
+  l.el.addEventListener('click', async e => {
+    const b = e.target.closest('[data-lg]'); if (b) return l.go(() => cb(logos.find(x => x.id === b.dataset.lg)));
+    if (e.target.closest('[data-dev]')) { const f = await chooseFiles('pickImg'); if (f.length) l.go(() => dev(f[0])); }
+    else if (e.target.closest('[data-new]')) { const f = await chooseFiles('pickLogo'); if (f.length) l.go(() => openLogo(f[0], cb)); }
+  });
+}
+function placeLogo(g) { if (!V || !g) return; const k = 'i' + uid(); V.imgs[k] = { type: g.type, bytes: g.bytes }; placeImg(k, g.w, g.h, false, null, true); }
+
+const Logo = {
+  /* ملف SVG: بلا أوامر برمجية ولا روابط خارجية، ثم يُحوّل إلى صورة كبيرة */
+  svg(t) {
+    if (t.length > 8e6) throw new Error('svg'); const d = new DOMParser().parseFromString(t.replace(/<!DOCTYPE[^>[]*(\[[\s\S]*?\])?\s*>/i, ''), 'image/svg+xml'), s = d.documentElement; if (d.querySelector('parsererror') || !s || s.localName !== 'svg') throw new Error('svg');
+    const ok = v => /^\s*(#|data:image\/(png|jpe?g|gif|webp);)/i.test(v), css = v => v.replace(/@import[^;]*;?/gi, '').replace(/url\(\s*(['"]?)(.*?)\1\s*\)/gi, (m, q, u) => ok(u) ? m : 'none');
+    s.querySelectorAll('*').forEach(n => { if (/^(script|foreignObject|iframe|object|embed|audio|video|link)$/i.test(n.localName)) n.remove(); });
+    [s, ...s.querySelectorAll('*')].forEach(n => { [...n.attributes].forEach(a => { if (/^on/i.test(a.localName) || (/^(href|src)$/i.test(a.localName) && !ok(a.value) && n.localName !== 'a')) n.removeAttributeNode(a); else if (/url\(/i.test(a.value)) a.value = css(a.value); }); if (n.localName === 'style') n.textContent = css(n.textContent); });
+    const vb = (s.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number), num = k => { const v = s.getAttribute(k) || ''; return /%/.test(v) ? 0 : parseFloat(v) || 0; }; let w = num('width'), h = num('height'); if (vb.length === 4 && vb[2] > 0 && vb[3] > 0) { w = vb[2]; h = vb[3]; } else { w = w || 300; h = h || 150; s.setAttribute('viewBox', `0 0 ${w} ${h}`); }
+    const k = 2000 / Math.max(w, h), W = Math.max(1, Math.round(w * k)), H = Math.max(1, Math.round(h * k)); s.setAttribute('width', W); s.setAttribute('height', H); s.style.removeProperty('width'); s.style.removeProperty('height'); return { t: new XMLSerializer().serializeToString(s), W, H };
+  },
+  async file(f) {
+    if (/svg/i.test(f.type) || /\.svg$/i.test(f.name)) { const s = this.svg(await f.text()), u = URL.createObjectURL(new Blob([s.t], { type: 'image/svg+xml' })), i = new Image(); try { await new Promise((ok, no) => { i.onload = ok; i.onerror = () => no(new Error('svg')); i.src = u; }); const c = document.createElement('canvas'); c.width = s.W; c.height = s.H; c.getContext('2d').drawImage(i, 0, 0, s.W, s.H); if (!trim(c, 0)) throw new Error('svg'); return { c, kind: 'svg' }; } finally { setTimeout(() => URL.revokeObjectURL(u), 3000); } }
+    if (!isPdf(f)) return { c: await imgCanvas(f, 2400), kind: 'img' };
+    /* PDF: الجزء المكتوب من أول صفحة، بدقة عالية */
+    const d = await pdfOpen(await blobBytes(f)); try {
+      const pg = await d.getPage(1), v = pg.getViewport({ scale: 1 }), q = 900 / Math.max(v.width, v.height), a = await renderPage(pg, q), W = a.width, H = a.height, D = a.getContext('2d').getImageData(0, 0, W, H).data; let x0 = W, y0 = H, x1 = -1, y1 = -1;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = (y * W + x) * 4; if (D[i] + D[i + 1] + D[i + 2] < 735) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } } freeCv(a); if (x1 < 0) throw new Error('empty');
+      x0 = Math.max(0, x0 - 6) / q; y0 = Math.max(0, y0 - 6) / q; const w = Math.min(v.width, (x1 + 7) / q) - x0, h = Math.min(v.height, (y1 + 7) / q) - y0, k = Math.min(14, 3000 / Math.max(w, h)), vp = pg.getViewport({ scale: k, offsetX: -x0 * k, offsetY: -y0 * k }), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+      await pg.render({ canvas: c, canvasContext: c.getContext('2d'), viewport: vp }).promise; return { c, kind: 'pdf', n: d.numPages };
+    } finally { pdfClose(d); }
+  },
+  /* الجزء المحدد من الصورة. الشعار الصغير يُكبّر مرتين مع «تحسين الوضوح» */
+  part(src, R, max, up) { const w = R.w * src.width, h = R.h * src.height, m = Math.max(w, h), k = Math.min(max / m, up && m < 600 ? 2 : 1), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k)); const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(src, R.x * src.width, R.y * src.height, w, h, 0, 0, c.width, c.height); return c; },
+  /* لون الخلفية من الأطراف: أكثر لون متكرر، مع تدرج الإضاءة (ثابت + س + ص) */
+  look(d, W, H) {
+    const P = [], st = Math.max(1, Math.round((W + H) / 700)), add = (x, y) => { const i = (y * W + x) * 4; P.push([x / W, y / H, d[i], d[i + 1], d[i + 2], d[i + 3]]); }, e = Math.min(2, (Math.min(W, H) - 1) >> 1);
+    for (let x = 0; x < W; x += st) { add(x, e); add(x, H - 1 - e); } for (let y = 0; y < H; y += st) { add(e, y); add(W - 1 - e, y); }
+    const S = P.filter(p => p[5] > 200), clear = 1 - S.length / P.length; if (clear > .3) return { alpha: true };
+    const M = new Map(); S.forEach(p => { const k = (p[2] >> 4) << 8 | (p[3] >> 4) << 4 | p[4] >> 4, m = M.get(k) || [0, 0, 0, 0]; m[0]++; m[1] += p[2]; m[2] += p[3]; m[3] += p[4]; M.set(k, m); }); let b = [0]; M.forEach(m => { if (m[0] > b[0]) b = m; });
+    let F = [1, 2, 3].map(j => [b[j] / b[0], 0, 0]), n = 0, r = 0; const far = p => Math.hypot(...F.map((f, j) => p[2 + j] - f[0] - f[1] * p[0] - f[2] * p[1]));
+    for (const lim of [60, 45, 32]) { const I = S.filter(p => far(p) < lim); if (I.length < 12) break; n = I.length; r = Math.sqrt(I.reduce((a, p) => a + far(p) ** 2, 0) / n); F = [2, 3, 4].map(j => this.fit(I, j)); }
+    return { alpha: false, F, share: n / S.length, noise: r };
+  },
+  fit(I, j) { let n = 0, x = 0, y = 0, xx = 0, xy = 0, yy = 0, c = 0, cx = 0, cy = 0; I.forEach(p => { n++; x += p[0]; y += p[1]; xx += p[0] * p[0]; xy += p[0] * p[1]; yy += p[1] * p[1]; c += p[j]; cx += p[0] * p[j]; cy += p[1] * p[j]; }); xx += .02 * n; yy += .02 * n; const D = n * (xx * yy - xy * xy) - x * (x * yy - xy * y) + y * (x * xy - xx * y); if (Math.abs(D) < 1e-6) return [c / n, 0, 0]; return [(c * (xx * yy - xy * xy) - x * (cx * yy - xy * cy) + y * (cx * xy - xx * cy)) / D, (n * (cx * yy - cy * xy) - c * (x * yy - xy * y) + y * (x * cy - cx * y)) / D, (n * (xx * cy - xy * cx) - x * (x * cy - cx * y) + c * (x * xy - xx * y)) / D]; },
+  /* c تتغير نفسها. يرجع false إذا اختفى كل شيء */
+  make(c, o) {
+    const W = c.width, H = c.height, g = c.getContext('2d', { willReadFrequently: true }), I = g.getImageData(0, 0, W, H), d = I.data, N = W * H, L = this.look(d, W, H), at = (f, x, y) => f[0] + f[1] * x / W + f[2] * y / H;
+    if (!L.alpha && o.sharp) { const m = L.F.map(f => f[0] + f[1] / 2 + f[2] / 2); if (L.share > .3 && Math.min(...m) > 110 && Math.max(...m) - Math.min(...m) < 45) { for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i += 4) {
+      /* الأبيض والرمادي يُصحّح لونهما، واللون الواضح تتغير إضاءته فقط ويبقى كما هو */
+      const b0 = Math.max(60, at(L.F[0], x, y)), b1 = Math.max(60, at(L.F[1], x, y)), b2 = Math.max(60, at(L.F[2], x, y)), r = d[i], s = d[i + 1], t = d[i + 2], q0 = r * 255 / b0, q1 = s * 255 / b1, q2 = t * 255 / b2, hi = Math.max(q0, q1, q2, 1), u = Math.max(0, Math.min(1, ((hi - Math.min(q0, q1, q2)) / hi - .12) / .18)), k = Math.min(765 / (b0 + b1 + b2), 255 / Math.max(r, s, t, 1)) * u, v = 1 - u; d[i] = Math.min(255, q0 * v + r * k); d[i + 1] = Math.min(255, q1 * v + s * k); d[i + 2] = Math.min(255, q2 * v + t * k); } L.F = [[255, 0, 0], [255, 0, 0], [255, 0, 0]]; } }
+    if (o.cut && !L.alpha) {
+      const T = 14 + o.pow * 1.2, F = L.F, D = new Float32Array(N), out = new Uint8Array(N), Q = new Int32Array(N); let a = 0, b = 0;
+      for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i++) { const k = i * 4, r = d[k] - at(F[0], x, y), s = d[k + 1] - at(F[1], x, y), t = d[k + 2] - at(F[2], x, y); D[i] = Math.sqrt(r * r + s * s + t * t); if (o.hole && D[i] < T) out[i] = 1; }
+      const put = i => { if (!out[i] && D[i] < T) { out[i] = 1; Q[b++] = i; } };
+      if (!o.hole) { for (let x = 0; x < W; x++) { put(x); put(N - 1 - x); } for (let y = 0; y < H; y++) { put(y * W); put(y * W + W - 1); } while (a < b) { const i = Q[a++], x = i % W; if (x) put(i - 1); if (x < W - 1) put(i + 1); if (i >= W) put(i - W); if (i < N - W) put(i + W); } }
+      /* النقط الصغيرة الباقية من تصوير الورقة */
+      if (L.noise > 2) { const seen = new Uint8Array(N), lim = Math.max(6, N / 120000); for (let s = 0; s < N; s++) { if (out[s] || seen[s]) continue; a = 0; b = 0; seen[s] = 1; Q[b++] = s; while (a < b) { const i = Q[a++], x = i % W; for (const j of [x ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) if (j >= 0 && j < N && !out[j] && !seen[j]) { seen[j] = 1; Q[b++] = j; } } if (b < lim) for (let i = 0; i < b; i++) out[Q[i]] = 1; } }
+      /* حافة ناعمة: يُفصل لون الشعار عن لون الخلفية في النقط المختلطة */
+      const C = new Uint8ClampedArray(d);
+      for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i++) {
+        const k = i * 4; if (out[i]) { d[k + 3] = 0; continue; } if (!(x && out[i - 1] || x < W - 1 && out[i + 1] || y && out[i - W] || y < H - 1 && out[i + W] || x > 1 && out[i - 2] || x < W - 2 && out[i + 2] || y > 1 && out[i - 2 * W] || y < H - 2 && out[i + 2 * W] || x && y && out[i - W - 1] || x < W - 1 && y && out[i - W + 1] || x && y < H - 1 && out[i + W - 1] || x < W - 1 && y < H - 1 && out[i + W + 1])) continue; let near = false, f = -1, fd = D[i];
+        for (let v = Math.max(0, y - 2); v <= Math.min(H - 1, y + 2); v++) for (let u = Math.max(0, x - 2); u <= Math.min(W - 1, x + 2); u++) { const j = v * W + u; if (out[j]) near = near || Math.abs(u - x) + Math.abs(v - y) < 3; else if (D[j] > fd) { fd = D[j]; f = j; } }
+        if (!near || f < 0) continue; const B = F.map(q => at(q, x, y)), e = [0, 1, 2].map(j => C[f * 4 + j] - B[j]), p = [0, 1, 2].map(j => C[k + j] - B[j]), al = Math.max(0, Math.min(1, (e[0] * p[0] + e[1] * p[1] + e[2] * p[2]) / (e[0] * e[0] + e[1] * e[1] + e[2] * e[2] || 1)));
+        if (al > .97 || Math.hypot(...e.map((q, j) => p[j] - al * q)) > 30) continue; for (let j = 0; j < 3; j++) d[k + j] = C[f * 4 + j]; d[k + 3] = Math.round(al * 255);
+      }
+    }
+    if (o.sharp) { const C = new Uint8ClampedArray(d); for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const k = (y * W + x) * 4; if (C[k + 3] < 250) continue; const n = k - W * 4, m = k + W * 4; if (C[k - 1] < 250 || C[k + 7] < 250 || C[n + 3] < 250 || C[m + 3] < 250) continue; for (let j = 0; j < 3; j++) d[k + j] = C[k + j] + .55 * (C[k + j] - (C[k - 4 + j] + C[k + 4 + j] + C[n + j] + C[m + j]) / 4); } }
+    g.putImageData(I, 0, 0); return { alpha: L.alpha || !!o.cut };
+  },
+  run(src, o, max) { const c = this.part(src, o.R, max, o.sharp), r = this.make(c, o); if (!r.alpha) return { c, alpha: false }; const t = trim(c, 4); freeCv(c); return t && { c: t, alpha: true }; }
+};
+const LGO = o => { const n = (v, a, b, d) => typeof v === 'number' && v >= a && v <= b ? v : d, R = o && o.R || {}, x = n(R.x, 0, .99, 0), y = n(R.y, 0, .99, 0); return { cut: !!(o && o.cut), hole: !!(o && o.hole), sharp: !!(o && o.sharp), pow: n(o && o.pow, 0, 100, 25), R: { x, y, w: n(R.w, .01, 1 - x, 1 - x), h: n(R.h, .01, 1 - y, 1 - y) } }; };
+async function newLogo(cb) { const f = await chooseFiles('pickLogo'); if (f.length) openLogo(f[0], cb); }
+async function openLogo(f, cb) {
+  let r; try { r = await busy('جارٍ تجهيز الشعار…', () => Logo.file(f)); } catch (e) { if (e && e.cancel) return; console.warn('logo', e); return tell('تعذّر فتح الشعار', e && e.message === 'empty' ? 'الصفحة الأولى من الملف فارغة.' : 'اختر صورة أو ملف <bdi>PDF</bdi> أو <bdi>SVG</bdi> سليماً ثم حاول مرة أخرى.'); }
+  const o = LGO(), c = Logo.part(r.c, o.R, 500), L = Logo.look(c.getContext('2d').getImageData(0, 0, c.width, c.height).data, c.width, c.height); freeCv(c);
+  if (!L.alpha) { const m = L.F.map(q => q[0] + q[1] / 2 + q[2] / 2); o.cut = L.share > .3; o.pow = Math.round(Math.min(55, 20 + L.noise * 2)); o.sharp = r.kind === 'img' && o.cut && (Math.min(...m) < 244 || L.noise > 2.5); }
+  const nm = String(f.name || '').replace(/\.[^.]+$/, ''); logoScreen({ src: r.c, kind: r.kind, clear: !!L.alpha, o, name: freeLogo(/^(img|image|photo|dsc|pxl|screenshot|scan|logo|شعار)?[\s_\-\d().]*$/i.test(nm) || nm.length > 40 ? '' : cleanName(nm)), cb }); if (r.n > 1) toast('استُخدمت الصفحة الأولى من الملف');
+}
+async function editLogo(g) {
+  let c, s; try { c = await busy('جارٍ تجهيز الشعار…', async () => { s = await DB.get('data', 'logo-src-' + g.id); const q = s && s.bytes ? s : g; return imgCanvas(new Blob([q.bytes], { type: q.type }), 2400); }); } catch (e) { return tell('تعذّر فتح الشعار', 'أضف الشعار من جديد.'); }
+  const o = s ? LGO(g.o) : LGO(), p = Logo.part(c, LGO().R, 500), L = Logo.look(p.getContext('2d').getImageData(0, 0, p.width, p.height).data, p.width, p.height); freeCv(p); logoScreen({ src: c, kind: g.kind || 'img', clear: !!L.alpha, o, name: g.name, g });
+}
+function logoScreen(me) {
+  LG = me; me.u = Steps.make(); me.show = 'after'; me.first = JSON.stringify(me.o) + me.name;
+  me.layer = openFull($('logoV'), { guard: () => !me.g || JSON.stringify(me.o) + me.name !== me.first, ask: async () => { if (await ask('الخروج بدون حفظ؟', me.g ? 'لم تُحفظ التغييرات على الشعار.' : 'لم يُحفظ الشعار.', [['البقاء', null], ['الخروج بدون حفظ', true, 'danger']])) Nav.close(me.layer); }, onClose: () => { if (LG === me) LG = null; me.off = true; freeCv(me.src); $('lgB').innerHTML = ''; } });
+  logoMain(); $('lgS').scrollTop = 0;
+}
+const logoStep = () => { Steps.add(LG.u, JSON.stringify(LG.o)); $('lgU').innerHTML = Steps.html(LG.u); };
+function logoMain() {
+  const me = LG, o = me.o, sw = (k, t, s) => `<label class="row setl"><span class="mn"><span class="nm">${t}</span>${s ? `<small>${s}</small>` : ''}</span><input type="checkbox" class="swi" data-o="${k}" ${o[k] ? 'checked' : ''}></label>`; me.crop = null;
+  $('lgT').textContent = 'ضبط الشعار'; $('lgOk').textContent = 'حفظ'; $('lgOk').onclick = logoSave; $('lgU').classList.remove('hide'); $('lgU').innerHTML = Steps.html(me.u);
+  $('lgB').innerHTML = `<div class="lgg"><div><div class="pvw lgk" id="lgV"></div><p class="err hide" id="lgE">اختفى الشعار. أنزل «القوة» قليلاً.</p><div class="seg" style="margin-top:12px" role="group" aria-label="المقارنة">${[['before', 'قبل'], ['after', 'بعد']].map(x => `<button data-w="${x[0]}" class="${me.show === x[0] ? 'on' : ''}" aria-pressed="${me.show === x[0]}">${x[1]}</button>`).join('')}</div></div><div><div class="grp" style="margin-top:14px">${me.clear ? '' : sw('cut', 'إزالة الخلفية', '') + `<div class="row lgp ${o.cut ? '' : 'hide'}" data-c><label class="nm" for="lgP">القوة</label><input type="range" id="lgP" min="0" max="100" step="1" value="${o.pow}"></div><div data-c class="${o.cut ? '' : 'hide'} lgh">${sw('hole', 'إزالة الفراغات الداخلية', 'مثل داخل الحروف والدوائر')}</div>`}${sw('sharp', 'تحسين الوضوح', me.kind === 'img' ? 'يبيّض الخلفية ويوضح الحواف' : '')}<button class="row setl" data-k="crop">${ic('crop')}<span class="mn"><span class="nm">قص الأطراف</span>${me.kind === 'pdf' ? '<small>إذا كان في الصفحة شيء غير الشعار</small>' : ''}</span>${ic('go', 'go')}</button><button class="row setl" data-k="name">${ic('pen')}<span class="mn"><span class="nm">الاسم</span><small id="lgN" dir="auto">${esc(me.name)}</small></span>${ic('go', 'go')}</button></div></div></div>`;
+  const P = $('lgP'); if (P) { let was = null; P.oninput = () => { if (was === null) was = JSON.stringify(o); o.pow = +P.value; me.show = 'after'; me.drag = true; logoSoon(); }; P.onchange = () => { me.drag = false; logoSoon(); if (was !== null && was !== JSON.stringify(o)) { Steps.add(me.u, was); $('lgU').innerHTML = Steps.html(me.u); } was = null; }; } logoDraw();
+}
+function logoSoon() { const me = LG; if (!me || me.t) return; me.t = requestAnimationFrame(() => { me.t = 0; if (LG === me && !me.crop) logoDraw(); }); }
+function logoDraw() {
+  const me = LG, B = $('lgV'); if (!me || !B) return; const bf = me.show === 'before', r = bf ? { c: Logo.part(me.src, me.o.R, 700) } : Logo.run(me.src, me.o, me.drag ? 420 : 700), old = B.querySelector('canvas'), wide = old ? old.clientWidth : 0; if (me.drag && wide && r) r.c.style.width = wide + 'px'; B.querySelectorAll('canvas').forEach(freeCv); B.innerHTML = ''; if (r) B.appendChild(r.c); $('lgE').classList.toggle('hide', !!r); $('lgOk').disabled = !r;
+  $('lgB').querySelectorAll('[data-w]').forEach(b => { const y = b.dataset.w === me.show; b.classList.toggle('on', y); b.setAttribute('aria-pressed', y); });
+}
+$('lgB').addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.o, me = LG; if (!me || !k) return; logoStep(); me.o[k] = e.target.checked; me.show = 'after'; if (k === 'cut') $('lgB').querySelectorAll('[data-c]').forEach(x => x.classList.toggle('hide', !me.o.cut)); logoSoon(); });
+$('lgB').addEventListener('click', async e => { const me = LG, w = e.target.closest('[data-w]'), k = e.target.closest('[data-k]'); if (!me) return; if (w) { me.show = w.dataset.w; return logoDraw(); } if (!k) return; if (k.dataset.k === 'crop') return logoCrop(); const v = await askText('اسم الشعار', 'الاسم', me.name, 'تم'); if (v && LG === me) { me.name = freeLogo(v, me.g && me.g.id); if ($('lgN')) $('lgN').textContent = me.name; } });
+$('lgU').addEventListener('click', e => { const b = e.target.closest('[data-u]'), me = LG; if (!b || !me || me.crop) return; const s = Steps.take(me.u, +b.dataset.u, JSON.stringify(me.o)); if (!s) return; me.o = JSON.parse(s); me.show = 'after'; logoMain(); });
+function logoCrop() {
+  const me = LG, R = { ...me.o.R }; me.crop = Nav.push({ close() { if (LG === me && !me.off && !me.layer.ok) logoMain(); } }); $('lgT').textContent = 'قص الأطراف'; $('lgOk').textContent = 'تم'; $('lgOk').disabled = false; $('lgU').classList.add('hide'); $('lgS').scrollTop = 0;
+  $('lgB').innerHTML = `<p class="note">اسحب الزوايا أو الأضلاع حتى يحيط الإطار بالشعار فقط، ثم اضغط «تم».</p>${CROP_HTML}`; cropWire(me.src, R);
+  $('lgOk').onclick = () => { if (JSON.stringify(R) !== JSON.stringify(me.o.R)) { Steps.add(me.u, JSON.stringify(me.o)); me.o.R = R; me.show = 'after'; } Nav.close(me.crop); };
+}
+async function logoSave() {
+  const me = LG; if (!me || me.busy) return; me.busy = true; let g;
+  try {
+    await busy('جارٍ حفظ الشعار…', async () => {
+      const r = Logo.run(me.src, me.o, 1200); if (!r) throw new Error('empty'); const id = me.g ? me.g.id : uid(), type = r.alpha ? 'image/png' : 'image/jpeg', bytes = await blobBytes(await cvBlob(r.c, type, .92));
+      g = { id, name: me.name, w: r.c.width, h: r.c.height, type, bytes, kind: me.kind, created: me.g ? me.g.created : Date.now(), o: JSON.parse(JSON.stringify(me.o)) }; freeCv(r.c);
+      const t = me.clear ? 'image/png' : 'image/jpeg', L = me.g ? logos.map(x => x.id === id ? g : x) : [...logos, g], c = me.g ? null : Logo.part(me.src, LGO().R, 2400), sb = c && await blobBytes(await cvBlob(c, t, .93)); freeCv(c);
+      await DB.tx(['data'], 'readwrite', q => { const s = q.objectStore('data'); if (sb) s.put({ id: 'logo-src-' + id, type: t, bytes: sb }); s.put({ id: 'logos', L }); }); logos = L; if (logoUrls[id]) { URL.revokeObjectURL(logoUrls[id]); delete logoUrls[id]; }
+    });
+  } catch (e) { console.warn('logo', e); me.busy = false; return tell('لم يُحفظ الشعار', dbErr(e)); }
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); drawLogos(); await Nav.close(me.layer); if (me.cb) me.cb(g); else toast('حُفظ الشعار');
+}
+drawLib();
 
 /* ===== الإعدادات ===== */
 const applyLook = () => { const t = LS.get('theme', 'auto'), d = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme:dark)').matches), r = document.documentElement; r.classList.toggle('dark', d); const f = LS.get('fs', 0); r.classList.toggle('fs1', f === 1); r.classList.toggle('fs2', f === 2); document.querySelectorAll('meta[name=theme-color]').forEach(m => { m.content = d ? '#7F1813' : '#B4201B'; }); };
@@ -2229,22 +2385,24 @@ function cleanItem(i) {
   if (i.type === 'wm') { o.mode = ['diag', 'tile', 'foot'].includes(i.mode) ? i.mode : 'diag'; o.alpha = Math.min(1, Math.max(.05, +i.alpha || .2)); } return ITEM_X[i.type] ? ITEM_X[i.type](o, i) : o;
 }
 function backupSheet() {
-  const l = openSheet({ title: 'نسخة احتياطية', html: `<p>تُحفظ ${files.length ? nFiles(files.length) : 'ملفاتك'} مع ما كتبته فيها في ملف واحد. احفظه في مكان آمن.</p><div class="grp"><label class="row setl"><span class="mn"><span class="nm">إضافة التواقيع (<bdi>${sigs.length}</bdi>)</span><small>من يحصل على النسخة يستطيع استخدام توقيعك</small></span><input type="checkbox" class="swi" id="bkS" ${sigs.length ? '' : 'disabled'}></label><label class="row setl"><span class="mn"><span class="nm">إضافة بياناتي</span><small>الاسم والهاتف وما كتبته في «بياناتي»</small></span><input type="checkbox" class="swi" id="bkM" ${meCount() ? '' : 'disabled'}></label></div>`, foot: '<button class="btn" id="bkGo" disabled>جارٍ التجهيز…</button>', onClose: () => { ver++; } }); let ver = 0, file = null, n = 0;
-  const prep = async () => { const me = ++ver, go = l.q('#bkGo'), ws = l.q('#bkS').checked, wm = l.q('#bkM').checked; file = null; go.disabled = true; go.textContent = 'جارٍ التجهيز…'; if (!files.length && !ws && !wm) { go.textContent = 'لا توجد ملفات'; return; }
+  const l = openSheet({ title: 'نسخة احتياطية', html: `<p>تُحفظ ${files.length ? nFiles(files.length) : 'ملفاتك'} مع ما كتبته فيها${logos.length ? '، والشعارات (<bdi>' + logos.length + '</bdi>)،' : ''} في ملف واحد. احفظه في مكان آمن.</p><div class="grp"><label class="row setl"><span class="mn"><span class="nm">إضافة التواقيع (<bdi>${sigs.length}</bdi>)</span><small>من يحصل على النسخة يستطيع استخدام توقيعك</small></span><input type="checkbox" class="swi" id="bkS" ${sigs.length ? '' : 'disabled'}></label><label class="row setl"><span class="mn"><span class="nm">إضافة بياناتي</span><small>الاسم والهاتف وما كتبته في «بياناتي»</small></span><input type="checkbox" class="swi" id="bkM" ${meCount() ? '' : 'disabled'}></label></div>`, foot: '<button class="btn" id="bkGo" disabled>جارٍ التجهيز…</button>', onClose: () => { ver++; } }); let ver = 0, file = null, n = 0;
+  const prep = async () => { const me = ++ver, go = l.q('#bkGo'), ws = l.q('#bkS').checked, wm = l.q('#bkM').checked; file = null; go.disabled = true; go.textContent = 'جارٍ التجهيز…'; if (!files.length && !logos.length && !ws && !wm) { go.textContent = 'لا توجد ملفات'; return; }
     try { const te = new TextEncoder(), out = [], man = { app: 'pdfplus', v: 1, at: Date.now(), dirs: dirs(), files: [], sigs: [] }; for (const f of files) { const d = await DB.get('data', f.id); if (me !== ver) return; if (!d) continue; const im = {}; Object.keys(d.imgs || {}).forEach(k => { /* توقيع موضوع في ملف يبقى جزءاً من الملف */ im[k] = { type: d.imgs[k].type, file: `images/${f.id}/${k}` }; out.push({ name: im[k].file, bytes: d.imgs[k].bytes }); }); const df = d.base ? { base: `files/${f.id}.base.pdf`, els: d.els, blank: !!d.blank, imgs: {} } : undefined; if (df) { out.push({ name: df.base, bytes: d.base }); Object.keys(d.eimgs || {}).forEach(k => { df.imgs[k] = { type: d.eimgs[k].type, file: `images/${f.id}/f-${k}` }; out.push({ name: df.imgs[k].file, bytes: d.eimgs[k].bytes }); }); } man.files.push({ meta: f, items: d.items, values: d.values, imgs: im, font: fontId(d.font), file: `files/${f.id}.pdf`, def: df }); out.push({ name: `files/${f.id}.pdf`, bytes: d.bytes }); }
+      man.logos = []; for (const g of logos) { const q = await DB.get('data', 'logo-src-' + g.id); if (me !== ver) return; const x = { id: g.id, name: g.name, w: g.w, h: g.h, type: g.type, kind: g.kind, created: g.created, o: g.o, file: `logos/${g.id}` }; out.push({ name: x.file, bytes: g.bytes }); if (q && q.bytes) { x.src = { type: q.type, file: `logos/${g.id}-src` }; out.push({ name: x.src.file, bytes: q.bytes }); } man.logos.push(x); }
       if (ws) sigs.forEach(s => { man.sigs.push({ id: s.id, name: s.name, w: s.w, h: s.h, created: s.created, file: `signatures/${s.id}.png` }); out.push({ name: `signatures/${s.id}.png`, bytes: s.bytes }); }); if (wm) man.me = LS.get('me', {}); out.unshift({ name: 'pdfplus.json', bytes: te.encode(JSON.stringify(man)) }); await frames(); const z = Zip.make(out); if (me !== ver) return; n = man.files.length; file = new File([z], `نسخة-احتياطية-pdfplus_${stampName()}.zip`, { type: 'application/zip' }); go.disabled = false; go.textContent = canShare([file]) ? 'تصدير' : 'تنزيل'; } catch (e) { console.warn('backup', e); if (me === ver) go.textContent = 'تعذّر التجهيز'; } };
-  l.q('#bkS').onchange = l.q('#bkM').onchange = prep; l.q('#bkGo').onclick = async () => { if (!file) return; const s = l.q('#bkS').checked ? sigs.length : 0, nm = file.name, r = await deliver([file], '', true); if (r === 'cancel') return tell('لم تُحفظ النسخة', 'أُلغي التصدير قبل اكتماله.'); LS.set('backup', Date.now()); await l.go(() => {}); drawSettings(); tell('تم تصدير النسخة', `<b style="display:block">${esc(nm.split('_')[0].replace(/-/g, ' '))}</b><bdi dir="ltr" style="display:block;text-align:right">${esc(nm.split('_').slice(1).join('_'))}</bdi>${n ? nFiles(n) : 'بدون ملفات'}${s ? '، مع التواقيع (' + s + ')' : '، بدون التواقيع'}.`); }; prep();
+  l.q('#bkS').onchange = l.q('#bkM').onchange = prep; l.q('#bkGo').onclick = async () => { if (!file) return; const s = l.q('#bkS').checked ? sigs.length : 0, nm = file.name, r = await deliver([file], '', true); if (r === 'cancel') return tell('لم تُحفظ النسخة', 'أُلغي التصدير قبل اكتماله.'); LS.set('backup', Date.now()); await l.go(() => {}); drawSettings(); tell('تم تصدير النسخة', `<b style="display:block">${esc(nm.split('_')[0].replace(/-/g, ' '))}</b><bdi dir="ltr" style="display:block;text-align:right">${esc(nm.split('_').slice(1).join('_'))}</bdi>${n ? nFiles(n) : 'بدون ملفات'}${logos.length ? '، مع الشعارات (' + logos.length + ')' : ''}${s ? '، مع التواقيع (' + s + ')' : '، بدون التواقيع'}.`); }; prep();
 }
 async function restore() {
   const f = await chooseFiles('pickZip'); if (!f.length) return; try {
-    const r = await busy('جارٍ استعادة النسخة…', async () => { const z = await Zip.read(await blobBytes(f[0])), j = z.get('pdfplus.json'); if (!j) throw new Error('zip'); const m = JSON.parse(new TextDecoder().decode(j)); if (m.app !== 'pdfplus' || !Array.isArray(m.files)) throw new Error('zip'); let a = 0, s = 0, k = 0; const dmap = new Map(); (Array.isArray(m.dirs) ? m.dirs : []).slice(0, 200).forEach(d => { if (!d || typeof d.id !== 'string' || !d.name) return; const nm = String(d.name).slice(0, 40), o = dirs().find(x => normAr(x.name) === normAr(nm)); if (o) return dmap.set(d.id, o.id); const n = { id: uid(), name: nm }; LS.set('dirs', [...dirs(), n]); dmap.set(d.id, n.id); });
+    const r = await busy('جارٍ استعادة النسخة…', async () => { const z = await Zip.read(await blobBytes(f[0])), j = z.get('pdfplus.json'); if (!j) throw new Error('zip'); const m = JSON.parse(new TextDecoder().decode(j)); if (m.app !== 'pdfplus' || !Array.isArray(m.files)) throw new Error('zip'); let a = 0, s = 0, k = 0, lg = 0; const dmap = new Map(); (Array.isArray(m.dirs) ? m.dirs : []).slice(0, 200).forEach(d => { if (!d || typeof d.id !== 'string' || !d.name) return; const nm = String(d.name).slice(0, 40), o = dirs().find(x => normAr(x.name) === normAr(nm)); if (o) return dmap.set(d.id, o.id); const n = { id: uid(), name: nm }; LS.set('dirs', [...dirs(), n]); dmap.set(d.id, n.id); });
       for (const x of m.files) { const b = z.get(x.file), t = x.meta; if (!b || !t || typeof t.id !== 'string') continue; if (files.some(q => q.id === t.id)) { k++; continue; } const imgs = {}; Object.keys(x.imgs || {}).forEach(i => { const by = z.get(x.imgs[i].file); if (by) imgs[i] = { type: x.imgs[i].type === 'image/jpeg' ? 'image/jpeg' : 'image/png', bytes: by }; });
         const meta = { id: t.id.replace(/[^\w-]/g, ''), name: cleanName(t.name), size: b.length, pages: +t.pages || 1, created: +t.created || Date.now(), opened: +t.opened || Date.now(), thumb: /^data:image\/jpeg;base64,[\w+/=]+$/.test(t.thumb) ? t.thumb : '', hash: String(t.hash || ''), form: !!t.form, rtl: t.rtl !== false, locked: !!t.locked, fav: !!t.fav, dir: dmap.get(t.dir) || '', exp: /^\d{4}-\d\d-\d\d$/.test(t.exp) ? t.exp : '', cal: /^\d{4}-\d\d-\d\d$/.test(t.cal) ? t.cal : '' };
         const items = (Array.isArray(x.items) ? x.items : []).map(cleanItem).filter(Boolean);
         let def = null; const xd = x.def, bb = xd && z.get(xd.base); if (bb && Array.isArray(xd.els)) { def = { base: bb, els: xd.els.filter(i => i && i.type === 'fx').map(cleanItem).filter(Boolean), eimgs: {}, blank: !!xd.blank }; Object.keys(xd.imgs || {}).forEach(i => { const by = z.get(xd.imgs[i].file); if (by) def.eimgs[i] = { type: xd.imgs[i].type === 'image/jpeg' ? 'image/jpeg' : 'image/png', bytes: by }; }); def.els = def.els.filter(i => i.k !== 'logo' || def.eimgs[i.src]); }
         await DB.tx(['files', 'data'], 'readwrite', q => { q.objectStore('files').put(meta); q.objectStore('data').put({ id: meta.id, bytes: b, items, values: x.values && typeof x.values === 'object' ? x.values : {}, imgs, font: fontId(x.font), ...packDef(def) }); }); files.push(meta); a++; }
-      for (const x of m.sigs || []) { const b = z.get(x.file); if (!b || sigs.some(q => q.id === x.id)) continue; const g = { id: String(x.id).replace(/[^\w-]/g, ''), name: String(x.name || 'توقيع').slice(0, 60), w: +x.w || 100, h: +x.h || 50, bytes: b, created: +x.created || Date.now() }; await DB.put('sigs', g); sigs.push(g); s++; } if (m.me && typeof m.me === 'object' && !meCount()) { const o = {}; ME.forEach(k => { if (typeof m.me[k[0]] === 'string') o[k[0]] = m.me[k[0]].slice(0, 300); }); LS.set('me', o); } return { a, s, k }; });
-    drawHome(); drawFiles(); drawSigs(); drawSettings(); tell('اكتملت الاستعادة', `أُضيف: ${r.a ? nFiles(r.a) : 'لا ملفات جديدة'}${r.s ? '، والتواقيع (' + r.s + ')' : ''}.${r.k ? ' والموجود من قبل بقي كما هو (' + r.k + ').' : ''}`);
+      for (const x of Array.isArray(m.logos) ? m.logos.slice(0, 200) : []) { const b = x && z.get(x.file), ty = t => t === 'image/jpeg' ? t : 'image/png'; if (!b || logos.some(q => q.id === x.id)) continue; const id = String(x.id).replace(/[^\w-]/g, ''), sb = x.src && z.get(x.src.file); if (!id || logos.some(q => q.id === id)) continue; const g = { id, name: freeLogo(String(x.name || '')), w: +x.w || 100, h: +x.h || 50, type: ty(x.type), bytes: b, kind: /^(pdf|svg)$/.test(x.kind) ? x.kind : 'img', created: +x.created || Date.now(), o: LGO(x.o) }, L = [...logos, g]; await DB.tx(['data'], 'readwrite', q => { const t = q.objectStore('data'); if (sb) t.put({ id: 'logo-src-' + id, type: ty(x.src.type), bytes: sb }); t.put({ id: 'logos', L }); }); logos = L; lg++; }
+      for (const x of m.sigs || []) { const b = z.get(x.file); if (!b || sigs.some(q => q.id === x.id)) continue; const g = { id: String(x.id).replace(/[^\w-]/g, ''), name: String(x.name || 'توقيع').slice(0, 60), w: +x.w || 100, h: +x.h || 50, bytes: b, created: +x.created || Date.now() }; await DB.put('sigs', g); sigs.push(g); s++; } if (m.me && typeof m.me === 'object' && !meCount()) { const o = {}; ME.forEach(k => { if (typeof m.me[k[0]] === 'string') o[k[0]] = m.me[k[0]].slice(0, 300); }); LS.set('me', o); } return { a, s, k, lg }; });
+    drawHome(); drawFiles(); drawSigs(); drawLogos(); drawSettings(); tell('اكتملت الاستعادة', `أُضيف: ${r.a ? nFiles(r.a) : 'لا ملفات جديدة'}${r.lg ? '، والشعارات (' + r.lg + ')' : ''}${r.s ? '، والتواقيع (' + r.s + ')' : ''}.${r.k ? ' والموجود من قبل بقي كما هو (' + r.k + ').' : ''}`);
   } catch (e) { console.warn('restore', e); tell('تعذّرت الاستعادة', /quota/i.test(String(e && e.name)) ? dbErr(e) : 'الملف ليس نسخة احتياطية من PDF+، أو أنه غير مكتمل.'); }
 }
 
@@ -2306,7 +2464,7 @@ const GUIDE = [
     ['اضغط <b>إنشاء PDF</b>، فتظهر المعاينة قبل الحفظ.', 'حفظ ملف'],
     ['<b>بطاقة من الوجهين</b>: صوّر الوجهين، فيظهران في صفحة <bdi>A4</bdi> واحدة، بالحجم الحقيقي أو مكبّرة.', 'هوية مدنية رخصة نسخة وجه']]],
   ['التوقيع', [
-    ['من تبويب <b>التواقيع</b> اضغط <b>إضافة توقيع</b>، واختر <b>من صورة</b> أو <b>رسم بالإصبع</b>.', 'امضاء توقيع إمضاء إنشاء جديد'],
+    ['من تبويب <b>مكتبتي</b>، قسم <b>التواقيع</b>، اضغط <b>إضافة توقيع</b>، واختر <b>من صورة</b> أو <b>رسم بالإصبع</b>.', 'امضاء توقيع إمضاء إنشاء جديد'],
     ['للتوقيع من صورة: وقّع على ورقة بيضاء وصوّرها بإضاءة جيدة، ثم اجعل الإطار حول التوقيع: اسحب من الزاوية أو الضلع، ومن وسط الإطار لتحريكه كله. التطبيق يزيل الخلفية والظل.', 'امضاء توقيع كاميرا خلفية شفاف قص'],
     ['اضبط <b>السماكة</b> و<b>التنظيف</b> و<b>النعومة</b> واللون، والنتيجة تظهر أمامك مباشرة. ارفع التنظيف إذا بقيت نقط، وأنزله إذا اختفى جزء من التوقيع.', 'امضاء توقيع نقاط شوائب عريض رفيع وضوح'],
     ['للتوقيع بالإصبع: ارسم توقيعك، ثم اختر <b>التحسين</b> (بدون، أو متوسط، أو قوي). يزيل رجفة اليد وينعّم الخطوط، ويمكنك تغييره بعد الرسم ومقارنة النتيجة.', 'امضاء توقيع رسم رجفة تنعيم خط سماكة'],
@@ -2314,6 +2472,12 @@ const GUIDE = [
     ['لوضع التوقيع: افتح الملف واضغط <b>توقيع</b> واختره، ثم اسحبه إلى مكانه. إذا كان عندك أكثر من توقيع محفوظ فتظهر كلها في صف فوق الشريط الأحمر، وكل ضغطة على توقيع تضيفه إلى الصفحة. ومربع <b>+</b> في آخر الصف لرسم توقيع جديد، فيُحفظ ويُضاف إلى الصفحة مباشرة. وإذا كان عندك توقيع واحد فاضغط <b>إضافة مرة أخرى</b> في الشريط الأحمر. اضغط <b>تم</b> عند الانتهاء.', 'امضاء توقيع إدراج نقل نسخ تبديل اختيار توقيع ثاني آخر تغيير'],
     ['للتوقيع المختصر على كل الصفحات: ضع التوقيع في مكانه، ثم اضغط <b>كل الصفحات</b>، واختر: <b>كل الصفحات</b>، أو <b>بدون الغلاف</b>، أو <b>صفحات محددة</b> تكتب أرقامها. يظهر في المكان نفسه في كل صفحة اخترتها، ولا يبقى في غيرها. زر <b>تراجع</b> يلغي ذلك. ويعمل مع الصورة أيضاً.', 'امضاء توقيع حروف مختصر كل الصفحات تكرار عقد غلاف أول صفحة محددة'],
     ['هذا توقيع مرسوم، وليس توقيعاً رقمياً معتمداً بشهادة. وتعديل ملف موقّع رقمياً يلغي توقيعه الرقمي.', 'امضاء توقيع هويتي رقمي الكتروني شهادة معتمد']]],
+  ['الشعارات', [
+    ['من تبويب <b>مكتبتي</b> اختر <b>الشعارات</b>، ثم <b>إضافة شعار</b>. اختر صورة، أو ملف <bdi>PDF</bdi> (الصفحة الأولى)، أو ملف <bdi>SVG</bdi>. يُحفظ الشعار مرة واحدة وتستخدمه في كل مكان.', 'شعار لوجو لوقو logo إضافة حفظ مكتبة صورة'],
+    ['<b>إزالة الخلفية</b> تزيل اللون الذي حول الشعار وتبقي ألوانه الداخلية. إذا بقي جزء من الخلفية فارفع <b>القوة</b>، وإذا اختفى جزء من الشعار فأنزلها. و<b>إزالة الفراغات الداخلية</b> تزيل ما بداخل الحروف والدوائر أيضاً.', 'شعار لوجو لوقو شفاف خلفية بيضاء قوة تفريغ'],
+    ['<b>تحسين الوضوح</b> يبيّض خلفية الصورة ويوضح الحواف، و<b>قص الأطراف</b> يحدد الشعار وحده. قارن بزري <b>قبل</b> و<b>بعد</b>، و<b>تراجع</b> في الأسفل يلغي آخر تغيير. ثم اضغط <b>حفظ</b>.', 'شعار لوجو لوقو جودة تحسين قص مقارنة رجوع'],
+    ['لوضع الشعار: داخل الملف اضغط <b>صورة</b>، أو <b>المزيد</b> ثم <b>شعار</b>. وفي <b>شهادات</b> اضغط <b>إضافة شعار</b>، ويبقى الشعار للمرة القادمة. وفي <b>إنشاء نموذج</b> اضغط <b>إضافة</b> ثم <b>شعار</b>.', 'شعار لوجو لوقو إدراج شهادة نموذج ملف'],
+    ['اضغط الشعار في <b>مكتبتي</b> لضبطه من جديد، أو تغيير اسمه، أو حذفه. الملفات التي وضعته فيها لا تتغير. والشعارات تدخل في النسخة الاحتياطية.', 'شعار لوجو لوقو تعديل مسح إزالة باك اب']]],
   ['ترتيب الصفحات', [
     ['افتح الملف واضغط <b>الصفحات</b>. ثبّت إصبعك على علامة الخطوط الثلاثة لحظة، ثم اسحب. الصفحات مرتبة من اليسار إلى اليمين، والصفحات الأخرى تبقى مكانها أثناء السحب. ويظهر فوقها مكانها الجديد، مثل: <b>تصير الصفحة 3</b>.', 'نقل تحريك سحب'],
     ['<b>للتبديل</b>: أفلت الصفحة فوق صفحة أخرى، فتأخذ كل واحدة مكان الأخرى.', 'بدل عكس مكان ترتيب'],
@@ -2330,7 +2494,7 @@ const GUIDE = [
   ['الصور', [
     ['<b>تحويل</b> ثم <b>صور إلى PDF</b>: تجمع الصور في ملف واحد، بمقاس ورقة <bdi>A4</bdi> أو بمقاس الصورة.', 'تحويل ألبوم كاميرا'],
     ['<b>تحويل</b> ثم <b>PDF إلى صور</b>: تحوّل كل صفحة إلى صورة <bdi>JPG</bdi> أو <bdi>PNG</bdi>.', 'تحويل استخراج'],
-    ['داخل الملف زر <b>صورة</b> يضع صورة فوق الصفحة، ثم تسحبها وتغيّر حجمها.', 'شعار إدراج']]],
+    ['داخل الملف زر <b>صورة</b> يضع صورة فوق الصفحة، ثم تسحبها وتغيّر حجمها. وإذا كان عندك شعارات محفوظة فتظهر معها لتختار منها، أو اضغط <b>صورة من الجهاز</b>.', 'شعار إدراج']]],
   ['الإرسال', [
     ['اضغط <b>إرسال</b> داخل الملف (وفي الكمبيوتر <b>تنزيل</b>)، وغيّر الاسم إذا أردت. ومن نافذة الجهاز يمكنك حفظ الملف في «الملفات».', 'مشاركة واتساب بريد ايميل تنزيل'],
     ['نتيجة الإرسال تظهر في نافذة الجهاز نفسها، مثل <bdi>AirDrop</bdi>. وإذا لم يصل الملف فاضغط <b>إرسال</b> من جديد. وفي الأجهزة التي تنزّل الملف تظهر رسالة <b>نزل الملف في جهازك</b>.', 'فشل لم يصل ايردروب إير دروب airdrop إعادة ارسال ثاني مرة أخرى وصل'],
@@ -2451,7 +2615,7 @@ const GUIDE = [
   ['الإعدادات والبيانات', [
     ['<b>المظهر</b>: تلقائي مع الجهاز، أو فاتح، أو داكن.', 'ليلي أسود وضع'],
     ['<b>حجم الخط</b>: عادي، أو كبير، أو كبير جداً، لنصوص التطبيق فقط.', 'تكبير نظر'],
-    ['<b>النسخة الاحتياطية</b> تحفظ ملفاتك في ملف واحد. التواقيع و«بياناتي» لا تدخل فيها إلا إذا اخترت ذلك.', 'باك أب تصدير نقل جهاز'],
+    ['<b>النسخة الاحتياطية</b> تحفظ ملفاتك وشعاراتك في ملف واحد. التواقيع و«بياناتي» لا تدخل فيها إلا إذا اخترت ذلك.', 'باك أب تصدير نقل جهاز'],
     ['<b>استعادة نسخة</b> تضيف ما في النسخة إلى ما في جهازك، ولا تحذف شيئاً.', 'استرجاع استيراد'],
     ['عند صدور إصدار جديد يظهر في أعلى الشاشة شريط فيه رقمه، واضغط <b>تحديث</b>.', 'تحديث إصدار'],
     ['إذا لم يعمل التطبيق كالمعتاد، جرّب <b>إصلاح التطبيق</b> وأنت متصل بالإنترنت. ملفاتك لا تتأثر.', 'مشكلة عطل خطأ بطيء']]]
@@ -2809,9 +2973,9 @@ function wmSheet() {
 }
 
 /* ---- «المزيد» داخل الملف ---- */
-const MORE = [['me', 'user', 'تعبئة بياناتي', 'الاسم والهاتف وغيرها في خانات النموذج', () => fillMe(), () => V.form], ['redact', 'hide', 'حجب نهائي', 'حذف معلومات من الملف قبل إرساله', () => setTool('redact')], ['wm', 'drop', 'علامة مائية', 'مثل: نسخة لغرض كذا فقط', () => wmSheet()], ['bulk', 'users', 'تعبئة لعدة أشخاص', 'من جدول أو ملف <bdi>Excel</bdi>', () => openBulk(), () => V.form], ['design', 'fnew', 'تعديل النموذج', 'تغيير الخانات وإضافتها وترتيبها', () => designThis(), () => V.def], ['mkform', 'fnew', 'إضافة خانات', 'نسخة من الملف فيها خانات للتعبئة', () => formFromView(), () => !V.def], ['qr', 'qr', 'رمز <bdi>QR</bdi>', 'رابط أو رقم يُقرأ بالكاميرا', () => addQr()]];
+const MORE = [['me', 'user', 'تعبئة بياناتي', 'الاسم والهاتف وغيرها في خانات النموذج', () => fillMe(), () => V.form], ['redact', 'hide', 'حجب نهائي', 'حذف معلومات من الملف قبل إرساله', () => setTool('redact')], ['wm', 'drop', 'علامة مائية', 'مثل: نسخة لغرض كذا فقط', () => wmSheet()], ['bulk', 'users', 'تعبئة لعدة أشخاص', 'من جدول أو ملف <bdi>Excel</bdi>', () => openBulk(), () => V.form], ['design', 'fnew', 'تعديل النموذج', 'تغيير الخانات وإضافتها وترتيبها', () => designThis(), () => V.def], ['mkform', 'fnew', 'إضافة خانات', 'نسخة من الملف فيها خانات للتعبئة', () => formFromView(), () => !V.def], ['qr', 'qr', 'رمز <bdi>QR</bdi>', 'رابط أو رقم يُقرأ بالكاميرا', () => addQr()], ['logo', 'image', 'شعار', 'من الشعارات المحفوظة في <bdi>مكتبتي</bdi>', () => pickLogo(placeLogo)]];
 /* كلمات أخرى تعرف بها الأداة في البحث */
-const MORE_K = { find: 'دور ايجاد', cmp: 'قارن فرق اختلاف تغيير عقد', exp: 'صلاحية تذكير موعد عقد تأمين إقامة رخصة جواز', show: 'بروجكتر داتاشو شاشة سلايد شرح محاضرة', text: 'نسخ سكان مصورة صورة قراءة ocr', word: 'وورد docx تعديل', trans: 'ترجم انجليزي عربي translate لغة', sum: 'تلخيص اختصار خلاصة مختصر', hl: 'هايلايت فسفوري خط تحت لون تحديد تسطير شطب', note: 'كومنت علامة', pen: 'رسم خط شخبطة يد ممحاة', fix: 'تعديل نص غلط خطأ إملائي استبدال', mv: 'نقل سحب ازاحة زحزحة محاذاة ترتيب مسافة مسافات متساوية توزيع عدة عناصر تثبيت ميلان ميل مائل استقامة سطر مربع مربعات سمارت قايد smart guide move', grade: 'مدرس معلم طالب اختبار واجب علامة ختم درجة', qr: 'كيو ار باركود كود واتساب', me: 'اسمي معلوماتي تلقائي', design: 'تصميم تحرير حقول', mkform: 'إنشاء نموذج حقول استمارة', bulk: 'جماعي مجموعة دفعة اكسل excel أسماء', pn: 'ترقيم رقم صفحة عد', hand: 'سلايد توزيع ورقة', copies: 'طالب معلم اجابات حل', redact: 'إخفاء تغطية طمس سرية خصوصية', wm: 'ختم حماية بطاقة', pw: 'حماية تشفير باسورد password سري رمز', small: 'ضغط تقليل خفيف ميغا ايميل', unlock: 'محمي مقفل باسورد فتح' };
+const MORE_K = { find: 'دور ايجاد', cmp: 'قارن فرق اختلاف تغيير عقد', exp: 'صلاحية تذكير موعد عقد تأمين إقامة رخصة جواز', show: 'بروجكتر داتاشو شاشة سلايد شرح محاضرة', text: 'نسخ سكان مصورة صورة قراءة ocr', word: 'وورد docx تعديل', trans: 'ترجم انجليزي عربي translate لغة', sum: 'تلخيص اختصار خلاصة مختصر', hl: 'هايلايت فسفوري خط تحت لون تحديد تسطير شطب', note: 'كومنت علامة', pen: 'رسم خط شخبطة يد ممحاة', fix: 'تعديل نص غلط خطأ إملائي استبدال', mv: 'نقل سحب ازاحة زحزحة محاذاة ترتيب مسافة مسافات متساوية توزيع عدة عناصر تثبيت ميلان ميل مائل استقامة سطر مربع مربعات سمارت قايد smart guide move', grade: 'مدرس معلم طالب اختبار واجب علامة ختم درجة', qr: 'كيو ار باركود كود واتساب', logo: 'لوقو لوجو logo ختم علامة جهة مدرسة شركة صورة', me: 'اسمي معلوماتي تلقائي', design: 'تصميم تحرير حقول', mkform: 'إنشاء نموذج حقول استمارة', bulk: 'جماعي مجموعة دفعة اكسل excel أسماء', pn: 'ترقيم رقم صفحة عد', hand: 'سلايد توزيع ورقة', copies: 'طالب معلم اجابات حل', redact: 'إخفاء تغطية طمس سرية خصوصية', wm: 'ختم حماية بطاقة', pw: 'حماية تشفير باسورد password سري رمز', small: 'ضغط تقليل خفيف ميغا ايميل', unlock: 'محمي مقفل باسورد فتح' };
 const moreUsed = () => { const L = LS.get('moreUsed', []); return Array.isArray(L) ? L : []; };
 function runMore(k) { const m = MORE.find(x => x[0] === k); if (!V || !m) return; LS.set('moreUsed', [k, ...moreUsed().filter(x => x !== k)].slice(0, 8)); setTool(null); m[4](); }
 /* البنود التي فيها كل الكلمات، وإلا الأقرب. والمرادفات العامة لا تظهر إلا إذا لم توجد الكلمة نفسها */
@@ -3243,7 +3407,7 @@ Object.assign(FX, {
   },
   async add(k) {
     const me = V; if (!me) return; const o = { rtl: me.rtl, cap: me.blank ? 'top' : 'none', bord: me.blank ? undefined : false, fr: 1 };
-    if (k === 'logo') { const f = await chooseFiles('pickImg'); if (!f.length || V !== me) return; try { const im = await busy('جارٍ تجهيز الصورة…', () => normImg(f[0], 1200, true)), key = 'i' + uid(), z = Math.min(150 / im.w, 70 / im.h); if (V !== me) return; me.imgs[key] = { type: im.type, bytes: im.bytes }; return this.put(this.make(k, { ...o, src: key, w: im.w * z, h: im.h * z })); } catch (e) { return tell('تعذّر فتح الصورة', 'تأكد أن الملف صورة ثم حاول مرة أخرى.'); } }
+    if (k === 'logo') return pickLogo(g => { if (V !== me) return; const key = 'i' + uid(), z = Math.min(150 / g.w, 70 / g.h); me.imgs[key] = { type: g.type, bytes: g.bytes }; this.put(this.make(k, { ...o, src: key, w: g.w * z, h: g.h * z })); });
     if (k === 'qr') return qrSheet('', v => V === me && this.put(this.make(k, { ...o, text: v, w: 80 }))); if (k === 'line') return this.put(this.make(k, o));
     if (k === 'label') Object.assign(o, { size: 12, al: 'r', color: '#000000', cap: 'top' }); if (['table', 'grid', 'radio'].includes(k)) { o.cap = 'top'; delete o.bord; } if (k === 'check') { delete o.bord; o.cap = 'top'; } this.edit(this.make(k, o), true);
   },
@@ -3645,6 +3809,7 @@ const certFor = (o, id) => { const f = o.fix.get(id); if (!f) return o; const el
 const certFixed = (o, id) => { const f = o.fix.get(id); return !!f && (o.style === 'own' ? !!(f.els.name || (o.els.date && (f.els.date || f.date !== undefined))) : f.nk !== 1 || f.date !== undefined); };
 function openCert() {
   const v = LS.get('cert', {}), o = { style: v.style || 'frame', color: v.color || '#B4201B', font: v.font || 'naskh', out: v.out || 'one', ink: v.ink || '#111114', els: ownEls(v.els), pick: 'name', bg: null, sig: null, logo: null, kind: '', fix: new Map(), ids: [], at: 0, cur: '' }, im = {}, urls = {}, H = [], lastSig = sigs.find(s => s.id === v.sig);
+  const useLogo = g => { o.logo = { w: g.w, h: g.h, id: g.id }; im.logo = { type: g.type, bytes: g.bytes }; if (urls.logo) URL.revokeObjectURL(urls.logo); urls.logo = URL.createObjectURL(new Blob([g.bytes], { type: g.type })); const b = T && T.q('[data-logo]'); if (b) b.innerHTML = ic('trash') + 'إزالة الشعار'; };
   const useSig = s => { o.sig = s ? { w: s.w, h: s.h, id: s.id } : null; if (s) { im.sig = { type: 'image/png', bytes: s.bytes }; urls.sig = sigUrl(s); } else delete im.sig; const b = T && T.q('[data-sig]'); if (b) b.innerHTML = ic('sign') + (s ? 'تغيير التوقيع' : 'إضافة توقيع'); };
   const useBg = b => { if (urls.bg) URL.revokeObjectURL(urls.bg); o.bg = { w: b.w, h: b.h }; im.bg = { type: b.type, bytes: b.bytes }; urls.bg = URL.createObjectURL(new Blob([b.bytes], { type: b.type })); };
   const D = { title: 'شهادة حضور', pre: 'تُمنح هذه الشهادة إلى', post: 'لحضوره دورة «اسم الدورة» وإتمام متطلباتها بنجاح، مع تمنياتنا بدوام التوفيق.' }, get = () => { ['org', 'title', 'pre', 'post', 'date', 'by', 'role'].forEach(k => { o[k] = $('ct_' + k).value.trim(); }); return o; };
@@ -3662,11 +3827,11 @@ function openCert() {
       if (q('[data-erm]')) { step(); delete o.els[o.pick]; o.pick = 'name'; ownUi(); return show(); } if (q('[data-sig2]')) return addSig();
       if (q('[data-eun]')) { if (H.length) o.els = JSON.parse(H.pop()); if (!o.els[o.pick]) o.pick = 'name'; ownUi(); return show(); }
       if (q('[data-sig]')) return pickSig(s => { if (TV === T) { useSig(s); show(); } });
-      if (q('[data-logo]')) { if (o.logo) { o.logo = null; delete im.logo; q('[data-logo]').innerHTML = ic('image') + 'إضافة شعار'; return show(); } const f = await chooseFiles('pickImg'); if (!f.length || TV !== T) return; try { const g = await busy('جارٍ تجهيز الصورة…', () => normImg(f[0], 900, true)); o.logo = { w: g.w, h: g.h }; im.logo = { type: g.type, bytes: g.bytes }; if (urls.logo) URL.revokeObjectURL(urls.logo); urls.logo = URL.createObjectURL(new Blob([g.bytes], { type: g.type })); T.q('[data-logo]').innerHTML = ic('trash') + 'إزالة الشعار'; show(); } catch (x) { tell('تعذّر فتح الصورة', 'تأكد أن الملف صورة ثم حاول مرة أخرى.'); } }
+      if (q('[data-logo]')) { if (o.logo) { o.logo = null; delete im.logo; q('[data-logo]').innerHTML = ic('image') + 'إضافة شعار'; return show(); } return pickLogo(g => { if (TV === T) { useLogo(g); show(); } }); }
     },
     onClose() { ['logo', 'bg'].forEach(k => { if (urls[k]) URL.revokeObjectURL(urls[k]); }); },
     async go() { get(); const L = namesOf(); if (!L.length) return tErr('اكتب اسماً واحداً على الأقل.', 'nmL'); if (o.style === 'own' && !o.bg) { tErr('اختر التصميم أولاً.'); $('ctO').scrollIntoView({ block: 'center' }); return; } if (!o.title) return tErr(o.style === 'own' ? 'اكتب اسم الملف.' : 'اكتب عنوان الشهادة.', 'ct_title'); keep(); if (document.activeElement) document.activeElement.blur(); await loadFont(o.font); if (TV === T) certPreview(T, o, L, im, urls); } });
-  if (!T) return; const keep = () => { get(); LS.set('names', $('nmL').value); LS.set('cert', { title: o.title, org: o.org, pre: o.pre, post: o.post, by: o.by, role: o.role, style: o.style, color: o.color, font: o.font, out: o.out, ink: o.ink, els: o.els, sig: o.sig ? o.sig.id : '' }); }; useSig(lastSig); let t = 0;
+  if (!T) return; const keep = () => { get(); LS.set('names', $('nmL').value); LS.set('cert', { title: o.title, org: o.org, pre: o.pre, post: o.post, by: o.by, role: o.role, style: o.style, color: o.color, font: o.font, out: o.out, ink: o.ink, els: o.els, sig: o.sig ? o.sig.id : '', logo: o.logo ? o.logo.id : '' }); }; useSig(lastSig); const lastLogo = logos.find(g => g.id === v.logo); if (lastLogo) useLogo(lastLogo); let t = 0;
   function show() { cancelAnimationFrame(t); t = requestAnimationFrame(async () => { await loadFont(o.font); if (TV !== T) return; get(); const L = namesCount(); $('tvOk').textContent = L.length ? 'معاينة الشهادات: ' + L.length : 'معاينة الشهادات'; const i = certSync(o, L); $('ctF').classList.toggle('hide', !L.length || !certFixed(o, o.ids[i])); paint(L[i]); }); }
   let halt = null, nm = ''; const P = $('ctP'), Z = zoomBox(P, { two: () => halt && halt(), after: () => paint(nm) });
   function paint(name) { nm = name; const own = o.style === 'own' && !!o.bg, no = o.style === 'own' && !o.bg; P.classList.toggle('naskh', o.font === 'naskh'); P.classList.toggle('own', own); P.classList.toggle('hide', no); if (no) return; if (!own && Z.z > 1) { Z.z = 1; Z.x = Z.y = 0; } certPaint(Z, o, name || 'اسم المتدرب', urls); }
@@ -4633,7 +4798,7 @@ function askRange(T, name, word) { return new Promise(res => { let out = null; c
 
 /* ===== قائمة «المزيد»: مجموعات ===== */
 MORE.push(['find', 'search', 'بحث في الملف', 'عن كلمة أو رقم داخل الصفحات', () => openFind(), null, 1], ['show', 'show', 'وضع العرض', 'ملء الشاشة، مع مؤشر وقلم', () => openShow(), null, 1], ['hl', 'mark', 'تظليل النص', 'تظليل، أو تسطير، أو شطب', () => setTool('hl')], ['note', 'note', 'ملاحظة', 'تعليق في مكان من الصفحة', () => setTool('note')], ['pen', 'pen', 'قلم', 'كتابة ورسم بالإصبع أو بالقلم', () => { INK.mode = 'pen'; setTool('pen'); }], ['fix', 'fix2', 'تصحيح كلمة', 'تغيير كلمة أو سطر من نص الملف', () => { setTool('fix'); FIX.warm(); }], ['mv', 'move', 'تحريك كلمة', 'ترتيب المسافات في السطر دون تغيير الحجم', () => { setTool('mv'); MV.warm(); }], ['grade', 'grade', 'تصحيح ورقة', 'صح وخطأ ودرجات وأختام، والمجموع', () => { INK.mode = 'check'; setTool('grade'); }]);
-const MORE_G = [['القراءة', ['unlock', 'find', 'cmp', 'exp', 'show']], ['النص والتحويل', ['text', 'word', 'trans', 'sum']], ['الكتابة والعلامات', ['hl', 'note', 'pen', 'fix', 'mv', 'grade', 'qr']], ['النماذج', ['me', 'design', 'mkform', 'bulk']], ['الصفحات', ['pn', 'hand', 'copies']], ['قبل الإرسال', ['redact', 'wm', 'pw', 'small']]];
+const MORE_G = [['القراءة', ['unlock', 'find', 'cmp', 'exp', 'show']], ['النص والتحويل', ['text', 'word', 'trans', 'sum']], ['الكتابة والعلامات', ['hl', 'note', 'pen', 'fix', 'mv', 'grade', 'qr', 'logo']], ['النماذج', ['me', 'design', 'mkform', 'bulk']], ['الصفحات', ['pn', 'hand', 'copies']], ['قبل الإرسال', ['redact', 'wm', 'pw', 'small']]];
 
 /* ===== فك حماية ملف: بكلمة سر صاحبه، في نسخة جديدة ===== */
 async function unlockFile(id, pw) {
@@ -5499,7 +5664,7 @@ MORE.push(['word', 'word', 'تحويل إلى <bdi>Word</bdi>', 'ملف تعدّ
 
 /* ===== التشغيل ===== */
 applyLook(); showTab('home'); try { localStorage.removeItem('pdfplus.findQ'); } catch (e) {}
-(async () => { try { [files, sigs] = await Promise.all([DB.all('files'), DB.all('sigs')]); /* نسخة «تعديل» مؤقتة لم تُحفظ قبل إغلاق التطبيق */ for (const f of files.filter(f => f.tmp)) { files = files.filter(x => x !== f); DB.del(['files', 'data', 'drafts'], f.id).catch(() => {}); } } catch (e) { console.warn('db', e); $('recent').innerHTML = '<div class="grp"><div class="empty"><b>التخزين غير متاح</b>افتح التطبيق في نافذة عادية، لا في وضع التصفح الخاص.</div></div>'; drawSigs(); drawFiles(); return; } drawHome(); drawFiles(); drawSigs(); takeShared(); })();
+(async () => { try { const lgR = DB.get('data', 'logos').catch(() => null); [files, sigs] = await Promise.all([DB.all('files'), DB.all('sigs')]); const lg0 = await lgR; logos = lg0 && Array.isArray(lg0.L) ? lg0.L : []; /* نسخة «تعديل» مؤقتة لم تُحفظ قبل إغلاق التطبيق */ for (const f of files.filter(f => f.tmp)) { files = files.filter(x => x !== f); DB.del(['files', 'data', 'drafts'], f.id).catch(() => {}); } } catch (e) { console.warn('db', e); $('recent').innerHTML = '<div class="grp"><div class="empty"><b>التخزين غير متاح</b>افتح التطبيق في نافذة عادية، لا في وضع التصفح الخاص.</div></div>'; drawSigs(); drawLogos(); drawFiles(); return; } drawHome(); drawFiles(); drawSigs(); drawLogos(); takeShared(); })();
 /* تحميل الأدوات مبكراً بعد الفتح، حتى تفتح الملفات بسرعة */
 setTimeout(() => { loadFont(); loadPdfjs().catch(() => {}); }, 1200);
 if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
