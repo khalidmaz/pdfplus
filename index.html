@@ -111,7 +111,7 @@ h1,h2,h3,p{margin:0}.hide{display:none!important}
 .savebtn:active:not(:disabled){transform:scale(.95);background:#F6DEDD}
 .savebtn:disabled{opacity:.55}
 .full{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column}.full.on{display:flex}
-#v-guide{z-index:34}#pagesV,#mergeV{z-index:36}#sigV{z-index:62}#logoV{z-index:58}#scanV{z-index:36}
+#v-guide{z-index:34}#pagesV,#mergeV{z-index:36}#sigV{z-index:62}#logoV{z-index:58}#certV{z-index:38}#scanV{z-index:36}
 .scr{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .scr .body{padding-bottom:24px}
 .vhd{padding-inline:calc(16px + var(--sar)) calc(16px + var(--sal))}
@@ -166,6 +166,20 @@ h1,h2,h3,p{margin:0}.hide{display:none!important}
 .sheet{position:fixed;inset:0;z-index:60;background:rgba(10,10,12,.5);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .18s}
 .sheet.on{opacity:1}
 .lock{min-height:100vh;min-height:100lvh}.lock body{position:fixed;left:0;right:0;width:100%}.lock #app .hd:not(.hd-home){position:relative;top:var(--ly)}
+.sheet.top{align-items:flex-start;padding-top:calc(var(--sat) + 8px)}.sheet.top .pn{border-radius:20px;margin-inline:10px}.sheet.top.kb .pn{border-bottom:0;margin-bottom:0}
+/* اللي فوق والزر اللي تحت ثابتين في صفحات القوائم، ويتحرك الوسط */
+.pin{position:sticky;top:calc(var(--sat) + 60px);z-index:4;background:var(--bg);padding:12px 0 8px;box-shadow:0 0 0 16px var(--bg);clip-path:inset(0 -16px)}.pin .srch{margin:0}.pin #sSeg{margin-top:0}.lock #app .pin{position:relative;top:var(--ly)}
+.pinb{position:fixed;inset-inline:0;bottom:var(--tbh,calc(63px + var(--sab)));z-index:4;background:var(--bg);padding:8px calc(16px + var(--sar)) 8px calc(16px + var(--sal))}.pinb .btn{display:flex;width:100%;max-width:728px;margin:0 auto}.pinned{padding-bottom:74px}
+.typing #app .pin{position:static}.typing .pinb{position:static;padding:8px 0}.typing .pinned{padding-bottom:0}
+@media (max-height:480px){#app .pin{position:static}.pinb{position:static;padding:8px 0}.pinned{padding-bottom:0}}
+/* لون الشعار */
+.lgk.lgd,.lgc .im.lgd{background:repeating-conic-gradient(#34343C 0 25%,#45454E 0 50%) 0 0/16px 16px!important}
+.lgC{display:flex;justify-content:center;gap:14px;margin-top:12px}.lgC button{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:56px;min-height:66px;font-size:.875rem;font-weight:600}.lgC i{width:44px;height:44px;border-radius:50%;border:1px solid var(--thumb)}.lgC button.on i{outline:3px solid var(--org);outline-offset:2px}.lgC button:active i{transform:scale(.92)}.lgC button:disabled{opacity:.4}
+.whl{display:block;width:min(220px,56vw,34dvh);aspect-ratio:1;margin:0 auto;touch-action:none;border-radius:50%}.hx{display:flex;align-items:center;gap:10px}.hx i{width:44px;height:44px;border-radius:12px;border:1px solid var(--thumb);flex:none}.hx input{direction:ltr;text-align:left}
+/* ترتيب عناصر الشهادة */
+.arrP{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;margin-top:8px}.arrP .zw{touch-action:none}.arrP .zw svg{display:block;margin:0 auto;max-width:none;max-height:none;touch-action:none}.arrP .zr{margin-top:8px}.arrP svg .page{fill:#fff}
+.arrB{flex:none;background:var(--card);border-top:1px solid var(--line);padding:8px calc(12px + var(--sar)) calc(10px + var(--sab)) calc(12px + var(--sal))}.arrB>*{max-width:560px;margin-inline:auto}.arrB b{display:block;text-align:center;font-size:1.0625rem;line-height:1.5}.arrB .row3{display:flex;gap:8px;margin-top:6px}.arrB .row3 .btn{flex:1;min-width:0;min-height:46px;padding:4px 6px;font-size:.9375rem}.arrB .btn:disabled{opacity:.45}.arrH{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+@media (max-height:480px){#certV.full.on{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto minmax(0,1fr)}#certV .hd{grid-column:1/-1}#certV .arrB{overflow-y:auto;border-top:0;border-inline-start:1px solid var(--line)}#arrN{display:none}}
 /* لوحة المفاتيح ظاهرة: أزرار أقل ارتفاعاً، ولون النافذة يمتد خلف زوايا لوحة المفاتيح المدورة */
 .sheet.kb{box-shadow:0 480px 0 0 rgba(10,10,12,.5)}.sheet.kb:not(.dlg) .pn{border-bottom:480px solid var(--bg);margin-bottom:-480px}.sheet.kb .sh{padding-top:4px;padding-bottom:0}.sheet.kb .sf{padding:6px 20px 8px;gap:6px}.sheet.kb .sf .btn{min-height:44px;padding-block:4px}.sheet.kb:not(.dlg) .sf [data-x]{display:none}
 .sheet .pn{width:100%;max-width:600px;max-height:calc(100dvh - var(--sat) - 24px);background:var(--bg);border-radius:20px 20px 0 0;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .22s ease;outline:none}
@@ -398,11 +412,11 @@ select.inp{font:inherit;font-size:max(1.0625rem,16px);color:var(--tx);height:50p
   </section>
   <section class="view" id="v-files">
     <header class="hd"><div class="in hrow"><h1 class="t">ملفاتي</h1><button class="ib" id="fAdd" aria-label="فتح ملف من الجهاز"><svg class="i"><use href="#i-plus"/></svg></button></div></header>
-    <div class="in body"><div class="srch"><svg class="i"><use href="#i-search"/></svg><input id="fQ" type="text" inputmode="search" enterkeyhint="search" placeholder="ابحث في ملفاتك" aria-label="ابحث في ملفاتك" autocomplete="off"><button class="ib sx hide" id="fQx" aria-label="مسح البحث"><svg class="i"><use href="#i-x"/></svg></button></div><div class="chs1 dirs" id="fDirs"></div><div class="chs1 dirs" id="fDirM"></div><div id="fList"></div></div>
+    <div class="in body"><div class="pin"><div class="srch"><svg class="i"><use href="#i-search"/></svg><input id="fQ" type="text" inputmode="search" enterkeyhint="search" placeholder="ابحث في ملفاتك" aria-label="ابحث في ملفاتك" autocomplete="off"><button class="ib sx hide" id="fQx" aria-label="مسح البحث"><svg class="i"><use href="#i-x"/></svg></button></div></div><div class="chs1 dirs" id="fDirs"></div><div class="chs1 dirs" id="fDirM"></div><div id="fList"></div></div>
   </section>
   <section class="view" id="v-sigs">
     <header class="hd"><div class="in hrow"><h1 class="t">التواقيع والشعارات</h1><button class="ib" id="sAdd" aria-label="إضافة توقيع"><svg class="i"><use href="#i-plus"/></svg></button></div></header>
-    <div class="in body"><div class="seg" id="sSeg" role="group" aria-label="التواقيع والشعارات"><button data-v="sigs" class="on">التواقيع</button><button data-v="logos">الشعارات</button></div><div id="sList"></div><div id="lgList" class="hide"></div></div>
+    <div class="in body"><div class="pin"><div class="seg" id="sSeg" role="group" aria-label="التواقيع والشعارات"><button data-v="sigs" class="on">التواقيع</button><button data-v="logos">الشعارات</button></div></div><div id="sList"></div><div id="lgList" class="hide"></div></div>
   </section>
   <section class="view" id="v-settings">
     <header class="hd"><div class="in hrow"><h1 class="t">الإعدادات</h1></div></header>
@@ -452,6 +466,12 @@ select.inp{font:inherit;font-size:max(1.0625rem,16px);color:var(--tx);height:50p
   <header class="hd"><div class="hrow vhd"><button class="ib" data-back aria-label="رجوع"><svg class="i"><use href="#i-back"/></svg></button><h1 class="t" id="lgT"></h1><button class="savebtn" id="lgOk">حفظ</button></div></header>
   <div class="scr" id="lgS"><div class="in body" id="lgB"></div></div>
   <div class="ubar hide" id="lgU" role="group" aria-label="التراجع والإعادة"></div>
+</div>
+
+<div class="full" id="certV" role="dialog" aria-modal="true" aria-label="ترتيب العناصر">
+  <header class="hd"><div class="hrow vhd"><button class="ib" data-back aria-label="رجوع"><svg class="i"><use href="#i-back"/></svg></button><h1 class="t">ترتيب العناصر</h1><button class="savebtn" data-back>تم</button></div></header>
+  <div class="scr"><div class="in body"><p class="note" id="arrN">اضغط العنصر ثم اسحبه. كبّره من الدائرة البرتقالية، وكبّر الصفحة بإصبعين للدقة.</p><div class="cpv arrP" id="arrP" style="position:static"></div></div></div>
+  <div class="arrB" id="arrB"></div>
 </div>
 
 <div class="full" id="scanV" role="dialog" aria-modal="true" aria-label="مسح ورقة">
@@ -1205,9 +1225,9 @@ const Core = (() => {
 })();
 
 'use strict';
-const APP_VERSION = '1.10';
+const APP_VERSION = '1.10.1';
 /* نفس رقم الكاش في sw.js */
-const APP_BUILD = 34;
+const APP_BUILD = 35;
 /* true من الإصدارات السابقة تساوي 0.03 من حجم الخط */
 function boldW(b) { return b === true ? .03 : +b || 0; }
 const APP_URL = 'https://khalidmaz.github.io/pdfplus/';
@@ -1302,7 +1322,7 @@ function lockPage() {
 }
 function openSheet(o) {
   hideToast();
-  const el = document.createElement('div'); el.className = 'sheet' + (o.dlg ? ' dlg' : ''); el.setAttribute('role', o.dlg ? 'alertdialog' : 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', o.title || '');
+  const el = document.createElement('div'); el.className = 'sheet' + (o.dlg ? ' dlg' : '') + (o.top ? ' top' : ''); el.setAttribute('role', o.dlg ? 'alertdialog' : 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', o.title || '');
   el.innerHTML = `<div class="pn" tabindex="-1"><div class="sh"><h2>${esc(o.title || '')}</h2>${o.dlg ? '' : `<button class="ib" data-x aria-label="إغلاق">${ic('x')}</button>`}</div><div class="sb">${o.html || ''}</div><div class="sf">${o.foot || ''}${o.dlg || o.own ? '' : '<button class="btn ghost" data-x>إغلاق</button>'}</div></div>`;
   $('sheets').appendChild(el); const prev = document.activeElement;
   const l = Nav.push({ el, close() { if (l.fast) el.classList.add('now'); el.classList.remove('on'); lockPage(); setTimeout(() => el.remove(), l.fast ? 0 : 230); try { if (prev && prev.isConnected && !TOUCH) prev.focus({ preventScroll: true }); } catch (e) {} o.onClose && o.onClose(); } });
@@ -1352,8 +1372,9 @@ function ask(title, msg, buttons) {
     l.el.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { val = buttons[+b.dataset.i][1]; Nav.close(l); } }); });
 }
 const tell = (t, m) => ask(t, m, [['حسناً', true]]);
+const LOGO_NAME = { top: true, name: 'logo-search' };
 function askText(title, label, val, ok, o) {
-  return new Promise(res => { let out = null; o = o || {}; const l = openSheet({ title, html: `<label class="lab" for="atx">${esc(label)}</label>${o.rows ? `<textarea class="inp" id="atx" rows="${o.rows}" dir="auto" autocomplete="off" enterkeyhint="done" style="resize:none">${esc(val || '')}</textarea>` : `<input class="inp" id="atx" type="${o.type || 'text'}" ${o.mode ? `inputmode="${o.mode}"` : ''} autocomplete="off" enterkeyhint="done" value="${esc(val || '')}">`}<p class="err hide"></p>`, foot: `<button class="btn" data-ok>${esc(ok)}</button>`, onClose: () => res(out) });
+  return new Promise(res => { let out = null; o = o || {}; const l = openSheet({ top: o.top, title, html: `<label class="lab" for="atx">${esc(label)}</label>${o.rows ? `<textarea class="inp" id="atx" rows="${o.rows}" dir="auto" autocomplete="off" enterkeyhint="done" style="resize:none">${esc(val || '')}</textarea>` : `<input class="inp" id="atx" type="${o.type || 'text'}" ${o.mode ? `inputmode="${o.mode}"` : ''} ${o.name ? `name="${o.name}" autocorrect="off" autocapitalize="off"` : ''} autocomplete="off" enterkeyhint="done" value="${esc(val || '')}">`}<p class="err hide"></p>`, foot: `<button class="btn" data-ok>${esc(ok)}</button>`, onClose: () => res(out) });
     const i = l.q('#atx'), go = () => { const v = i.value.trim(); if (!v && !o.blank) { const er = l.q('.err'); er.textContent = o.empty || 'اكتب الاسم أولاً.'; er.classList.remove('hide'); i.focus(); return; } out = v; i.blur(); Nav.close(l); };
     l.q('[data-ok]').onclick = go; i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }); i.focus(); if (o.rows) i.setSelectionRange(i.value.length, i.value.length); else if (o.type !== 'password') i.select(); });
 }
@@ -1471,6 +1492,7 @@ async function renameFile(id) { const f = files.find(x => x.id === id), v = awai
 const TABS = [['home', 'home', 'الرئيسية'], ['files', 'folder', 'ملفاتي'], ['sigs', 'sign', 'مكتبتي'], ['settings', 'gear', 'الإعدادات']]; let tab = 'home', tabL = null;
 $('tabs').innerHTML = TABS.map(t => `<button data-tab="${t[0]}">${ic(t[1])}<span>${t[2]}</span></button>`).join('');
 $('tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) setTab(b.dataset.tab); };
+if (window.ResizeObserver) new ResizeObserver(() => { const h = $('tabs').offsetHeight; if (h) document.documentElement.style.setProperty('--tbh', h + 'px'); }).observe($('tabs'));
 function showTab(t) { tab = t; document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + t)); document.querySelectorAll('#tabs button').forEach(b => { b.classList.toggle('on', b.dataset.tab === t); b.setAttribute('aria-current', b.dataset.tab === t ? 'page' : 'false'); }); if (lockY !== null) { lockY = 0; document.body.style.top = '0px'; document.documentElement.style.setProperty('--ly', '0px'); } window.scrollTo(0, 0); if (t === 'settings') drawSettings(); }
 function setTab(t) { if (t === tab) return window.scrollTo(0, 0); if (t === 'home') return tabL ? Nav.close(tabL) : showTab('home'); if (!tabL) tabL = Nav.push({ close() { tabL = null; showTab('home'); } }); showTab(t); }
 document.addEventListener('focusin', e => { if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName) && !/checkbox|range|file/.test(e.target.type) && TOUCH) document.body.classList.add('typing'); focusSoon(); });
@@ -2091,7 +2113,7 @@ $('mgGo').onclick = async () => {
 const sigUrls = {}; const sigUrl = s => sigUrls[s.id] || (sigUrls[s.id] = URL.createObjectURL(new Blob([s.bytes], { type: 'image/png' })));
 const SIG_KINDS = ['توقيع كامل', 'توقيع مختصر', 'ختم'];
 const sigCard = s => `<button class="sc" data-g="${s.id}"><span class="im"><img src="${sigUrl(s)}" alt=""></span><span class="n" dir="auto">${esc(s.name)}</span></button>`;
-function drawSigs() { $('sList').innerHTML = sigs.length ? `<div class="sgrid">${sigs.map(sigCard).join('')}</div><p class="note">اضغط التوقيع لتغيير اسمه أو حذفه. التواقيع محفوظة في هذا الجهاز فقط.</p><button class="btn" data-new>${ic('plus')}إضافة توقيع</button>` : `<div class="grp" style="margin-top:16px"><div class="empty"><b>لا توجد تواقيع بعد</b>صوّر توقيعك على ورقة بيضاء أو ارسمه بإصبعك، ثم ضعه في أي ملف. يبقى محفوظاً في هذا الجهاز فقط.</div></div><button class="btn" data-new>${ic('plus')}إضافة توقيع</button>`; }
+function drawSigs() { $('sList').classList.toggle('pinned', !!sigs.length); $('sList').innerHTML = sigs.length ? `<div class="sgrid">${sigs.map(sigCard).join('')}</div><p class="note">اضغط التوقيع لتغيير اسمه أو حذفه. التواقيع محفوظة في هذا الجهاز فقط.</p><div class="pinb"><button class="btn" data-new>${ic('plus')}إضافة توقيع</button></div>` : `<div class="grp" style="margin-top:16px"><div class="empty"><b>لا توجد تواقيع بعد</b>صوّر توقيعك على ورقة بيضاء أو ارسمه بإصبعك، ثم ضعه في أي ملف. يبقى محفوظاً في هذا الجهاز فقط.</div></div><button class="btn" data-new>${ic('plus')}إضافة توقيع</button>`; }
 $('sAdd').onclick = () => libSeg === 'logos' ? newLogo() : newSig(); $('sList').onclick = e => { if (e.target.closest('[data-new]')) return newSig(); const b = e.target.closest('[data-g]'); if (b) sigMenu(b.dataset.g); };
 function sigMenu(id) { const s = sigs.find(x => x.id === id), l = openSheet({ title: s.name, html: `<div class="pvw" style="margin-top:0;height:150px"><img src="${sigUrl(s)}" alt="" style="max-width:100%;max-height:100%"></div><div class="grp" style="margin-top:12px">${menuRow('name', 'pen', 'تغيير الاسم')}${menuRow('del', 'trash', 'حذف')}</div>` });
   l.el.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; l.go(async () => { if (b.dataset.k === 'name') { const v = await askText('تغيير الاسم', 'اسم التوقيع', s.name, 'حفظ'); if (v) { s.name = v.slice(0, 60); await DB.put('sigs', s); drawSigs(); toast('تغيّر اسم التوقيع'); } } else if (await ask('حذف التوقيع؟', `سيُحذف «${esc(s.name)}» من هذا الجهاز. الملفات الموقّعة به لا تتغير.`, [['حذف', true], ['تراجع', null, 'ghost']])) { await DB.del('sigs', id); sigs = sigs.filter(x => x.id !== id); drawSigs(); toast('حُذف التوقيع'); } }); }); }
@@ -2167,7 +2189,7 @@ const Ink = {
 };
 /* إطار القص: للتوقيع وللشعار. R تتغير مع السحب */
 const CROP_HTML = `<div class="crop" id="cp"><div class="cin"><div class="cw"><div class="shade"></div></div><div class="cr">${[['t', 50, 0, 'e'], ['b', 50, 100, 'e'], ['l', 0, 50, 'e v'], ['r', 100, 50, 'e v'], ['tl', 0, 0, ''], ['tr', 100, 0, ''], ['bl', 0, 100, ''], ['br', 100, 100, '']].map(h => `<i data-c="${h[0]}" class="${h[3]}" style="left:${h[1]}%;top:${h[2]}%"></i>`).join('')}</div></div></div>`;
-function cropWire(src, R) {
+function cropWire(src, R, lock) {
   const cp = $('cp'), v = document.createElement('canvas'), q = Math.min(1, 1000 / Math.max(src.width, src.height)); v.width = src.width * q; v.height = src.height * q; v.getContext('2d').drawImage(src, 0, 0, v.width, v.height); cp.querySelector('.cw').prepend(v); const cr = cp.querySelector('.cr'), sh = cp.querySelector('.shade'), put = () => { sh.style.cssText = cr.style.cssText = `left:${R.x * 100}%;top:${R.y * 100}%;width:${R.w * 100}%;height:${R.h * 100}%`; }; put(); let g = null;
   /* اللمس يمسك أقرب زاوية أو ضلع، حتى لو كان الإصبع بعيداً عنها قليلاً. ومن وسط الإطار يتحرك كله */
   const grab = e => { const b = v.getBoundingClientRect(), x = e.clientX - b.left - R.x * b.width, y = e.clientY - b.top - R.y * b.height, w = R.w * b.width, h = R.h * b.height, far = e.pointerType === 'mouse' ? .5 : 1, tx = Math.min(46 * far, w * .42), ty = Math.min(46 * far, h * .42), out = x < 0 || y < 0 || x > w || y > h;
@@ -2179,8 +2201,15 @@ function cropWire(src, R) {
   cp.onpointermove = e => { if (!g || e.pointerId !== g.id) return; const b = v.getBoundingClientRect(), dx = (e.clientX - g.x) / b.width, dy = (e.clientY - g.y) / b.height, r = g.R, c = g.c, cl = (a, lo, hi) => Math.max(lo, Math.min(hi, a)), M = .06;
     if (!c) { R.x = cl(r.x + dx, 0, 1 - r.w); R.y = cl(r.y + dy, 0, 1 - r.h); }
     if (c.includes('l')) { R.x = cl(r.x + dx, 0, r.x + r.w - M); R.w = r.x + r.w - R.x; } else if (c.includes('r')) R.w = cl(r.w + dx, M, 1 - r.x);
-    if (c.includes('t')) { R.y = cl(r.y + dy, 0, r.y + r.h - M); R.h = r.y + r.h - R.y; } else if (c.includes('b')) R.h = cl(r.h + dy, M, 1 - r.y); put(); };
+    if (c.includes('t')) { R.y = cl(r.y + dy, 0, r.y + r.h - M); R.h = r.y + r.h - R.y; } else if (c.includes('b')) R.h = cl(r.h + dy, M, 1 - r.y);
+    /* النسبة ثابتة على أبعاد الصورة: العرض والارتفاع متساويان كنسبة، والجهة المقابلة تبقى مكانها */
+    if (c && lock && lock()) { const X = /[lr]/.test(c), Y = /[tb]/.test(c), ax = c.includes('l') ? r.x + r.w : c.includes('r') ? r.x : r.x + r.w / 2, ay = c.includes('t') ? r.y + r.h : c.includes('b') ? r.y : r.y + r.h / 2;
+      let n = X && Y ? (Math.abs(R.w - r.w) > Math.abs(R.h - r.h) ? R.w : R.h) : X ? R.w : R.h; n = Math.max(M, Math.min(n, c.includes('l') ? ax : c.includes('r') ? 1 - ax : 2 * Math.min(ax, 1 - ax), c.includes('t') ? ay : c.includes('b') ? 1 - ay : 2 * Math.min(ay, 1 - ay)));
+      R.w = R.h = n; R.x = c.includes('l') ? ax - n : c.includes('r') ? ax : ax - n / 2; R.y = c.includes('t') ? ay - n : c.includes('b') ? ay : ay - n / 2; }
+    put(); };
   cp.onpointerup = cp.onpointercancel = cp.onlostpointercapture = stop;
+  /* عند تثبيت النسبة يصير الإطار على أبعاد الصورة، ويحيط بما كان محدداً */
+  return () => { const n = Math.min(1, Math.max(R.w, R.h)), cl = (a, hi) => Math.max(0, Math.min(hi, a)); R.x = cl(R.x + R.w / 2 - n / 2, 1 - n); R.y = cl(R.y + R.h / 2 - n / 2, 1 - n); R.w = R.h = n; put(); };
 }
 async function photoSig(file, cb) {
   let src; try { src = await busy('جارٍ فتح الصورة…', () => imgCanvas(file, 2000)); } catch (e) { return tell('تعذّر فتح الصورة', 'تأكد أن الملف صورة ثم حاول مرة أخرى.'); }
@@ -2204,19 +2233,24 @@ async function photoSig(file, cb) {
 /* ===== مكتبة الشعارات (1.10): محفوظة في سجل واحد 'logos' داخل مخزن data، والصورة قبل الضبط في 'logo-src-' + الرقم ===== */
 let logos = [], LG = null, libSeg = 'sigs';
 const logoUrls = {}, logoUrl = g => logoUrls[g.id] || (logoUrls[g.id] = URL.createObjectURL(new Blob([g.bytes], { type: g.type })));
-const logoCard = g => `<button class="sc lgc" data-lg="${g.id}"><span class="im"><img src="${logoUrl(g)}" alt=""></span><span class="n" dir="auto">${esc(g.name)}</span></button>`;
+/* الشعار الفاتح يُعرض على خلفية غامقة */
+const lightInk = c => c && (parseInt(c.slice(1, 3), 16) * 3 + parseInt(c.slice(3, 5), 16) * 6 + parseInt(c.slice(5, 7), 16)) / 10 > 190 ? ' lgd' : '';
+const logoCard = g => `<button class="sc lgc" data-lg="${g.id}"><span class="im${lightInk(g.o && g.o.tint)}"><img src="${logoUrl(g)}" alt=""></span><span class="n" dir="auto">${esc(g.name)}</span></button>`;
 const saveLogos = L => DB.put('data', { id: 'logos', L });
 const freeLogo = (n, id) => { const b = (n || '').trim().slice(0, 60) || 'شعار'; let k = b, i = 2; while (logos.some(g => g.id !== id && g.name === k)) k = b + ' ' + i++; return k; };
-function drawLogos() { $('lgList').innerHTML = logos.length ? `<div class="sgrid">${logos.map(logoCard).join('')}</div><p class="note">اضغط الشعار لضبطه أو تغيير اسمه أو حذفه. يظهر في الشهادات، وفي إنشاء النماذج، وداخل أي ملف.</p><button class="btn" data-new>${ic('plus')}إضافة شعار</button>` : `<div class="grp" style="margin-top:16px"><div class="empty"><b>لا توجد شعارات بعد</b>أضف شعارك من صورة أو ملف <bdi>PDF</bdi> أو <bdi>SVG</bdi>. يزيل التطبيق الخلفية، ويبقى الشعار جاهزاً للشهادات والنماذج والملفات.</div></div><button class="btn" data-new>${ic('plus')}إضافة شعار</button>`; }
+function drawLogos() { $('lgList').classList.toggle('pinned', !!logos.length); $('lgList').innerHTML = logos.length ? `<div class="sgrid">${logos.map(logoCard).join('')}</div><p class="note">اضغط الشعار لضبطه أو تغيير اسمه أو حذفه. يظهر في الشهادات، وفي إنشاء النماذج، وداخل أي ملف.</p><div class="pinb"><button class="btn" data-new>${ic('plus')}إضافة شعار</button></div>` : `<div class="grp" style="margin-top:16px"><div class="empty"><b>لا توجد شعارات بعد</b>أضف شعارك من صورة أو ملف <bdi>PDF</bdi> أو <bdi>SVG</bdi>. يزيل التطبيق الخلفية، ويبقى الشعار جاهزاً للشهادات والنماذج والملفات.</div></div><button class="btn" data-new>${ic('plus')}إضافة شعار</button>`; }
 function drawLib() { const g = libSeg === 'logos'; $('sList').classList.toggle('hide', g); $('lgList').classList.toggle('hide', !g); $('sAdd').setAttribute('aria-label', g ? 'إضافة شعار' : 'إضافة توقيع'); document.querySelectorAll('#sSeg button').forEach(b => { const y = b.dataset.v === libSeg; b.classList.toggle('on', y); b.setAttribute('aria-pressed', y); }); }
 $('sSeg').onclick = e => { const b = e.target.closest('[data-v]'); if (b) { libSeg = b.dataset.v; drawLib(); window.scrollTo(0, 0); } };
 $('lgList').onclick = e => { if (e.target.closest('[data-new]')) return newLogo(); const b = e.target.closest('[data-lg]'); if (b) logoMenu(b.dataset.lg); };
 function logoMenu(id) {
   const g = logos.find(x => x.id === id); if (!g) return;
-  const l = openSheet({ title: g.name, html: `<div class="pvw lgk" style="margin-top:0;height:170px"><img src="${logoUrl(g)}" alt="" style="max-width:100%;max-height:100%"></div><div class="grp" style="margin-top:12px">${menuRow('fix', 'crop', 'ضبط الشعار')}${menuRow('name', 'pen', 'تغيير الاسم')}${menuRow('del', 'trash', 'حذف')}</div>` });
-  l.el.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; l.go(async () => {
+  const l = openSheet({ title: g.name, html: `<div class="pvw lgk${lightInk(g.o && g.o.tint)}" style="margin-top:0;height:170px"><img src="${logoUrl(g)}" alt="" style="max-width:100%;max-height:100%"></div><div class="grp" style="margin-top:12px">${menuRow('fix', 'crop', 'ضبط الشعار')}${menuRow('name', 'pen', 'تغيير الاسم')}${menuRow('send', 'share', SEND_WORD)}${menuRow('del', 'trash', 'حذف')}</div>` });
+  l.el.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return;
+    /* الإرسال من الضغطة نفسها، حتى تُفتح نافذة المشاركة */
+    if (b.dataset.k === 'send') { const F = [new File([g.bytes], cleanName(g.name) + (/jpe?g/.test(g.type) ? '.jpg' : '.png'), { type: g.type })]; deliverRaw(F, g.name).then(r => sentMsg(r, F)); return l.go(() => {}); }
+    l.go(async () => {
     if (b.dataset.k === 'fix') return editLogo(g);
-    if (b.dataset.k === 'name') { const v = await askText('تغيير الاسم', 'اسم الشعار', g.name, 'حفظ'); if (!v) return; const L = logos.map(x => x === g ? { ...g, name: freeLogo(v, g.id) } : x); try { await saveLogos(L); } catch (x) { return tell('لم يُحفظ الاسم', dbErr(x)); } logos = L; drawLogos(); return toast('تغيّر اسم الشعار'); }
+    if (b.dataset.k === 'name') { const v = await askText('تغيير الاسم', 'تسمية الشعار', g.name, 'حفظ', LOGO_NAME); if (!v) return; const L = logos.map(x => x === g ? { ...g, name: freeLogo(v, g.id) } : x); try { await saveLogos(L); } catch (x) { return tell('لم يُحفظ الاسم', dbErr(x)); } logos = L; drawLogos(); return toast('تغيّر اسم الشعار'); }
     if (await ask('حذف الشعار؟', `سيُحذف «${esc(g.name)}» من هذا الجهاز. الملفات التي فيها الشعار لا تتغير.`, [['حذف', true], ['تراجع', null, 'ghost']])) { const L = logos.filter(x => x.id !== id); try { await saveLogos(L); } catch (x) { return tell('لم يُحذف الشعار', dbErr(x)); } logos = L; DB.del('data', 'logo-src-' + id).catch(() => {}); drawLogos(); toast('حُذف الشعار'); }
   }); });
 }
@@ -2288,11 +2322,14 @@ const Logo = {
       }
     }
     if (o.sharp) { const C = new Uint8ClampedArray(d); for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const k = (y * W + x) * 4; if (C[k + 3] < 250) continue; const n = k - W * 4, m = k + W * 4; if (C[k - 1] < 250 || C[k + 7] < 250 || C[n + 3] < 250 || C[m + 3] < 250) continue; for (let j = 0; j < 3; j++) d[k + j] = C[k + j] + .55 * (C[k + j] - (C[k - 4 + j] + C[k + 4 + j] + C[n + j] + C[m + j]) / 4); } }
+    /* لون واحد للشعار كله، والشفافية تبقى كما هي */
+    if (o.tint && (L.alpha || o.cut)) { const q = [1, 3, 5].map(i => parseInt(o.tint.slice(i, i + 2), 16)); for (let i = 0; i < d.length; i += 4) { d[i] = q[0]; d[i + 1] = q[1]; d[i + 2] = q[2]; } }
     g.putImageData(I, 0, 0); return { alpha: L.alpha || !!o.cut };
   },
   run(src, o, max) { const c = this.part(src, o.R, max, o.sharp), r = this.make(c, o); if (!r.alpha) return { c, alpha: false }; const t = trim(c, 4); freeCv(c); return t && { c: t, alpha: true }; }
 };
-const LGO = o => { const n = (v, a, b, d) => typeof v === 'number' && v >= a && v <= b ? v : d, R = o && o.R || {}, x = n(R.x, 0, .99, 0), y = n(R.y, 0, .99, 0); return { cut: !!(o && o.cut), hole: !!(o && o.hole), sharp: !!(o && o.sharp), pow: n(o && o.pow, 0, 100, 25), R: { x, y, w: n(R.w, .01, 1 - x, 1 - x), h: n(R.h, .01, 1 - y, 1 - y) } }; };
+const HEX = v => /^#[0-9A-F]{6}$/i.test(v) ? v.toUpperCase() : '';
+const LGO = o => { const n = (v, a, b, d) => typeof v === 'number' && v >= a && v <= b ? v : d, R = o && o.R || {}, x = n(R.x, 0, .99, 0), y = n(R.y, 0, .99, 0); return { cut: !!(o && o.cut), hole: !!(o && o.hole), sharp: !!(o && o.sharp), tint: HEX(o && o.tint), lock: !!(o && o.lock), pow: n(o && o.pow, 0, 100, 25), R: { x, y, w: n(R.w, .01, 1 - x, 1 - x), h: n(R.h, .01, 1 - y, 1 - y) } }; };
 async function newLogo(cb) { const f = await chooseFiles('pickLogo'); if (f.length) openLogo(f[0], cb); }
 async function openLogo(f, cb) {
   let r; try { r = await busy('جارٍ تجهيز الشعار…', () => Logo.file(f)); } catch (e) { if (e && e.cancel) return; console.warn('logo', e); return tell('تعذّر فتح الشعار', e && e.message === 'empty' ? 'الصفحة الأولى من الملف فارغة.' : 'اختر صورة أو ملف <bdi>PDF</bdi> أو <bdi>SVG</bdi> سليماً ثم حاول مرة أخرى.'); }
@@ -2313,21 +2350,40 @@ const logoStep = () => { Steps.add(LG.u, JSON.stringify(LG.o)); $('lgU').innerHT
 function logoMain() {
   const me = LG, o = me.o, sw = (k, t, s) => `<label class="row setl"><span class="mn"><span class="nm">${t}</span>${s ? `<small>${s}</small>` : ''}</span><input type="checkbox" class="swi" data-o="${k}" ${o[k] ? 'checked' : ''}></label>`; me.crop = null;
   $('lgT').textContent = 'ضبط الشعار'; $('lgOk').textContent = 'حفظ'; $('lgOk').onclick = logoSave; $('lgU').classList.remove('hide'); $('lgU').innerHTML = Steps.html(me.u);
-  $('lgB').innerHTML = `<div class="lgg"><div><div class="pvw lgk" id="lgV"></div><p class="err hide" id="lgE">اختفى الشعار. أنزل «القوة» قليلاً.</p><div class="seg" style="margin-top:12px" role="group" aria-label="المقارنة">${[['before', 'قبل'], ['after', 'بعد']].map(x => `<button data-w="${x[0]}" class="${me.show === x[0] ? 'on' : ''}" aria-pressed="${me.show === x[0]}">${x[1]}</button>`).join('')}</div></div><div><div class="grp" style="margin-top:14px">${me.clear ? '' : sw('cut', 'إزالة الخلفية', '') + `<div class="row lgp ${o.cut ? '' : 'hide'}" data-c><label class="nm" for="lgP">القوة</label><input type="range" id="lgP" min="0" max="100" step="1" value="${o.pow}"></div><div data-c class="${o.cut ? '' : 'hide'} lgh">${sw('hole', 'إزالة الفراغات الداخلية', 'مثل داخل الحروف والدوائر')}</div>`}${sw('sharp', 'تحسين الوضوح', me.kind === 'img' ? 'يبيّض الخلفية ويوضح الحواف' : '')}<button class="row setl" data-k="crop">${ic('crop')}<span class="mn"><span class="nm">قص الأطراف</span>${me.kind === 'pdf' ? '<small>إذا كان في الصفحة شيء غير الشعار</small>' : ''}</span>${ic('go', 'go')}</button><button class="row setl" data-k="name">${ic('pen')}<span class="mn"><span class="nm">الاسم</span><small id="lgN" dir="auto">${esc(me.name)}</small></span>${ic('go', 'go')}</button></div></div></div>`;
+  $('lgB').innerHTML = `<div class="lgg"><div><div class="pvw lgk" id="lgV"></div><p class="err hide" id="lgE">اختفى الشعار. أنزل «القوة» قليلاً.</p><div class="seg" style="margin-top:12px" role="group" aria-label="المقارنة">${[['before', 'قبل'], ['after', 'بعد']].map(x => `<button data-w="${x[0]}" class="${me.show === x[0] ? 'on' : ''}" aria-pressed="${me.show === x[0]}">${x[1]}</button>`).join('')}</div><div class="lgC" id="lgC" role="group" aria-label="لون الشعار">${[['', 'الأصلي', 'conic-gradient(#1F5FD1 0 50%,#1B1B1F 0)'], ['#FFFFFF', 'أبيض', '#fff'], ['#000000', 'أسود', '#000'], ['more', 'لون آخر', 'conic-gradient(red,#ff0,#0f0,#0ff,#00f,#f0f,red)']].map(x => `<button data-tc="${x[0]}"><i style="background:${x[2]}"></i>${x[1]}</button>`).join('')}</div><p class="note hide" id="lgCn">لتغيير اللون فعّل «إزالة الخلفية».</p></div><div><div class="grp" style="margin-top:14px">${me.clear ? '' : sw('cut', 'إزالة الخلفية', '') + `<div class="row lgp ${o.cut ? '' : 'hide'}" data-c><label class="nm" for="lgP">القوة</label><input type="range" id="lgP" min="0" max="100" step="1" value="${o.pow}"></div><div data-c class="${o.cut ? '' : 'hide'} lgh">${sw('hole', 'إزالة الفراغات الداخلية', 'مثل داخل الحروف والدوائر')}</div>`}${sw('sharp', 'تحسين الوضوح', me.kind === 'img' ? 'يبيّض الخلفية ويوضح الحواف' : '')}<button class="row setl" data-k="crop">${ic('crop')}<span class="mn"><span class="nm">قص الأطراف</span>${me.kind === 'pdf' ? '<small>إذا كان في الصفحة شيء غير الشعار</small>' : ''}</span>${ic('go', 'go')}</button><button class="row setl" data-k="name">${ic('pen')}<span class="mn"><span class="nm">الاسم</span><small id="lgN" dir="auto">${esc(me.name)}</small></span>${ic('go', 'go')}</button></div></div></div>`;
   const P = $('lgP'); if (P) { let was = null; P.oninput = () => { if (was === null) was = JSON.stringify(o); o.pow = +P.value; me.show = 'after'; me.drag = true; logoSoon(); }; P.onchange = () => { me.drag = false; logoSoon(); if (was !== null && was !== JSON.stringify(o)) { Steps.add(me.u, was); $('lgU').innerHTML = Steps.html(me.u); } was = null; }; } logoDraw();
+}
+/* العجلة: الزاوية للون، والبعد عن الوسط لقوته، والشريط للإضاءة */
+const hsvHex = (h, s, v) => '#' + [5, 3, 1].map(n => { const k = (n + h / 60) % 6; return Math.round((v - v * s * Math.max(0, Math.min(k, 4 - k, 1))) * 255).toString(16).padStart(2, '0'); }).join('').toUpperCase();
+const hexHsv = c => { const [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255), v = Math.max(r, g, b), d = v - Math.min(r, g, b); let h = !d ? 0 : v === r ? (g - b) / d % 6 : v === g ? (b - r) / d + 2 : (r - g) / d + 4; return [(h * 60 + 360) % 360, v ? d / v : 0, v]; };
+function colorSheet() {
+  const me = LG, was = JSON.stringify(me.o), N = 360; let [h, sa, v] = hexHsv(me.o.tint || '#1F5FD1'), c = me.o.tint || '#1F5FD1', ok = false;
+  const l = openSheet({ title: 'لون آخر', html: `<canvas class="whl" width="${N}" height="${N}" aria-label="عجلة الألوان"></canvas><div class="sl"><label for="cV">الإضاءة</label><input type="range" id="cV" min="5" max="100" step="1" value="${Math.round(v * 100)}"></div><label class="lab" for="cH">رمز <bdi>Hex</bdi></label><div class="hx"><input class="inp" id="cH" name="search-color" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="7" enterkeyhint="done"><i id="cS"></i></div><p class="err hide" id="cE">اكتب ستة رموز من 0 إلى 9 ومن A إلى F.</p>`, foot: '<button class="btn" data-ok>تم</button>', onClose: () => { if (ok || LG !== me) return; me.o = JSON.parse(was); logoDraw(); } });
+  const cv = l.q('canvas'), g = cv.getContext('2d'), I = l.q('#cH');
+  const wheel = () => { const im = g.createImageData(N, N), d = im.data, R = N / 2; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const dx = x - R + .5, dy = y - R + .5, r = Math.hypot(dx, dy); if (r > R) continue; const q = hsvHex((Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360, Math.min(1, r / (R - 4)), v), i = (y * N + x) * 4; d[i] = parseInt(q.slice(1, 3), 16); d[i + 1] = parseInt(q.slice(3, 5), 16); d[i + 2] = parseInt(q.slice(5), 16); d[i + 3] = Math.min(1, R - r) * 255; } g.putImageData(im, 0, 0); const a = h * Math.PI / 180, x = R + Math.cos(a) * sa * (R - 14), y = R + Math.sin(a) * sa * (R - 14); g.lineWidth = 5; g.strokeStyle = '#fff'; g.beginPath(); g.arc(x, y, 14, 0, 7); g.stroke(); g.lineWidth = 2; g.strokeStyle = '#000'; g.beginPath(); g.arc(x, y, 18, 0, 7); g.stroke(); };
+  const set = (q, typed) => { c = q; l.q('#cS').style.background = c; if (!typed) I.value = c; l.q('#cE').classList.add('hide'); me.o.tint = c; me.show = 'after'; logoSoon(); };
+  let t = 0; const redraw = () => { if (!t) t = requestAnimationFrame(() => { t = 0; wheel(); }); };
+  const pick = e => { const r = cv.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2; h = (Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360; sa = Math.min(1, Math.hypot(dx, dy) / (r.width / 2 - 6)); if (v < .15) { v = 1; l.q('#cV').value = 100; } set(hsvHex(h, sa, v)); redraw(); };
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) {} pick(e); cv.onpointermove = pick; }); cv.onpointerup = cv.onpointercancel = () => { cv.onpointermove = null; }; cv.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+  l.q('#cV').oninput = e => { v = e.target.value / 100; set(hsvHex(h, sa, v)); redraw(); };
+  I.oninput = () => { let q = I.value.trim().replace(/^#?/, '#'); if (/^#[0-9A-F]{3}$/i.test(q)) q = '#' + [...q.slice(1)].map(x => x + x).join(''); if (HEX(q)) { [h, sa, v] = hexHsv(HEX(q)); l.q('#cV').value = Math.round(v * 100); set(HEX(q), true); redraw(); } };
+  I.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); I.blur(); } });
+  l.q('[data-ok]').onclick = () => { let q = I.value.trim().replace(/^#?/, '#'); if (!/^#([0-9A-F]{3}|[0-9A-F]{6})$/i.test(q)) { l.q('#cE').classList.remove('hide'); return; } ok = true; me.o.tint = c; if (LG === me && JSON.stringify(me.o) !== was) { Steps.add(me.u, was); $('lgU').innerHTML = Steps.html(me.u); } me.show = 'after'; logoDraw(); Nav.close(l); };
+  wheel(); set(c);
 }
 function logoSoon() { const me = LG; if (!me || me.t) return; me.t = requestAnimationFrame(() => { me.t = 0; if (LG === me && !me.crop) logoDraw(); }); }
 function logoDraw() {
   const me = LG, B = $('lgV'); if (!me || !B) return; const bf = me.show === 'before', r = bf ? { c: Logo.part(me.src, me.o.R, 700) } : Logo.run(me.src, me.o, me.drag ? 420 : 700), old = B.querySelector('canvas'), wide = old ? old.clientWidth : 0; if (me.drag && wide && r) r.c.style.width = wide + 'px'; B.querySelectorAll('canvas').forEach(freeCv); B.innerHTML = ''; if (r) B.appendChild(r.c); $('lgE').classList.toggle('hide', !!r); $('lgOk').disabled = !r;
+  const can = me.clear || me.o.cut, t = me.o.tint; B.classList.toggle('lgd', !bf && can && !!lightInk(t)); $('lgC').querySelectorAll('button').forEach(b => { const v = b.dataset.tc, y = v === 'more' ? !!t && t !== '#FFFFFF' && t !== '#000000' : v === t; b.disabled = !can; b.classList.toggle('on', can && y); b.setAttribute('aria-pressed', can && y); }); $('lgCn').classList.toggle('hide', can);
   $('lgB').querySelectorAll('[data-w]').forEach(b => { const y = b.dataset.w === me.show; b.classList.toggle('on', y); b.setAttribute('aria-pressed', y); });
 }
 $('lgB').addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.o, me = LG; if (!me || !k) return; logoStep(); me.o[k] = e.target.checked; me.show = 'after'; if (k === 'cut') $('lgB').querySelectorAll('[data-c]').forEach(x => x.classList.toggle('hide', !me.o.cut)); logoSoon(); });
-$('lgB').addEventListener('click', async e => { const me = LG, w = e.target.closest('[data-w]'), k = e.target.closest('[data-k]'); if (!me) return; if (w) { me.show = w.dataset.w; return logoDraw(); } if (!k) return; if (k.dataset.k === 'crop') return logoCrop(); const v = await askText('اسم الشعار', 'الاسم', me.name, 'تم'); if (v && LG === me) { me.name = freeLogo(v, me.g && me.g.id); if ($('lgN')) $('lgN').textContent = me.name; } });
+$('lgB').addEventListener('click', async e => { const me = LG, w = e.target.closest('[data-w]'), k = e.target.closest('[data-k]'); if (!me) return; if (w) { me.show = w.dataset.w; return logoDraw(); } const tc = e.target.closest('[data-tc]'); if (tc) { if (tc.dataset.tc === 'more') return colorSheet(); if (me.o.tint !== tc.dataset.tc) { logoStep(); me.o.tint = tc.dataset.tc; } me.show = 'after'; return logoDraw(); } if (!k) return; if (k.dataset.k === 'crop') return logoCrop(); const v = await askText('اسم الشعار', 'تسمية الشعار', me.name, 'تم', LOGO_NAME); if (v && LG === me) { me.name = freeLogo(v, me.g && me.g.id); if ($('lgN')) $('lgN').textContent = me.name; } });
 $('lgU').addEventListener('click', e => { const b = e.target.closest('[data-u]'), me = LG; if (!b || !me || me.crop) return; const s = Steps.take(me.u, +b.dataset.u, JSON.stringify(me.o)); if (!s) return; me.o = JSON.parse(s); me.show = 'after'; logoMain(); });
 function logoCrop() {
   const me = LG, R = { ...me.o.R }; me.crop = Nav.push({ close() { if (LG === me && !me.off && !me.layer.ok) logoMain(); } }); $('lgT').textContent = 'قص الأطراف'; $('lgOk').textContent = 'تم'; $('lgOk').disabled = false; $('lgU').classList.add('hide'); $('lgS').scrollTop = 0;
-  $('lgB').innerHTML = `<p class="note">اسحب الزوايا أو الأضلاع حتى يحيط الإطار بالشعار فقط، ثم اضغط «تم».</p>${CROP_HTML}`; cropWire(me.src, R);
-  $('lgOk').onclick = () => { if (JSON.stringify(R) !== JSON.stringify(me.o.R)) { Steps.add(me.u, JSON.stringify(me.o)); me.o.R = R; me.show = 'after'; } Nav.close(me.crop); };
+  $('lgB').innerHTML = `<p class="note">اسحب الزوايا أو الأضلاع حتى يحيط الإطار بالشعار فقط، ثم اضغط «تم».</p><div class="seg" id="lgR" role="group" aria-label="طريقة القص"><button data-r="">حر</button><button data-r="1">بأبعاد الشعار</button></div>${CROP_HTML}`; let lk = me.o.lock; const fix = cropWire(me.src, R, () => lk), mode = () => $('lgR').querySelectorAll('button').forEach(b => { const y = !!b.dataset.r === lk; b.classList.toggle('on', y); b.setAttribute('aria-pressed', y); }); mode(); $('lgR').onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; lk = !!b.dataset.r; if (lk) fix(); mode(); };
+  $('lgOk').onclick = () => { if (JSON.stringify(R) !== JSON.stringify(me.o.R) || lk !== me.o.lock) { Steps.add(me.u, JSON.stringify(me.o)); me.o.R = R; me.o.lock = lk; me.show = 'after'; } Nav.close(me.crop); };
 }
 async function logoSave() {
   const me = LG; if (!me || me.busy) return; me.busy = true; let g;
@@ -2476,6 +2532,8 @@ const GUIDE = [
     ['من تبويب <b>مكتبتي</b> اختر <b>الشعارات</b>، ثم <b>إضافة شعار</b>. اختر صورة، أو ملف <bdi>PDF</bdi> (الصفحة الأولى)، أو ملف <bdi>SVG</bdi>. يُحفظ الشعار مرة واحدة وتستخدمه في كل مكان.', 'شعار لوجو لوقو logo إضافة حفظ مكتبة صورة'],
     ['<b>إزالة الخلفية</b> تزيل اللون الذي حول الشعار وتبقي ألوانه الداخلية. إذا بقي جزء من الخلفية فارفع <b>القوة</b>، وإذا اختفى جزء من الشعار فأنزلها. و<b>إزالة الفراغات الداخلية</b> تزيل ما بداخل الحروف والدوائر أيضاً.', 'شعار لوجو لوقو شفاف خلفية بيضاء قوة تفريغ'],
     ['<b>تحسين الوضوح</b> يبيّض خلفية الصورة ويوضح الحواف، و<b>قص الأطراف</b> يحدد الشعار وحده. قارن بزري <b>قبل</b> و<b>بعد</b>، و<b>تراجع</b> في الأسفل يلغي آخر تغيير. ثم اضغط <b>حفظ</b>.', 'شعار لوجو لوقو جودة تحسين قص مقارنة رجوع'],
+    ['<b>لون الشعار</b>: في <b>ضبط الشعار</b> اختر <b>الأصلي</b> أو <b>أبيض</b> أو <b>أسود</b> أو <b>لون آخر</b> من العجلة أو برمز <bdi>Hex</bdi>. يصير الشعار كله بلون واحد، ويلزم أن تكون خلفيته مزالة. والأبيض يظهر في المعاينة على خلفية غامقة.', 'شعار لون تغيير أبيض أسود عجلة ألوان هيكس hex'],
+    ['<b>القص بأبعاد الشعار</b>: داخل <b>قص الأطراف</b> اختر <b>حر</b>، أو <b>بأبعاد الشعار</b> ليبقى الإطار على نسبة عرض الصورة إلى طولها. و<b>إرسال</b> الشعار من قائمته في <b>مكتبتي</b> يرسله صورة.', 'شعار قص نسبة ثابتة أبعاد إرسال مشاركة'],
     ['لوضع الشعار: داخل الملف اضغط <b>صورة</b>، أو <b>المزيد</b> ثم <b>شعار</b>. وفي <b>شهادات</b> اضغط <b>إضافة شعار</b>، ويبقى الشعار للمرة القادمة. وفي <b>إنشاء نموذج</b> اضغط <b>إضافة</b> ثم <b>شعار</b>.', 'شعار لوجو لوقو إدراج شهادة نموذج ملف'],
     ['اضغط الشعار في <b>مكتبتي</b> لضبطه من جديد، أو تغيير اسمه، أو حذفه. الملفات التي وضعته فيها لا تتغير. والشعارات تدخل في النسخة الاحتياطية.', 'شعار لوجو لوقو تعديل مسح إزالة باك اب']]],
   ['ترتيب الصفحات', [
@@ -2524,6 +2582,7 @@ const GUIDE = [
     ['جرّب الرمز بكاميرا هاتفك قبل طباعة نسخ كثيرة، ولا تصغّره أقل من سنتيمترين.', 'قراءة طباعة حجم']]],
   ['أدوات المعلم', [
     ['<b>شهادات من قائمة أسماء</b>: الصق الأسماء أو خذها من ملف، واكتب نص الشهادة، وأضف توقيعك وشعارك. المعاينة في أعلى الصفحة، وتخرج شهادة لكل اسم.', 'شهادة تقدير حضور تخرج متدرب طالب مدرس مدرب'],
+    ['<b>ترتيب العناصر</b>: زر في صفحة <b>شهادات</b> تحت <b>الشكل</b>. اضغط أي عنصر (الشعار أو العنوان أو الاسم أو التوقيع وغيرها) واسحبه، وكبّره بالدائرة البرتقالية أو بزري <b>أصغر</b> و<b>أكبر</b>. <b>إخفاء</b> يزيله من الشهادة ويظهر زر لإرجاعه، و<b>تراجع</b> يلغي آخر خطوة، و<b>الوضع الافتراضي</b> يرجع الأماكن الأصلية.', 'شهادة تحريك عناصر شعار مكان حجم تكبير تصغير اخفاء ترتيب سحب افتراضي'],
     ['<b>الأسماء من ملف</b>: اضغط <b>من ملف <bdi>Excel</bdi></b> واختر ملف الردود من <bdi>Google Forms</bdi> أو <bdi>Microsoft Forms</bdi>، بصيغة <bdi>xlsx</bdi> أو <bdi>CSV</bdi>. صيغة <bdi>xlsx</bdi> هي الأضمن للأسماء العربية، وإن اخترت <bdi>CSV</bdi> فاحفظ الملف بصيغة <bdi>CSV UTF-8</bdi>. يجد التطبيق عمود الأسماء، ويسألك إذا وجد أكثر من عمود. وإذا تكرر اسم يظهر زر <b>حذف المكرر</b>. ويعمل كذلك في كشف الحضور وتقسيم على الأسماء.', 'اكسل نموذج ردود جدول قوقل جوجل مايكروسوفت فورمز استيراد تكرار مشاركين ترميز ماك حروف غريبة رموز'],
     ['<b>شهادة بتصميمك</b>: من <b>الشكل</b> اختر <b>تصميمي</b>، ثم صورة أو ملف <bdi>PDF</bdi> فيه الشهادة جاهزة بدون اسم. اسحب الاسم على المعاينة إلى مكانه، وغيّر حجمه ولونه، وأضف التاريخ أو التوقيع إن أردت. تظهر المسافات بالمليمتر أثناء السحب، وتصير خضراء عند التساوي. كبّر المعاينة بإصبعين لتضبط المكان، وزر <b>الحجم العادي</b> يرجعها كما كانت. زر <b>تراجع</b> يلغي آخر خطوة. ويبقى التصميم في هذا الجهاز للمرة القادمة، ولا يدخل في النسخة الاحتياطية.', 'تصميم خاص خلفية قالب شعار ورقة رسمية تحريك مكان الاسم كانفا canva تكبير زوم تصغير'],
     ['<b>معاينة الشهادات</b>: قبل الحفظ تظهر كل الشهادات. تنقّل بزري <b>التالي</b> و<b>السابق</b>، أو اضغط أي اسم، وكبّر الشهادة بإصبعين لتراها عن قرب. الاسم المكرر أو الذي فيه أرقام تظهر بجانبه علامة. ثم اختر <b>حفظ</b>، أو <b>تعديل</b> للرجوع بالبيانات نفسها وإلى الشهادة نفسها، أو <b>إلغاء</b>. ومع <b>ملف لكل اسم</b> يظهر أيضاً <b>إرسال الكل</b>.', 'عرض مراجعة قبل الحفظ مكرر ارسال تكبير زوم'],
@@ -3733,22 +3792,39 @@ const CERT = {
   /* تصميم المستخدم: خلفية، وفوقها الاسم والتاريخ والتوقيع. المواضع نسب من الصفحة (x وy للوسط، وz للحجم)، وB مكان كل عنصر */
   own(o, name, m, B) {
     const [W, H] = this.size(o), s = o.bg ? [{ t: 'img', src: 'bg', x: 0, y: 0, w: W, h: H }] : [], E = o.els, txt = (k, t, b) => { const e = E[k]; if (!e || !t) return; const z0 = e.z * W, w0 = Math.max(1, m(t, z0, TextEngine.baseDir(t, 'rtl'))), k1 = Math.min(1, Math.max(W * .12, 2 * Math.min(e.x, 1 - e.x) * W - W * .05) / w0), z = z0 * k1, w = w0 * k1; s.push(FX.line({ text: t, size: z, x: e.x * W - w / 2, w, y: e.y * H + z * .3, al: 'c', b, c: o.ink }, m)); if (B) B[k] = { x: e.x * W - w / 2, y: e.y * H - z * .75, w, h: z * 1.5 }; };
-    txt('name', name, true); txt('date', o.date, false); const g = E.sig; if (g && o.sig) { const w = g.z * W, h = w * o.sig.h / o.sig.w, b = { x: g.x * W - w / 2, y: g.y * H - h / 2, w, h }; s.push({ t: 'img', src: 'sig', ...b }); if (B) B.sig = b; } return s;
+    const lg = E.logo; if (lg && o.logo) { const w = lg.z * W, h = w * o.logo.h / o.logo.w, b = { x: lg.x * W - w / 2, y: lg.y * H - h / 2, w, h }; s.push({ t: 'img', src: 'logo', ...b }); if (B) B.logo = b; } txt('name', name, true); txt('date', o.date, false); const g = E.sig; if (g && o.sig) { const w = g.z * W, h = w * o.sig.h / o.sig.w, b = { x: g.x * W - w / 2, y: g.y * H - h / 2, w, h }; s.push({ t: 'img', src: 'sig', ...b }); if (B) B.sig = b; } return s;
   },
   /* أشكال شهادة واحدة */
-  draw(o, name, m) {
-    if (o.style === 'own') return this.own(o, name, m);
-    const W = this.W, H = this.H, c = o.color, s = [], cen = (t, y, z, x) => { if (!t) return y; const w = (x && x.w) || W - 190, L = FX.wrap(t, z, w, m), lh = (x && x.lh) || 1.55; L.forEach((q, i) => s.push(FX.line({ text: q.text, size: z, x: (W - w) / 2, w, y: y + i * z * lh, al: 'c', c: (x && x.c) || '#1B1B1F', b: x && x.b }, m))); return y + (L.length - 1) * z * lh; }, R = (x, y, w, h, o2) => s.push({ t: 'rect', x, y, w, h, ...o2 });
+  draw(o, name, m, B, D) {
+    if (o.style === 'own') return this.own(o, name, m, B);
+    const W = this.W, H = this.H, c = o.color, s = [], cen = (t, y, z, x) => { if (!t) return y; const w = (x && x.w) || W - 190, L = FX.wrap(t, z, w, m), lh = (x && x.lh) || 1.55; L.forEach((q, i) => s.push(FX.line({ text: q.text, size: z, x: (W - w) / 2, w, y: y + i * z * lh, al: 'c', c: (x && x.c) || '#1B1B1F', b: x && x.b }, m))); return y + (L.length - 1) * z * lh; }, R = (x, y, w, h, o2) => s.push({ t: 'rect', x, y, w, h, ...o2 }), G = (k, fn) => { const i = s.length, r = fn(); for (let j = i; j < s.length; j++) s[j].el = k; return r; };
     if (o.style === 'band') { R(W - 46, 0, 46, H, { fill: c }); R(W - 54, 0, 3, H, { fill: '#FF9D1C' }); R(0, 0, 14, H, { fill: c }); } else if (o.style === 'plain') { R(W / 2 - 60, 44, 120, 3, { fill: c }); R(W / 2 - 60, H - 47, 120, 3, { fill: c }); } else { R(22, 22, W - 44, H - 44, { c, sw: 2.4 }); R(29, 29, W - 58, H - 58, { c, sw: .7 }); [[22, 22], [W - 22, 22], [22, H - 22], [W - 22, H - 22]].forEach(p => { R(p[0] - 9, p[1] - 9, 18, 18, { fill: '#FFFFFF' }); R(p[0] - 6, p[1] - 6, 12, 12, { fill: c }); }); }
-    let y = 92; if (o.logo) { const k = Math.min(150 / o.logo.w, 62 / o.logo.h), w = o.logo.w * k, h = o.logo.h * k; s.push({ t: 'img', src: 'logo', x: (W - w) / 2, y: 52 + (62 - h) / 2, w, h }); y = 137; }
-    y = cen(o.org, y, 17); y = cen(o.title, y + (o.org ? 60 : 34), 40, { c, b: true }); y = cen(o.pre, y + 46, 18);
-    const nk = o.nk || 1, nw = m(name, 34, TextEngine.baseDir(name, 'rtl')) * nk, z = Math.min(34 * nk, 34 * nk * (W - 220) / Math.max(1, nw)), ul = 14 + Math.max(0, nk - 1) * 24; y += 54; s.push(FX.line({ text: name, size: z, x: 95, w: W - 190, y, al: 'c', b: true, c: '#111114' }, m)); const uw = Math.min(W - 220, Math.max(240, nw + 50)); s.push({ t: 'line', x1: (W - uw) / 2, x2: (W + uw) / 2, y1: y + ul, y2: y + ul, c, sw: .9 }); cen(o.post, y + 50, 18, { w: 640, lh: 1.7 });
+    let y = 92; if (o.logo) { const k = Math.min(150 / o.logo.w, 62 / o.logo.h), w = o.logo.w * k, h = o.logo.h * k; G('logo', () => s.push({ t: 'img', src: 'logo', x: (W - w) / 2, y: 52 + (62 - h) / 2, w, h })); y = 137; }
+    y = G('org', () => cen(o.org, y, 17)); y = G('title', () => cen(o.title, y + (o.org ? 60 : 34), 40, { c, b: true })); y = G('pre', () => cen(o.pre, y + 46, 18));
+    const nk = o.nk || 1, nw = m(name, 34, TextEngine.baseDir(name, 'rtl')) * nk, z = Math.min(34 * nk, 34 * nk * (W - 220) / Math.max(1, nw)), ul = 14 + Math.max(0, nk - 1) * 24; y += 54; const n0 = s.length; s.push(FX.line({ text: name, size: z, x: 95, w: W - 190, y, al: 'c', b: true, c: '#111114' }, m)); const uw = Math.min(W - 220, Math.max(240, nw + 50)); s.push({ t: 'line', x1: (W - uw) / 2, x2: (W + uw) / 2, y1: y + ul, y2: y + ul, c, sw: .9 }); for (let j = n0; j < s.length; j++) s[j].el = 'name'; G('post', () => cen(o.post, y + 50, 18, { w: 640, lh: 1.7 }));
     const by = H - 84, col = (cx, t1, t2, w) => { [[t1, by + 19, 14], [t2, by + 37, 12]].forEach(q => { if (q[0]) { const tw = m(q[0], q[2], TextEngine.baseDir(q[0], 'rtl')), k = Math.min(1, w / Math.max(1, tw)); s.push(FX.line({ text: q[0], size: q[2] * k, x: cx - w / 2, w, y: q[1], al: 'c', c: '#1B1B1F' }, m)); } }); };
-    if (o.date) { s.push(FX.line({ text: o.date, size: 14, x: W - 290, w: 180, y: by - 8, al: 'c', c: '#1B1B1F' }, m), { t: 'line', x1: W - 290, x2: W - 110, y1: by, y2: by, c: '#85858E', sw: .7 }); col(W - 200, 'التاريخ', '', 180); }
-    if (o.sig || o.by || o.role) { if (o.sig) { const k = Math.min(150 / o.sig.w, 62 / o.sig.h), w = o.sig.w * k, h = o.sig.h * k; s.push({ t: 'img', src: 'sig', x: 200 - w / 2, y: by - h + 4, w, h }); } s.push({ t: 'line', x1: 110, x2: 290, y1: by, y2: by, c: '#85858E', sw: .7 }); col(200, o.by || 'التوقيع', o.role, 190); } return s;
+    if (o.date) G('date', () => { s.push(FX.line({ text: o.date, size: 14, x: W - 290, w: 180, y: by - 8, al: 'c', c: '#1B1B1F' }, m), { t: 'line', x1: W - 290, x2: W - 110, y1: by, y2: by, c: '#85858E', sw: .7 }); col(W - 200, 'التاريخ', '', 180); });
+    if (o.sig || o.by || o.role) { if (o.sig) G('sig', () => { const k = Math.min(150 / o.sig.w, 62 / o.sig.h), w = o.sig.w * k, h = o.sig.h * k; s.push({ t: 'img', src: 'sig', x: 200 - w / 2, y: by - h + 4, w, h }); }); G('by', () => { s.push({ t: 'line', x1: 110, x2: 290, y1: by, y2: by, c: '#85858E', sw: .7 }); col(200, o.by || 'التوقيع', o.role, 190); }); } return certLay(s, o, W, H, B, D);
   }
 };
-const OWN0 = { name: { x: .5, y: .5, z: .04 } }, OWNP = { name: { x: .5, y: .5, z: .04 }, date: { x: .75, y: .86, z: .018 }, sig: { x: .25, y: .84, z: .16 } }, OWNK = [['name', 'الاسم'], ['date', 'التاريخ'], ['sig', 'التوقيع']];
+const OWN0 = { name: { x: .5, y: .5, z: .04 } }, OWNP = { name: { x: .5, y: .5, z: .04 }, date: { x: .75, y: .86, z: .018 }, sig: { x: .25, y: .84, z: .16 }, logo: { x: .5, y: .17, z: .16 } }, OWNK = [['name', 'الاسم'], ['date', 'التاريخ'], ['sig', 'التوقيع'], ['logo', 'الشعار']];
+/* عناصر الأشكال الجاهزة. o.lay: إزاحة كل عنصر عن مكانه الافتراضي وحجمه وإخفاؤه، وفارغ = الشكل الأصلي */
+const STDK = [['logo', 'الشعار'], ['org', 'الجهة'], ['title', 'العنوان'], ['pre', 'قبل الاسم'], ['name', 'الاسم'], ['post', 'بعد الاسم'], ['date', 'التاريخ'], ['sig', 'التوقيع'], ['by', 'الموقّع']];
+const layOk = v => { const o = {}; STDK.forEach(([k]) => { const e = v && v[k]; if (e && [e.dx, e.dy, e.k].every(n => typeof n === 'number' && Math.abs(n) <= 4) && e.k > 0) o[k] = { dx: e.dx, dy: e.dy, k: e.k, ...(e.off && k !== 'name' ? { off: true } : {}) }; }); return o; };
+/* يطبّق الإزاحة والحجم على قطع كل عنصر حول وسطه. B: مكانه بعد التطبيق، وD: وسطه الافتراضي */
+function certLay(s, o, W, H, B, D) {
+  const G = new Map(); s.forEach(t => { if (t.el) (G.get(t.el) || G.set(t.el, []).get(t.el)).push(t); }); const gone = new Set();
+  G.forEach((L, k) => {
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; const add = (a, b, c, d) => { x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, c); y1 = Math.max(y1, d); };
+    L.forEach(t => { if (t.t === 'txt') add(t.x, t.y - t.size * .85, t.x + t.w, t.y + t.size * .35); else if (t.t === 'line') add(Math.min(t.x1, t.x2), Math.min(t.y1, t.y2) - 2, Math.max(t.x1, t.x2), Math.max(t.y1, t.y2) + 2); else add(t.x, t.y, t.x + t.w, t.y + t.h); });
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, e = o.lay && o.lay[k]; if (D) D[k] = { x: cx / W, y: cy / H };
+    if (e && e.off) return gone.add(k);
+    const z = e ? e.k : 1, nx = cx + (e ? e.dx * W : 0), ny = cy + (e ? e.dy * H : 0), X = x => nx + (x - cx) * z, Y = y => ny + (y - cy) * z;
+    if (e) L.forEach(t => { if (t.t === 'line') { t.x1 = X(t.x1); t.x2 = X(t.x2); t.y1 = Y(t.y1); t.y2 = Y(t.y2); t.sw *= z; } else { t.x = X(t.x); t.y = Y(t.y); t.w *= z; if (t.t === 'txt') t.size *= z; else t.h *= z; } });
+    if (B) B[k] = { x: nx - (x1 - x0) * z / 2, y: ny - (y1 - y0) * z / 2, w: (x1 - x0) * z, h: (y1 - y0) * z };
+  });
+  return gone.size ? s.filter(t => !gone.has(t.el)) : s;
+}
 const ownEls = v => { const o = {}; OWNK.forEach(([k]) => { const e = v && v[k]; if (e && [e.x, e.y, e.z].every(n => typeof n === 'number' && n > 0 && n < 1)) o[k] = { x: e.x, y: e.y, z: e.z }; }); if (!o.name) o.name = { ...OWN0.name }; return o; };
 /* خلفية الشهادة من صورة، أو من أول صفحة في ملف PDF */
 async function certBg(f) {
@@ -3792,11 +3868,66 @@ function certDrag(Z, o, A) {
     const [W, H] = CERT.size(o), k = W / P.querySelector('svg').getBoundingClientRect().width, b0 = o.box && o.box[o.pick]; if (b0) { const p = g.p || g, b = { ...b0, x: b0.x + (x.x - p.x) * W, y: b0.y + (x.y - p.y) * H, box: null }; b.t0 = b.y; b.t1 = b.y + b.h; const c = x.x === .5, r = GP.snap(b, certU(o, b, W), k, true, c); if (r.x) x.x = cl(x.x + r.x / W); if (r.y) x.y = cl(x.y + r.y / H); o.gp = { x: g.x, y: g.y, l: r.l, k }; g.p = { x: x.x, y: x.y }; } A.paint(); };
   const off = () => { window.removeEventListener('pointermove', mv, true); window.removeEventListener('pointerup', up, true); window.removeEventListener('pointercancel', up, true); };
   const stop = back => { if (!g) return null; const d = g; g = null; Z.drag = false; delete o.gp; off(); if (!P.isConnected) return null; if (back && d.on) A.back(); return d; };
-  const up = e => { if (!g || e.pointerId !== g.id) return; const no = e.type === 'pointercancel', d = stop(no); if (!d) return; if (!no && !d.on && !d.hit) { A.step(); const x = o.els[o.pick]; x.x = cl(d.q.x); x.y = cl(d.q.y); mid(x); } A.done(); };
+  const up = e => { if (!g || e.pointerId !== g.id) return; const no = e.type === 'pointercancel', d = stop(no); if (!d) return; if (!no && !d.on && !d.hit && !A.noTap) { A.step(); const x = o.els[o.pick]; x.x = cl(d.q.x); x.y = cl(d.q.y); mid(x); } A.done(); };
   P.addEventListener('pointerdown', e => {
     if (g || Z.two || !A.on() || e.button || !e.target.closest('svg')) return; e.preventDefault(); const q = at(e), [W, H] = CERT.size(o), pad = W * .03 / Z.z, hit = A.ks.find(k => { const b = o.box && o.box[k]; return b && q.x * W > b.x - pad && q.x * W < b.x + b.w + pad && q.y * H > b.y - pad && q.y * H < b.y + b.h + pad; }); const was = o.pick; if (hit) o.pick = hit; const x = o.els[o.pick]; if (!x) return;
     g = { id: e.pointerId, q, hit, was, cx: e.clientX, cy: e.clientY, x: x.x, y: x.y }; window.addEventListener('pointermove', mv, { capture: true, passive: false }); window.addEventListener('pointerup', up, true); window.addEventListener('pointercancel', up, true); A.paint(); });
   return () => { const d = stop(true); if (d) { o.pick = d.was; A.done(); } };
+}
+/* ---- شاشة «ترتيب العناصر»: كل عنصر يُسحب ويُكبّر ويُخفى. التغيير مباشر على o، و«تراجع» يلغيه ---- */
+function openArrange(o, name, urls, done) {
+  const own = o.style === 'own', m = mIn(o.font), [W, HH] = CERT.size(o), url = k => urls[k] || '', K = own ? OWNK : STDK, H = [], X = { style: o.style, bg: o.bg, els: {}, box: {}, pick: '' }, D = {};
+  let halt = null, Z = null;
+  if (!own) { o.lay = o.lay || {}; CERT.draw({ ...o, lay: {} }, name, m, null, D); }
+  /* من o إلى مواضع العناصر، والعكس */
+  const load = () => { if (own) { X.els = o.els; return; } X.els = {}; Object.keys(D).forEach(k => { const e = o.lay[k]; if (!e || !e.off) X.els[k] = { x: D[k].x + (e ? e.dx : 0), y: D[k].y + (e ? e.dy : 0), z: e ? e.k : 1 }; }); };
+  const store = () => { if (own) return; Object.keys(X.els).forEach(k => { const x = X.els[k], dx = x.x - D[k].x, dy = x.y - D[k].y; if (Math.abs(dx) < 1e-6 && Math.abs(dy) < 1e-6 && Math.abs(x.z - 1) < 1e-6) delete o.lay[k]; else o.lay[k] = { dx, dy, k: x.z }; }); };
+  const snap = () => JSON.stringify(own ? o.els : o.lay), step = () => { H.push(snap()); if (H.length > 60) H.shift(); ui(); }, undo = () => { if (!H.length) return; if (own) o.els = JSON.parse(H.pop()); else o.lay = JSON.parse(H.pop()); load(); };
+  let turn = null;
+  const layer = openFull($('certV'), { onClose: () => { if (halt) halt(); window.removeEventListener('resize', turn); $('arrP').innerHTML = ''; $('arrB').onclick = null; done(); } });
+  const P = $('arrP'); Z = zoomBox(P, { two: () => halt && halt(), after: () => paint() });
+  Z.box.innerHTML = `<div class="ov"><svg viewBox="0 0 ${W} ${HH}" style="aspect-ratio:${W}/${HH}" role="img" aria-label="ترتيب عناصر الشهادة"><rect class="page" width="${W}" height="${HH}"/>${own ? FX.svg([{ t: 'img', src: 'bg', x: 0, y: 0, w: W, h: HH }], url) : ''}<g class="og"></g></svg></div>`;
+  const svg = P.querySelector('svg'), fit = () => { if (!svg.isConnected) return; const mh = Math.max(180, window.innerHeight - (window.innerHeight < 480 ? 130 : 380)), w = Math.min(Z.box.clientWidth, mh * W / HH); if (w > 0) { svg.style.width = w + 'px'; svg.style.height = w * HH / W + 'px'; } }; turn = () => { Z.reset(); fit(); paint(); };
+  const unit = () => W / (svg.getBoundingClientRect().width || 340), ks = [];
+  const handle = () => { const b = X.box[X.pick], d = 9 * unit(); return b && { x: b.x - d, y: b.y + b.h + d }; };
+  function paint() {
+    store(); const B = {}, S = own ? CERT.own(o, name, m, B).slice(1) : CERT.draw(o, name, m, B); X.box = B; const u = unit(), b = B[X.pick], h = handle(), x = X.els[X.pick];
+    ks.length = 0; ks.push(...Object.keys(B).sort((a, c) => B[a].w * B[a].h - B[c].w * B[c].h));
+    const frame = (q, on) => `<rect x="${q.x - 3 * u}" y="${q.y - 2 * u}" width="${q.w + 6 * u}" height="${q.h + 4 * u}" rx="${3 * u}" fill="none" stroke="#FF9D1C" stroke-width="${(on ? 2 : 1) * u}" stroke-dasharray="${4 * u} ${3 * u}" opacity="${on ? 1 : .55}"/>`;
+    svg.querySelector('.og').innerHTML = (Z.drag && x && Math.abs(x.x - .5) < .0005 ? `<path d="M${W / 2} 0V${HH}" stroke="#FF9D1C" stroke-width="${u}"/>` : '') + FX.svg(S, url) + Object.keys(B).filter(k => k !== X.pick).map(k => frame(B[k])).join('') + (b ? frame(b, true) + `<circle class="hd2" cx="${h.x}" cy="${h.y}" r="${9 * u}" fill="#FF9D1C" stroke="#fff" stroke-width="${2 * u}"/>` : '') + (Z.drag && X.gp && b ? certGaps(X, b, W, HH) : '');
+    Z.apply();
+  }
+  const nm = k => (K.find(x => x[0] === k) || [])[1] || '';
+  const hidden = () => own ? OWNK.filter(([k]) => !o.els[k] && (k === 'date' ? o.date : k === 'sig' ? o.sig : k === 'logo' ? o.logo : false)).map(x => x[0]) : STDK.map(x => x[0]).filter(k => o.lay[k] && o.lay[k].off && D[k]);
+  function ui() {
+    const k = X.els[X.pick] && X.box[X.pick] ? X.pick : '', hid = hidden(), ch = snap() !== (own ? JSON.stringify(Object.fromEntries(Object.keys(o.els).map(q => [q, q === 'name' ? OWN0.name : OWNP[q]]))) : '{}');
+    $('arrB').innerHTML = `<b aria-live="polite">${k ? nm(k) : 'اضغط عنصراً لتحديده'}</b><div class="row3"><button class="btn ghost" data-ez="-" ${k ? '' : 'disabled'}>أصغر</button><button class="btn ghost" data-ez="+" ${k ? '' : 'disabled'}>أكبر</button><button class="btn ghost" data-off ${k && k !== 'name' ? '' : 'disabled'}>إخفاء</button></div><div class="row3"><button class="btn ghost" data-un ${H.length ? '' : 'disabled'}>${ic('undo')}تراجع</button><button class="btn ghost" data-def ${ch ? '' : 'disabled'}>الوضع الافتراضي</button></div>${hid.length ? `<div class="arrH">${hid.map(q => `<button class="chip" data-on="${q}">إظهار ${nm(q)}</button>`).join('')}</div>` : ''}`;
+  }
+  const size = (x, z) => { x.z = own ? Math.max(.008, Math.min(.7, z)) : Math.max(.3, Math.min(4, z)); };
+  $('arrB').onclick = e => {
+    const q = s => e.target.closest(s), x = X.els[X.pick];
+    if (q('[data-ez]')) { if (!x) return; step(); size(x, x.z * (q('[data-ez]').dataset.ez === '+' ? 1.1 : 1 / 1.1)); }
+    else if (q('[data-off]')) { step(); if (own) delete o.els[X.pick]; else { const d = o.lay[X.pick] || { dx: 0, dy: 0, k: 1 }; o.lay[X.pick] = { ...d, off: true }; load(); } X.pick = ''; }
+    else if (q('[data-on]')) { const k = q('[data-on]').dataset.on; step(); if (own) o.els[k] = { ...OWNP[k] }; else { delete o.lay[k].off; load(); } X.pick = k; }
+    else if (q('[data-un]')) { undo(); }
+    else if (q('[data-def]')) { step(); if (own) Object.keys(o.els).forEach(k => { o.els[k] = { ...(k === 'name' ? OWN0.name : OWNP[k]) }; }); else o.lay = {}; load(); toast('رجعت الأماكن الافتراضية'); }
+    else return;
+    paint(); ui();
+  };
+  /* الدائرة البرتقالية: سحبها يكبّر العنصر أو يصغّره من وسطه */
+  let g = null;
+  const mv = e => { if (!g || e.pointerId !== g.id) return; e.preventDefault(); const x = X.els[X.pick], r = Math.hypot(e.clientX - g.cx, e.clientY - g.cy); if (!g.on) { if (Math.abs(r - g.r) < 3) return; g.on = true; step(); } size(x, g.z * r / g.r); paint(); };
+  const up = e => { if (!g || (e && e.pointerId !== g.id)) return; g = null; window.removeEventListener('pointermove', mv, true); window.removeEventListener('pointerup', up, true); window.removeEventListener('pointercancel', up, true); ui(); };
+  const down = e => {
+    if (g || Z.two || e.button || !e.isPrimary) return; const h = handle(), b = X.box[X.pick], x = X.els[X.pick]; if (!h || !x) return; const a = svg.getBoundingClientRect(), k = a.width / W; if (Math.hypot(e.clientX - a.left - h.x * k, e.clientY - a.top - h.y * k) > 22) return;
+    e.preventDefault(); e.stopPropagation(); const cx = a.left + (b.x + b.w / 2) * k, cy = a.top + (b.y + b.h / 2) * k; g = { id: e.pointerId, cx, cy, r: Math.max(8, Math.hypot(e.clientX - cx, e.clientY - cy)), z: x.z };
+    window.addEventListener('pointermove', mv, { capture: true, passive: false }); window.addEventListener('pointerup', up, true); window.addEventListener('pointercancel', up, true);
+  };
+  P.addEventListener('pointerdown', down, true);
+  const stop = certDrag(Z, X, { on: () => true, ks, noTap: true, step, back: () => { undo(); }, paint, done: () => { paint(); ui(); } });
+  halt = () => { up(); stop(); };
+  const close = layer.close; layer.close = () => { P.removeEventListener('pointerdown', down, true); close(); };
+  window.addEventListener('resize', turn); load(); fit(); paint(); ui(); requestAnimationFrame(() => { fit(); paint(); });
 }
 /* ---- تعديل شهادة واحدة: ما يخص الشخص يُحفظ في o.fix، ومفتاحه الاسم ورقم تكراره ---- */
 const certIds = L => { const c = new Map(); return L.map(n => { const k = nameKey(n), i = c.get(k) || 0; c.set(k, i + 1); return k + '#' + i; }); };
@@ -3808,21 +3939,24 @@ function certSync(o, L) {
 const certFor = (o, id) => { const f = o.fix.get(id); if (!f) return o; const els = { ...o.els }; ['name', 'date'].forEach(k => { if (els[k] && f.els[k]) els[k] = f.els[k]; }); return { ...o, els, nk: f.nk, date: f.date === undefined ? o.date : f.date }; };
 const certFixed = (o, id) => { const f = o.fix.get(id); return !!f && (o.style === 'own' ? !!(f.els.name || (o.els.date && (f.els.date || f.date !== undefined))) : f.nk !== 1 || f.date !== undefined); };
 function openCert() {
-  const v = LS.get('cert', {}), o = { style: v.style || 'frame', color: v.color || '#B4201B', font: v.font || 'naskh', out: v.out || 'one', ink: v.ink || '#111114', els: ownEls(v.els), pick: 'name', bg: null, sig: null, logo: null, kind: '', fix: new Map(), ids: [], at: 0, cur: '' }, im = {}, urls = {}, H = [], lastSig = sigs.find(s => s.id === v.sig);
+  const v = LS.get('cert', {}), o = { style: v.style || 'frame', color: v.color || '#B4201B', font: v.font || 'naskh', out: v.out || 'one', ink: v.ink || '#111114', els: ownEls(v.els), lay: layOk(v.lay), pick: 'name', bg: null, sig: null, logo: null, kind: '', fix: new Map(), ids: [], at: 0, cur: '' }, im = {}, urls = {}, H = [], lastSig = sigs.find(s => s.id === v.sig);
   const useLogo = g => { o.logo = { w: g.w, h: g.h, id: g.id }; im.logo = { type: g.type, bytes: g.bytes }; if (urls.logo) URL.revokeObjectURL(urls.logo); urls.logo = URL.createObjectURL(new Blob([g.bytes], { type: g.type })); const b = T && T.q('[data-logo]'); if (b) b.innerHTML = ic('trash') + 'إزالة الشعار'; };
   const useSig = s => { o.sig = s ? { w: s.w, h: s.h, id: s.id } : null; if (s) { im.sig = { type: 'image/png', bytes: s.bytes }; urls.sig = sigUrl(s); } else delete im.sig; const b = T && T.q('[data-sig]'); if (b) b.innerHTML = ic('sign') + (s ? 'تغيير التوقيع' : 'إضافة توقيع'); };
   const useBg = b => { if (urls.bg) URL.revokeObjectURL(urls.bg); o.bg = { w: b.w, h: b.h }; im.bg = { type: b.type, bytes: b.bytes }; urls.bg = URL.createObjectURL(new Blob([b.bytes], { type: b.type })); };
   const D = { title: 'شهادة حضور', pre: 'تُمنح هذه الشهادة إلى', post: 'لحضوره دورة «اسم الدورة» وإتمام متطلباتها بنجاح، مع تمنياتنا بدوام التوفيق.' }, get = () => { ['org', 'title', 'pre', 'post', 'date', 'by', 'role'].forEach(k => { o[k] = $('ct_' + k).value.trim(); }); return o; };
   const step = () => { H.push(JSON.stringify(o.els)); if (H.length > 60) H.shift(); };
-  const ownUi = () => { const own = o.style === 'own', e = $('ctO'); T.q('[data-std]').classList.toggle('hide', own); T.q('[data-std2]').classList.toggle('hide', own); e.classList.toggle('hide', !own); T.q('label[for=ct_title]').textContent = own ? 'اسم الملف' : 'عنوان الشهادة'; if (!own) return;
-    const x = o.els[o.pick]; e.innerHTML = `<button class="btn ghost" data-bg style="width:100%;margin-top:12px">${ic('image')}${o.bg ? 'تغيير التصميم' : 'اختيار التصميم من صورة أو <bdi>PDF</bdi>'}</button>${o.bg ? `<p class="note">اسحب الاسم على المعاينة، أو اضغط المكان الذي تريده. ولإضافة التاريخ أو التوقيع اختره هنا.</p><div class="seg">${OWNK.map(k => `<button data-el="${k[0]}" class="${o.pick === k[0] ? 'on' : ''}">${k[1]}</button>`).join('')}</div><div class="two ctE"><div class="stp" role="group" aria-label="الحجم"><button data-ez="-" aria-label="أصغر"><svg class="i sm"><use href="#i-minus"/></svg></button><span>الحجم</span><button data-ez="+" aria-label="أكبر"><svg class="i sm"><use href="#i-plus"/></svg></button></div>${o.pick !== 'name' && x ? `<button class="btn ghost" data-erm>${ic('trash')}إزالة</button>` : ''}${o.pick === 'sig' && x ? `<button class="btn ghost" data-sig2>تغيير التوقيع</button>` : ''}<button class="btn ghost" data-eun ${H.length ? '' : 'disabled'}>${ic('undo')}تراجع</button></div><div class="lab">لون الكتابة</div>${fSeg('ink', [['#111114', 'أسود'], ['#FFFFFF', 'أبيض'], ['#B4201B', 'أحمر'], ['#1F5FD1', 'أزرق'], ['#1E6B4A', 'أخضر'], ['#8A6414', 'ذهبي']], o.ink)}` : '<p class="note">صورة أو ملف فيه الشهادة جاهزة بدون اسم، والتطبيق يكتب عليها كل اسم. ويبقى التصميم في هذا الجهاز للمرة القادمة.</p>'}`; };
+  const ownUi = () => { const own = o.style === 'own', e = $('ctO'); T.q('[data-std]').classList.toggle('hide', own); T.q('[data-std2]').classList.toggle('hide', own); e.classList.toggle('hide', !own); T.q('[data-arr]').classList.toggle('hide', own && !o.bg); T.q('label[for=ct_title]').textContent = own ? 'اسم الملف' : 'عنوان الشهادة'; if (!own) return;
+    const x = o.els[o.pick]; e.innerHTML = `<button class="btn ghost" data-bg style="width:100%;margin-top:12px">${ic('image')}${o.bg ? 'تغيير التصميم' : 'اختيار التصميم من صورة أو <bdi>PDF</bdi>'}</button>${o.bg ? `<p class="note">اسحب الاسم على المعاينة، أو اضغط المكان الذي تريده. ولإضافة التاريخ أو التوقيع أو الشعار اختره هنا.</p><div class="seg">${OWNK.map(k => `<button data-el="${k[0]}" class="${o.pick === k[0] ? 'on' : ''}">${k[1]}</button>`).join('')}</div><div class="two ctE"><div class="stp" role="group" aria-label="الحجم"><button data-ez="-" aria-label="أصغر"><svg class="i sm"><use href="#i-minus"/></svg></button><span>الحجم</span><button data-ez="+" aria-label="أكبر"><svg class="i sm"><use href="#i-plus"/></svg></button></div>${o.pick !== 'name' && x ? `<button class="btn ghost" data-erm>${ic('trash')}إزالة</button>` : ''}${o.pick === 'sig' && x ? `<button class="btn ghost" data-sig2>تغيير التوقيع</button>` : ''}${o.pick === 'logo' && x ? `<button class="btn ghost" data-logo2>تغيير الشعار</button>` : ''}<button class="btn ghost" data-eun ${H.length ? '' : 'disabled'}>${ic('undo')}تراجع</button></div><div class="lab">لون الكتابة</div>${fSeg('ink', [['#111114', 'أسود'], ['#FFFFFF', 'أبيض'], ['#B4201B', 'أحمر'], ['#1F5FD1', 'أزرق'], ['#1E6B4A', 'أخضر'], ['#8A6414', 'ذهبي']], o.ink)}` : '<p class="note">صورة أو ملف فيه الشهادة جاهزة بدون اسم، والتطبيق يكتب عليها كل اسم. ويبقى التصميم في هذا الجهاز للمرة القادمة.</p>'}`; };
   const addSig = () => pickSig(s => { if (TV !== T) return; useSig(s); if (!o.els.sig) { step(); o.els.sig = { ...OWNP.sig }; } o.pick = 'sig'; ownUi(); show(); });
-  let T = openTool({ title: 'شهادات', ok: 'معاينة الشهادات', html: `<div class="cpv ov" id="ctP"></div><p class="note hide" id="ctF">هذه الشهادة لها تعديل خاص. ما تغيّره هنا يظهر في باقي الشهادات.</p>${namesBox()}<div class="lab">الشكل</div>${fSeg('style', [['frame', 'إطار'], ['band', 'شريط'], ['plain', 'بسيط'], ['own', 'تصميمي']], o.style)}<div id="ctO" class="hide"></div>${fIn('ct_title', 'عنوان الشهادة', v.title || D.title)}<div data-std>${fIn('ct_org', 'الجهة أو المدرسة', v.org, { ph: 'مثل: مركز التدريب' })}${fIn('ct_pre', 'قبل الاسم', v.pre === undefined ? D.pre : v.pre)}${fIn('ct_post', 'بعد الاسم', v.post || D.post, { rows: 3 })}</div>${fIn('ct_date', 'التاريخ', today())}<div data-std2>${fIn('ct_by', 'اسم الموقّع', v.by === undefined ? meVals().name || '' : v.by)}${fIn('ct_role', 'صفته', v.role, { ph: 'مثل: مدرب الدورة' })}<div class="two"><button class="btn ghost" data-sig>${ic('sign')}إضافة توقيع</button><button class="btn ghost" data-logo>${ic('image')}إضافة شعار</button></div><div class="lab">اللون</div>${fSeg('color', [['#B4201B', 'أحمر'], ['#1F5FD1', 'أزرق'], ['#1E6B4A', 'أخضر'], ['#8A6414', 'ذهبي']], o.color)}</div><div class="lab">الخط</div>${fSeg('font', [['naskh', 'رسمي'], ['sans', 'عادي']], o.font)}<div class="lab">النتيجة</div>${fSeg('out', [['one', 'ملف واحد للكل'], ['many', 'ملف لكل اسم']], o.out)}<p class="err hide" id="tvE"></p>`,
+  const addLogo = () => pickLogo(g => { if (TV !== T) return; useLogo(g); if (!o.els.logo) { step(); o.els.logo = { ...OWNP.logo }; } o.pick = 'logo'; ownUi(); show(); });
+  let T = openTool({ title: 'شهادات', ok: 'معاينة الشهادات', html: `<div class="cpv ov" id="ctP"></div><p class="note hide" id="ctF">هذه الشهادة لها تعديل خاص. ما تغيّره هنا يظهر في باقي الشهادات.</p>${namesBox()}<div class="lab">الشكل</div>${fSeg('style', [['frame', 'إطار'], ['band', 'شريط'], ['plain', 'بسيط'], ['own', 'تصميمي']], o.style)}<button class="btn ghost" data-arr style="width:100%;margin-top:12px">${ic('move')}ترتيب العناصر</button><div id="ctO" class="hide"></div>${fIn('ct_title', 'عنوان الشهادة', v.title || D.title)}<div data-std>${fIn('ct_org', 'الجهة أو المدرسة', v.org, { ph: 'مثل: مركز التدريب' })}${fIn('ct_pre', 'قبل الاسم', v.pre === undefined ? D.pre : v.pre)}${fIn('ct_post', 'بعد الاسم', v.post || D.post, { rows: 3 })}</div>${fIn('ct_date', 'التاريخ', today())}<div data-std2>${fIn('ct_by', 'اسم الموقّع', v.by === undefined ? meVals().name || '' : v.by)}${fIn('ct_role', 'صفته', v.role, { ph: 'مثل: مدرب الدورة' })}<div class="two"><button class="btn ghost" data-sig>${ic('sign')}إضافة توقيع</button><button class="btn ghost" data-logo>${ic('image')}إضافة شعار</button></div><div class="lab">اللون</div>${fSeg('color', [['#B4201B', 'أحمر'], ['#1F5FD1', 'أزرق'], ['#1E6B4A', 'أخضر'], ['#8A6414', 'ذهبي']], o.color)}</div><div class="lab">الخط</div>${fSeg('font', [['naskh', 'رسمي'], ['sans', 'عادي']], o.font)}<div class="lab">النتيجة</div>${fSeg('out', [['one', 'ملف واحد للكل'], ['many', 'ملف لكل اسم']], o.out)}<p class="err hide" id="tvE"></p>`,
     input() { tErr(''); show(); },
     async click(e) {
       const q = s => e.target.closest(s); if (segHit(e, o)) { tErr(''); if (q('[data-g=style]')) ownUi(); return show(); } if (namesHit(e)) return;
       if (q('[data-bg]')) { const f = await chooseFiles('pickBg'); if (!f.length || TV !== T) return; try { const b = await busy('جارٍ تجهيز التصميم…', () => certBg(f[0])); if (TV !== T) return; useBg(b); tErr(''); ownUi(); show(); if (b.n > 1) toast('استُخدمت الصفحة الأولى من الملف'); await DB.put('data', { id: b.id, type: b.type, bytes: b.bytes, w: b.w, h: b.h }).catch(x => toast(dbErr(x))); } catch (x) { if (!(x && x.cancel)) tell('تعذّر فتح التصميم', 'اختر صورة أو ملف <bdi>PDF</bdi> سليماً ثم حاول مرة أخرى.'); } return; }
-      if (q('[data-el]')) { const k = q('[data-el]').dataset.el; if (k === 'sig' && !o.sig) return addSig(); if (!o.els[k]) { step(); o.els[k] = { ...OWNP[k] }; } o.pick = k; ownUi(); return show(); }
+      if (q('[data-arr]')) { get(); if (document.activeElement) document.activeElement.blur(); await loadFont(o.font); if (TV !== T) return; const L = namesCount(); return openArrange(o, L[o.at] || L[0] || 'اسم المتدرب', urls, () => { if (TV !== T) return; if (!o.els[o.pick]) o.pick = 'name'; keep(); ownUi(); show(); }); }
+      if (q('[data-logo2]')) return addLogo();
+      if (q('[data-el]')) { const k = q('[data-el]').dataset.el; if (k === 'sig' && !o.sig) return addSig(); if (k === 'logo' && !o.logo) return addLogo(); if (!o.els[k]) { step(); o.els[k] = { ...OWNP[k] }; } o.pick = k; ownUi(); return show(); }
       if (q('[data-ez]')) { const x = o.els[o.pick]; if (!x) return; step(); x.z = Math.max(.008, Math.min(.7, x.z * (q('[data-ez]').dataset.ez === '+' ? 1.1 : 1 / 1.1))); ownUi(); return show(); }
       if (q('[data-erm]')) { step(); delete o.els[o.pick]; o.pick = 'name'; ownUi(); return show(); } if (q('[data-sig2]')) return addSig();
       if (q('[data-eun]')) { if (H.length) o.els = JSON.parse(H.pop()); if (!o.els[o.pick]) o.pick = 'name'; ownUi(); return show(); }
@@ -3831,11 +3965,11 @@ function openCert() {
     },
     onClose() { ['logo', 'bg'].forEach(k => { if (urls[k]) URL.revokeObjectURL(urls[k]); }); },
     async go() { get(); const L = namesOf(); if (!L.length) return tErr('اكتب اسماً واحداً على الأقل.', 'nmL'); if (o.style === 'own' && !o.bg) { tErr('اختر التصميم أولاً.'); $('ctO').scrollIntoView({ block: 'center' }); return; } if (!o.title) return tErr(o.style === 'own' ? 'اكتب اسم الملف.' : 'اكتب عنوان الشهادة.', 'ct_title'); keep(); if (document.activeElement) document.activeElement.blur(); await loadFont(o.font); if (TV === T) certPreview(T, o, L, im, urls); } });
-  if (!T) return; const keep = () => { get(); LS.set('names', $('nmL').value); LS.set('cert', { title: o.title, org: o.org, pre: o.pre, post: o.post, by: o.by, role: o.role, style: o.style, color: o.color, font: o.font, out: o.out, ink: o.ink, els: o.els, sig: o.sig ? o.sig.id : '', logo: o.logo ? o.logo.id : '' }); }; useSig(lastSig); const lastLogo = logos.find(g => g.id === v.logo); if (lastLogo) useLogo(lastLogo); let t = 0;
+  if (!T) return; const keep = () => { get(); LS.set('names', $('nmL').value); LS.set('cert', { title: o.title, org: o.org, pre: o.pre, post: o.post, by: o.by, role: o.role, style: o.style, color: o.color, font: o.font, out: o.out, ink: o.ink, els: o.els, lay: o.lay, sig: o.sig ? o.sig.id : '', logo: o.logo ? o.logo.id : '' }); }; useSig(lastSig); const lastLogo = logos.find(g => g.id === v.logo); if (lastLogo) useLogo(lastLogo); let t = 0;
   function show() { cancelAnimationFrame(t); t = requestAnimationFrame(async () => { await loadFont(o.font); if (TV !== T) return; get(); const L = namesCount(); $('tvOk').textContent = L.length ? 'معاينة الشهادات: ' + L.length : 'معاينة الشهادات'; const i = certSync(o, L); $('ctF').classList.toggle('hide', !L.length || !certFixed(o, o.ids[i])); paint(L[i]); }); }
   let halt = null, nm = ''; const P = $('ctP'), Z = zoomBox(P, { two: () => halt && halt(), after: () => paint(nm) });
   function paint(name) { nm = name; const own = o.style === 'own' && !!o.bg, no = o.style === 'own' && !o.bg; P.classList.toggle('naskh', o.font === 'naskh'); P.classList.toggle('own', own); P.classList.toggle('hide', no); if (no) return; if (!own && Z.z > 1) { Z.z = 1; Z.x = Z.y = 0; } certPaint(Z, o, name || 'اسم المتدرب', urls); }
-  halt = certDrag(Z, o, { on: () => o.style === 'own' && !!o.bg, ks: ['sig', 'date', 'name'], step, back: () => { o.els = JSON.parse(H.pop()); }, paint: () => paint(nm), done: () => { ownUi(); paint(nm); } });
+  halt = certDrag(Z, o, { on: () => o.style === 'own' && !!o.bg, ks: ['sig', 'date', 'name', 'logo'], step, back: () => { o.els = JSON.parse(H.pop()); }, paint: () => paint(nm), done: () => { ownUi(); paint(nm); } });
   ownUi(); show(); DB.get('data', 'cert-bg').then(b => { if (b && b.bytes && TV === T && !o.bg) { useBg(b); ownUi(); show(); } }).catch(() => {});
 }
 /* معاينة كل الشهادات. لا يُحفظ شيء قبل «حفظ»، و«تعديل» يرجع بنفس البيانات */
