@@ -287,8 +287,10 @@ h1,h2,h3,p{margin:0}.hide{display:none!important}
 
 .xp,.row small.xp{color:var(--acc);font-weight:600}.xpe{flex:none;margin-inline-end:12px;padding:4px 12px}
 .cmH{padding:6px 4px 10px}.cmH b{font-size:1.25rem;display:block}.cmH.okk b{color:var(--ok)}.dark .cmH.okk b{color:#6CC487}.cmH .note{display:block}
-.cmN{display:flex;flex-direction:column;gap:6px;font-size:.9375rem;padding:0 4px 12px}.cmN span{overflow-wrap:anywhere}.cmN i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:8px;vertical-align:-1px}
-.cmC{background:var(--card);border-radius:14px;box-shadow:var(--sh);padding:12px 14px;margin-bottom:10px;line-height:1.7;overflow-wrap:anywhere}.cmP{color:var(--mu);font-size:.9375rem;font-weight:600}.cmI{min-height:40px}.cmI img{display:block;width:100%;border-radius:8px;border:1px solid var(--line);margin-top:8px;background:#fff}
+.cmN{display:flex;flex-direction:column;gap:6px;font-size:.9375rem;padding:0 4px 12px}.cmN span{overflow-wrap:anywhere}.cmN i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:8px;vertical-align:-1px}.cmS{width:100%;min-height:46px;margin-bottom:14px}
+.cmC{background:var(--card);border-radius:14px;box-shadow:var(--sh);padding:10px 12px 12px;margin-bottom:12px;overflow-wrap:anywhere;cursor:pointer;transition:transform .08s}.cmC:active{transform:scale(.98);background:var(--press)}.cmP{display:flex;align-items:center;gap:8px;min-height:32px}.cmP .i{flex:none;width:22px;height:22px;color:var(--acc)}.cmP b{flex:1;min-width:0;font-size:1.0625rem}.cmP small{color:var(--mu);font-size:.875rem}.cmP .i:last-child{width:18px;height:18px;color:var(--mu)}
+.cmV{border-inline-start:4px solid var(--red);border-radius:8px;background:var(--soft);padding:6px 10px 8px;margin-top:8px;line-height:1.7}.cmV.g{border-color:#1E7A3C;background:#E8F4EC}.dark .cmV.g{background:#17301F}.cmV small{display:block;font-size:.8125rem;font-weight:600;color:var(--acc)}.cmV.g small{color:var(--ok)}.cmV mark{background:none;color:var(--acc);font-weight:700;border-radius:4px;padding:0 4px;box-shadow:inset 0 0 0 1.5px currentColor;-webkit-box-decoration-break:clone;box-decoration-break:clone}.cmV mark.g{color:var(--ok)}
+.cmI{min-height:40px}.cmI img{display:block;width:100%;border-radius:8px;border:1px solid var(--line);margin-top:6px;background:#fff}.cmG button{min-width:0;overflow-wrap:anywhere}.cmX{padding:8px 4px 0}.cpv.pdv.cmZ svg{max-height:max(calc(100dvh - 330px - var(--sat) - var(--sab)),200px)}@media (min-width:700px){.cpv.pdv.cmZ svg{max-height:max(calc(86dvh - 300px),200px)}}@media (max-height:480px){.cpv.pdv.cmZ svg{max-height:max(calc(100dvh - 264px),120px)}}
 .cr{color:var(--acc)}.cg{color:var(--ok)}.dark .cg{color:#6CC487}
 #gate{display:none;position:fixed;inset:0;z-index:200;background:var(--bg);justify-content:center;padding:calc(env(safe-area-inset-top) + min(11vh,90px)) 20px 20px;overflow:auto}#gate.on,#gate.cov{display:flex}
 .gtB{width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px;margin:0 auto auto}.gtB>b{text-align:center;font-size:1.25rem;padding-bottom:8px}.gtI{text-align:center;color:var(--acc)}.gtI .i{width:44px;height:44px}.gtB .btn{width:100%}.gtB .inp{text-align:center;padding:0 52px}.gtB .pwd{text-align:center;padding:0 52px}.gtB .err{text-align:center;padding-top:10px}.gtB .lab{text-align:center}
@@ -1280,9 +1282,9 @@ const Core = (() => {
 })();
 
 'use strict';
-const APP_VERSION = '1.11.1';
+const APP_VERSION = '1.11.2';
 /* نفس رقم الكاش في sw.js */
-const APP_BUILD = 44;
+const APP_BUILD = 45;
 /* true من الإصدارات السابقة تساوي 0.03 من حجم الخط */
 function boldW(b) { return b === true ? .03 : +b || 0; }
 const APP_URL = 'https://khalidmaz.github.io/pdfplus/';
@@ -2653,8 +2655,11 @@ $('setBody').onclick = e => {
 };
 function dbgSheet() { const l = openSheet({ title: 'تقرير التشخيص', html: `<p>أرقام عن الشاشة والأزرار، وآخر عمليات الذكاء الاصطناعي: النموذج والخطوة والثواني. لا يحتوي أسماء ملفاتك ولا ما تكتبه، ويبقى في جهازك حتى ترسله بنفسك.</p><textarea class="inp" id="dbT" readonly dir="ltr" rows="8" style="font-size:16px;line-height:1.5"></textarea>`, foot: '<button class="btn" data-cp>نسخ التقرير</button>' }); l.q('#dbT').value = DBG.text(); l.q('[data-cp]').onclick = async () => { const t = l.q('#dbT'); try { await navigator.clipboard.writeText(t.value); } catch (e) { t.focus(); t.select(); document.execCommand('copy'); } toast('نُسخ التقرير'); }; }
 function privacy() { openSheet({ title: 'الخصوصية والرخص', html: `<p>كل العمل على الملفات يتم داخل جهازك. لا يرسل التطبيق ملفاتك أو تواقيعك إلى أي جهة، ولا يجمع أي معلومات عنك.</p><p>الاستثناء الوحيد: قراءة الأوراق المصورة وأسماء خاناتها والترجمة والملخص. هذه ترسل محتوى الصفحات التي تختارها، وما تكتبه في «التعليمات»، إلى خدمة Gemini من Google، بمفتاحك أنت، وبعد موافقتك في كل مرة.</p><p>يستخدم التطبيق هذه الأدوات المفتوحة، ونصوص رخصها محفوظة معه:</p><div class="grp">${[['pdf.js', 'Apache 2.0', 'LICENSE-pdfjs.txt'], ['pdf-lib', 'MIT', 'LICENSE-pdf-lib.txt'], ['fontkit', 'MIT', 'LICENSE-fontkit.txt'], ['Noto Sans Arabic', 'SIL OFL 1.1', 'LICENSE-Noto.txt'], ['Noto Naskh Arabic', 'SIL OFL 1.1', 'LICENSE-NotoNaskh.txt'], ['Foxit Fonts', 'BSD', 'LICENSE_FOXIT']].map(x => `<a class="row setl" style="color:inherit;text-decoration:none" href="./lib/${x[2]}" target="_blank" rel="noopener"><span class="mn"><span class="nm" dir="ltr" style="text-align:right">${x[0]}</span></span><span class="st" dir="ltr">${x[1]}</span></a>`).join('')}</div>` }); }
-async function useSheet() { let q = ''; try { const e = await navigator.storage.estimate(); q = `<p>المساحة المتاحة للتطبيق: نحو ${fmtSize(e.quota - e.usage)}.</p>`; } catch (e) {} const L = files.slice().sort((a, b) => b.size - a.size).slice(0, 5); const l = openSheet({ title: 'المساحة المستخدمة', html: `<p>${files.length ? nFiles(files.length) + '، ' + fmtSize(files.reduce((a, f) => a + f.size, 0)) + '.' : 'لا توجد ملفات محفوظة.'}</p>${q}${trash.length ? `<div class="grp" id="usT"><div class="fr"><span class="row"><span class="fico">${ic('trash')}</span><span class="mn"><span class="nm">المحذوفات</span><small>${nFiles(trash.length)}، ${fmtSize(trash.reduce((a, f) => a + f.size, 0))}</small></span></span><button class="lk" data-te>تفريغ</button></div></div>` : ''}${L.length ? `<span class="lab">أكبر الملفات</span><div class="grp">${L.map(f => `<div class="fr"><span class="row">${thumb(f)}<span class="mn"><span class="nm" dir="auto">${esc(f.name)}</span><small>${fmtSize(f.size)}</small></span></span><button class="ib" data-d="${f.id}" aria-label="حذف ${esc(f.name)}">${ic('trash')}</button></div>`).join('')}</div>` : ''}` });
-  l.el.addEventListener('click', async e => { if (e.target.closest('[data-te]')) { if (await emptyTrash()) l.q('#usT').remove(); return; } const b = e.target.closest('[data-d]'); if (!b) return; const f = files.find(x => x.id === b.dataset.d), a = f && await ask('حذف الملف؟', `الحذف النهائي لـ«${esc(f.name)}» يوفّر ${fmtSize(f.size)} الآن، ولا يمكن استرجاعه. وفي «المحذوفات» يبقى 30 يوماً ويأخذ مساحته.`, [['حذف نهائي', 'kill'], ['نقل إلى «المحذوفات»', 'bin', 'ghost'], ['تراجع', null, 'ghost']]); if (!a) return; if (a === 'kill') { await killFiles([f.id]); toast('حُذف الملف نهائياً'); } else await toTrash([f.id]); l.go(useSheet); }); }
+let useL = null;
+async function useSheet() { let q = ''; try { const e = await navigator.storage.estimate(); q = `<p>المساحة المتاحة للتطبيق: نحو ${fmtSize(e.quota - e.usage)}.</p>`; } catch (e) {} const L = files.slice().sort((a, b) => b.size - a.size).slice(0, 5); const l = useL = openSheet({ title: 'المساحة المستخدمة', html: `<p>${files.length ? nFiles(files.length) + '، ' + fmtSize(files.reduce((a, f) => a + f.size, 0)) + '.' : 'لا توجد ملفات محفوظة.'}</p>${q}${trash.length ? `<div class="grp" id="usT"><div class="fr"><span class="row"><span class="fico">${ic('trash')}</span><span class="mn"><span class="nm">المحذوفات</span><small>${nFiles(trash.length)}، ${fmtSize(trash.reduce((a, f) => a + f.size, 0))}</small></span></span><button class="lk" data-te>تفريغ</button></div></div>` : ''}${L.length ? `<span class="lab">أكبر الملفات</span><div class="grp">${L.map(f => `<div class="fr"><span class="row">${thumb(f)}<span class="mn"><span class="nm" dir="auto">${esc(f.name)}</span><small>${fmtSize(f.size)}</small></span></span><button class="ib" data-d="${f.id}" aria-label="حذف ${esc(f.name)}">${ic('trash')}</button></div>`).join('')}</div>` : ''}` });
+  l.el.addEventListener('click', async e => { if (e.target.closest('[data-te]')) { if (await emptyTrash()) l.q('#usT').remove(); return; } const b = e.target.closest('[data-d]'); if (!b) return; const f = files.find(x => x.id === b.dataset.d), a = f && await ask('حذف الملف؟', `الحذف النهائي لـ«${esc(f.name)}» يوفّر ${fmtSize(f.size)} الآن، ولا يمكن استرجاعه. وفي «المحذوفات» يبقى 30 يوماً ويأخذ مساحته.`, [['حذف نهائي', 'kill'], ['نقل إلى «المحذوفات»', 'bin', 'ghost'], ['تراجع', null, 'ghost']]); if (!a) return; if (a === 'kill') { await killFiles([f.id]); await useAgain(); toast('حُذف الملف نهائياً'); } else await toTrash([f.id], useAgain); }); }
+/* الرسالة بعد فتح النافذة من جديد، لأن فتح أي نافذة يخفي الرسالة. لا تُفتح إذا أغلقها المستخدم */
+const useAgain = async () => { if (useL && Nav.st.includes(useL)) await useL.go(useSheet); };
 async function shareApp() {
   const text = `PDF+: تطبيق لملفات PDF يعمل داخل جهازك: تعبئة النماذج بالعربية، والتوقيع، والدمج، والفصل، وترتيب الصفحات.\nفي الآيفون: افتح الرابط في Safari، واضغط زر الخطوط الثلاثة (≡) بجانب الرابط، ثم «مشاركة» (Share)، ثم «إضافة إلى الشاشة الرئيسية» (Add to Home Screen). إذا لم تجد (≡) فاضغط زر المشاركة مباشرة.\nفي الآيباد: افتحه في Safari، واضغط زر المشاركة في أعلى الشاشة، ثم «إضافة إلى الشاشة الرئيسية».\nفي أندرويد: افتحه في Chrome، ثم القائمة، واختر «تثبيت التطبيق» (Install app).\n${APP_URL}`;
   if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === 'AbortError') return; } } try { await navigator.clipboard.writeText(text); toast('نُسخ نص المشاركة'); } catch (e) { tell('رابط التطبيق', `<bdi>${APP_URL}</bdi>`); }
@@ -2886,7 +2891,9 @@ const GUIDE = [
     ['<b>تغيير كلمة سر القفل أو إيقافه:</b> من <b>الإعدادات</b> ثم <b>قفل التطبيق</b>. يطلب التطبيق بصمتك أو كلمة السر الحالية. إذا نسيت كلمة السر فغيّرها ببصمتك، وإلا فلا يمكن استرجاعها.', 'نسيت نسيان باسورد رمز الغاء تعطيل passkey مفتاح مرور بصمة'],
   ]],
   ['المقارنة والأرقام والتواريخ', [
-    ['<b>مقارنة نسختين:</b> افتح النسخة القديمة، ثم <b>المزيد</b> ثم <b>مقارنة مع نسخة أخرى</b>، واختر الجديدة. الأحمر حُذف، والأخضر أُضيف، مع صورة مكانه.', 'فرق اختلاف تغيير عقد نسخة قارن compare تعديلات'],
+    ['<b>مقارنة نسختين:</b> افتح النسخة القديمة، ثم <b>المزيد</b> ثم <b>مقارنة مع نسخة أخرى</b>، واختر الجديدة. كل اختلاف في بطاقة: نوعه، والجملة كاملة تحت اسم كل وثيقة، والكلمة التي تغيّرت داخل إطار: الأحمر من القديمة، والأخضر من الجديدة. إذا انعكس الترتيب فاضغط <b>تبديل القديم والجديد</b>.', 'فرق اختلاف تغيير عقد نسخة قارن compare تعديلات عكس تبديل حذف اضافة رقم تاريخ'],
+    ['اضغط أي بطاقة لترى الاختلاف على الورقة نفسها، وتنتقل بين الوثيقتين من الأعلى. الورقة هي المرجع إذا ظهرت كلمة غريبة في البطاقة.', 'فرق صفحة مكان تكبير مقارنة'],
+    ['<b>تقرير المقارنة:</b> الزر أسفل المقارنة ينشئ ملف <bdi>PDF</bdi> فيه اسم الوثيقتين وكل الاختلافات. يظهر لك أولاً، ثم احفظه أو أرسله.', 'مقارنة ارسال تقرير فرق اختلاف حفظ'],
     ['المقارنة في النص كلمة كلمة. وفي الأوراق المصورة تقارن الشكل فقط، وقد يفوتها فرق صغير، فراجع الأرقام المهمة بنفسك. وإذا كان وضع الورقة مختلفاً يخبرك التطبيق أنها لم تُقارن.', 'صورة سكان مصور فرق'],
     ['<b>أرقام الصفحات:</b> من <b>المزيد</b>. اختر الشكل والمكان ورقم البداية، ويمكن ترك الغلاف بدون رقم. غيّر الارتفاع بزري <b>أعلى</b> و<b>أسفل</b>، والمعاينة تبيّن المكان. وإذا كان الرقم فوق كلام يظهر تنبيه بأرقام الصفحات، وزر <b>نقل إلى أقرب مكان فارغ</b>. إذا أضفت صفحات بعدها فأعد وضع الأرقام.', 'ترقيم رقم صفحة عد page number'],
     ['<b>تاريخ الانتهاء:</b> من <b>المزيد</b> أو من خيارات الملف في <b>ملفاتي</b>. يقترح التطبيق التواريخ المكتوبة في الملف، ويعرض التنبيه في الصفحة الرئيسية قبل شهر. اضغط التنبيه لفتح الملف، أو <b>تعديل التاريخ</b> لتغييره. هذا تذكير لك في هذا الجهاز، ولا يظهر لمن ترسل له الملف.', 'عقد تأمين إقامة رخصة جواز صلاحية ينتهي تذكير تنبيه'],
@@ -4071,13 +4078,13 @@ function openBulk() {
   }
 }
 /* ===== المعاينة قبل الحفظ =====
-   o.files: [{ name, bytes, save }]، وo.warn: تنبيه في الأعلى، وo.send: اسم ملف الإرسال إذا كان الإرسال ممكناً قبل الحفظ، وo.edit: نص زر التعديل.
+   o.files: [{ name, bytes, save }]، وo.warn: تنبيه في الأعلى، وo.send: اسم ملف الإرسال إذا كان الإرسال ممكناً قبل الحفظ، وo.edit: نص زر التعديل، أو false إذا لم يكن فيه ما يُعدّل.
    ترجع: { act } وقيمته save (ومعه metas) أو edit أو no (إلغاء) أو close (إغلاق النافذة). لا يُحفظ شيء قبل «حفظ» */
 function previewDocs(o) {
   return new Promise(res => {
     const F = o.files, N = F.length, many = N > 1, saved = new Map(); let out = { act: 'close' }, fi = -1, pi = 0, n = 0, doc = null, run = 0, url = '', dead = false, load = false;
     const l = openSheet({ own: true, title: 'معاينة قبل الحفظ', html: `${o.warn || ''}<p class="pvF" dir="auto"></p><div class="cpv pv pdv ${many ? 'mny' : ''}"></div><div class="two pvN" style="margin:0 0 10px"><button class="btn ghost" data-go="-1">السابق</button><b aria-live="polite"></b><button class="btn ghost" data-go="1">التالي</button></div>${many ? `<div class="grp">${F.map((f, i) => `<button class="row pvR" data-i="${i}"><span class="th">${ic('pdf')}</span><span class="mn"><span class="nm" dir="auto">${esc(f.name)}</span></span></button>`).join('')}</div>` : ''}`,
-      foot: `<button class="btn" data-sv>${many ? 'حفظ الملفات: ' + N : 'حفظ'}</button><div class="two pvA" style="margin-top:0">${o.send ? `<button class="btn ghost" data-sd>${SEND_WORD}${many ? ' الكل' : ''}</button>` : ''}<button class="btn ghost" data-ed>${o.edit || 'تعديل'}</button><button class="btn ghost" data-no>إلغاء</button></div>`,
+      foot: `<button class="btn" data-sv>${many ? 'حفظ الملفات: ' + N : 'حفظ'}</button><div class="two pvA" style="margin-top:0">${o.send ? `<button class="btn ghost" data-sd>${SEND_WORD}${many ? ' الكل' : ''}</button>` : ''}${o.edit === false ? '' : `<button class="btn ghost" data-ed>${o.edit || 'تعديل'}</button>`}<button class="btn ghost" data-no>إلغاء</button></div>`,
       onClose: () => { dead = true; pdfClose(doc); setTimeout(() => URL.revokeObjectURL(url), 400); setTimeout(() => res(out), 0); } });
     const Z = zoomBox(l.q('.cpv'), { pan: true }), svg = (w, h, u) => { Z.z = 1; Z.box.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="aspect-ratio:${w}/${h}" role="img" aria-label="صفحة ${pi + 1} من ${esc(F[Math.max(0, fi)].name)}">${u ? `<image href="${u}" width="${w}" height="${h}"/>` : ''}</svg>`; Z.apply(); }; svg(595, 842);
     const mark = () => { l.q('.pvF').textContent = F[Math.max(0, fi)].name; l.q('.pvN').classList.toggle('hide', !many && n < 2); l.q('.pvN b').innerHTML = (many ? `<small>ملف <bdi>${fi + 1}</bdi> من <bdi>${N}</bdi></small>` : '') + `صفحة <bdi>${pi + 1}</bdi> من <bdi>${n}</bdi>`; l.q('[data-go="-1"]').disabled = load || (fi < 1 && !pi); l.q('[data-go="1"]').disabled = load || (fi === N - 1 && pi === n - 1); l.el.querySelectorAll('.pvR').forEach((r, i) => r.classList.toggle('on', i === fi)); };
@@ -5362,15 +5369,15 @@ async function sendMany(ids) {
 
 /* ===== المحذوفات: 30 يوماً ثم حذف نهائي. قائمة منفصلة عن files، فلا تظهر في الاختيار ولا في البحث ===== */
 const filesDraw = () => { drawHome(); drawFiles(); if (tab === 'settings') drawSettings(); };
-async function toTrash(ids) {
+async function toTrash(ids, after) {
   const L = files.filter(f => ids.includes(f.id)), t = Date.now(); if (!L.length) return; L.forEach(f => { f.del = t; }); try { await putMetas(L); } catch (e) { L.forEach(f => { delete f.del; }); return tell('لم يكتمل الحذف', dbErr(e)); }
-  files = files.filter(f => !f.del); trash.push(...L); filesDraw(); toast(L.length > 1 ? 'نُقلت الملفات إلى «المحذوفات»' : 'نُقل الملف إلى «المحذوفات»', 'تراجع', () => unTrash(ids));
+  files = files.filter(f => !f.del); trash.push(...L); filesDraw(); if (after) await after(); toast(L.length > 1 ? 'نُقلت الملفات إلى «المحذوفات»' : 'نُقل الملف إلى «المحذوفات»', 'تراجع', () => unTrash(ids, false, after));
 }
 /* يرجع كل ملف إلى مكانه. إذا حُذف مجلده رجع إلى «الكل» */
-async function unTrash(ids, quiet) {
+async function unTrash(ids, quiet, after) {
   const L = trash.filter(f => ids.includes(f.id)); if (!L.length) return; const old = L.map(f => [f.del, f.dir]), lost = L.filter(f => f.dir && !dirOf(f)); lost.forEach(f => { f.dir = ''; }); L.forEach(f => { delete f.del; });
   try { await putMetas(L); } catch (e) { L.forEach((f, i) => { [f.del, f.dir] = old[i]; }); return tell('لم يكتمل الاسترجاع', dbErr(e)); }
-  trash = trash.filter(f => f.del); files.push(...L); filesDraw(); if (quiet) return; const d = dirOf(L[0]);
+  trash = trash.filter(f => f.del); files.push(...L); filesDraw(); if (quiet) return; if (after) await after(); const d = dirOf(L[0]);
   toast(L.length > 1 ? 'رجعت الملفات إلى أماكنها' + (lost.length ? '. وما حُذف مجلده رجع إلى «الكل»' : '') : lost.length ? 'رجع الملف إلى «الكل»، لأن مجلده محذوف' : 'رجع الملف إلى «' + (d ? d.name : 'الكل') + '»', '', null, lost.length ? 6000 : 0);
 }
 async function killFiles(ids) { await DB.tx(['files', 'data', 'drafts'], 'readwrite', t => { ids.forEach(id => ['files', 'data', 'drafts'].forEach(s => t.objectStore(s).delete(id))); }); trash = trash.filter(f => !ids.includes(f.id)); files = files.filter(f => !ids.includes(f.id)); filesDraw(); }
@@ -5520,7 +5527,7 @@ const CMP = {
   key: t => qNorm(t).replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, '') || t,
   async doc(rec, say) {
     await loadCore(); const b = rec.meta.locked ? rec.bytes : await Bake(rec, { rtl: rec.rtl }), d = await pdfOpen(b, {}), P = [], W = [];
-    for (let i = 0; i < d.numPages; i++) { say(i + 1); const pg = await d.getPage(i + 1), vp = pg.getViewport({ scale: 1 }), p = { n: i, pg, vp, w: vp.width, h: vp.height }, T = await pageText(p); p.words = T.words.length; P.push(p); T.segs.forEach(s => inOrder(s).forEach(w => W.push({ k: this.key(w.t), t: w.t, p: i, x: w.x, y: w.y, w: w.w, h: w.h }))); await wait(0); }
+    for (let i = 0; i < d.numPages; i++) { say(i + 1); const pg = await d.getPage(i + 1), vp = pg.getViewport({ scale: 1 }), p = { n: i, pg, vp, w: vp.width, h: vp.height }, T = await pageText(p); p.words = T.words.length; P.push(p); T.segs.forEach(s => inOrder(s).forEach(w => W.push({ k: this.key(w.t), t: w.t, p: i, x: w.x, y: w.y, w: w.w, h: w.h, n: W.length, nb: w.nb }))); await wait(0); }
     return { d, P, W };
   },
   /* أقصر سلسلة فروق (Myers). ترجع null إذا كان الاختلاف كبيراً جداً */
@@ -5545,12 +5552,47 @@ const CMP = {
     if (n > nx * ny * .22) return { far: true }; const R = [], seen = new Uint8Array(nx * ny); for (let i = 0; i < hit.length; i++) { if (!hit[i] || seen[i]) continue; let x0 = 1e9, y0 = 1e9, x1 = 0, y1 = 0; const st = [i]; seen[i] = 1; while (st.length) { const c = st.pop(), x = c % nx, y = c / nx | 0; x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const X = x + dx, Y = y + dy, k = Y * nx + X; if (X >= 0 && Y >= 0 && X < nx && Y < ny && hit[k] && !seen[k]) { seen[k] = 1; st.push(k); } } } R.push({ x: x0 * Q / A.s, y: y0 * Q / A.s, w: (x1 - x0 + 1) * Q / A.s, h: (y1 - y0 + 1) * Q / A.s }); } return { R };
   }
 };
+const CMV = {
+  /* الاسم الطويل يُختصر من وسطه، لأن الفرق بين الاسمين غالباً في آخرهما */
+  cut: (s, n) => { const c = [...s]; return c.length <= n ? s : c.slice(0, Math.ceil(n / 2) - 1).join('').trim() + '…' + c.slice(c.length - Math.floor(n / 2)).join('').trim(); },
+  join: L => L.reduce((o, w, i) => o + (i && !w.nb ? ' ' : '') + w.t, ''),
+  dig: L => (L.map(w => w.t).join(' ').replace(/[٠-٩]/g, x => x.charCodeAt(0) - 0x660).match(/\d+/g) || []).join(),
+  kind(g) {
+    if (g.t === 'img') return ['sign', 'توقيع أو صورة']; if (!g.b.length) return ['minus', 'حُذف نص']; if (!g.a.length) return ['plus', 'أُضيف نص'];
+    const s = [...g.a, ...g.b], date = s.some(w => /[\d٠-٩]{1,4}([\/.-])[\d٠-٩]{1,2}\1[\d٠-٩]{1,4}/.test(w.t) || MONTHS.includes(w.t.replace(/[^\p{L}]/gu, ''))); if (s.length <= 16) { if (date) return ['date', 'تغيّر تاريخ']; if (this.dig(g.a) !== this.dig(g.b)) return ['num', 'تغيّر رقم']; } return ['lines', 'تغيّر نص'];
+  },
+  /* الجملة حول الفرق: حتى علامة وقف أو فقرة أخرى أو 12 كلمة من كل جهة. hit: الكلمات المتغيرة */
+  sent(W, L) {
+    const hit = new Set(L), stop = w => /[.!?؟؛]["»)\]]*$/.test(w.t) && !/^[\d٠-٩]+\.$/.test(w.t), far = (u, v) => u.p !== v.p || Math.abs(v.y - u.y) > Math.max(u.h, v.h) * 2.6, f = L[0].n, e = L[L.length - 1].n; let i = f, j = Math.min(e, f + 59);
+    while (i > 0 && f - i < 12 && !stop(W[i - 1]) && !far(W[i - 1], W[i])) i--; const pre = i > 0 && f - i === 12 && !stop(W[i - 1]) && !far(W[i - 1], W[i]), end = j; let post = j < e; if (!post) { while (j < W.length - 1 && j - end < 12 && !stop(W[j]) && !far(W[j], W[j + 1])) j++; post = j < W.length - 1 && j - end === 12 && !stop(W[j]) && !far(W[j], W[j + 1]); }
+    return { L: W.slice(i, j + 1), hit, pre, post };
+  },
+  html(s, c) { let o = s.pre ? '… ' : '', on = false; s.L.forEach((w, i) => { const h = s.hit.has(w), sp = i && !w.nb ? ' ' : ''; if (on && !h) { o += '</mark>'; on = false; } o += sp; if (h && !on) { o += `<mark class="${c}">`; on = true; } o += esc(w.t); }); return o + (on ? '</mark>' : '') + (s.post ? ' …' : ''); },
+  text: s => (s.pre ? '… ' : '') + CMV.join(s.L) + (s.post ? ' …' : ''),
+  pages: L => new Set(L.map(g => g.t !== 'img' && !g.b.length ? g.pa : g.pb)).size,
+  head: L => plural(L.length, 'اختلاف واحد', 'اختلافان', 'اختلافات', 'اختلافاً') + ' في ' + nIn(nPages(CMV.pages(L))),
+  /* الكلمات المتجاورة في السطر إطار واحد */
+  rows(L) { const R = []; L.slice().sort((a, b) => Math.round((a.y - b.y) / 6) || a.x - b.x).forEach(w => { const q = R[R.length - 1]; if (q && Math.abs(q.y - w.y) < 6 && w.x - q.x - q.w < 14) { q.w = Math.max(q.w, w.x + w.w - q.x); q.h = Math.max(q.h, w.h); } else R.push({ x: w.x, y: w.y, w: w.w, h: w.h }); }); return R; },
+  /* تقرير PDF: كل فرق قطعة واحدة لا تنقسم بين صفحتين إلا إذا كانت أطول من الصفحة */
+  build(r, m) {
+    const W = 595.28, H = 841.89, M = 40, T = W - 2 * M, P = []; let s = null, y = 0; const page = () => { P.push({ p: P.length, s: s = [], f: [] }); y = M; }, put = R => R.forEach(q => { if (y + q.h > H - M - 16) page(); q.d(s, y); y += q.h; });
+    const lines = (t, z, w) => FX.wrap(t, z, w, m).map(x => x.text === undefined ? x : x.text), txt = (t, z, h, o) => lines(t, z, T).map(l => ({ h, d: (s, y) => s.push(FX.line({ text: l, size: z, x: M, w: T, y: y + h * .72, ...o }, m)) })), gap = h => ({ h, d() {} });
+    page(); put([...txt('تقرير المقارنة', 20, 34, { b: true, c: '#B4201B', al: 'c' }), ...txt(r.date, 10.5, 20, { c: '#66666B', al: 'c' }), gap(6)]);
+    r.names.forEach((n, k) => put(lines(n, 12, T - 20).map((l, i) => ({ h: 20, d: (s, y) => { if (!i) s.push({ t: 'rect', x: W - M - 10, y: y + 5, w: 10, h: 10, fill: k ? '#1E7A3C' : '#B4201B' }); s.push(FX.line({ text: l, size: 12, x: M, w: T - 18, y: y + 14, b: true }, m)); } }))));
+    put([gap(8), ...txt(r.head, 14, 24, { b: true }), ...r.notes.flatMap(n => txt(n, 10.5, 17, { c: '#B4201B' })), gap(8)]);
+    r.L.forEach((g, i) => {
+      const B = [{ h: 24, d: (s, y) => { s.push(FX.line({ text: i + 1 + '. ' + g.kind, size: 12.5, x: M, w: T, y: y + 16, b: true }, m)); s.push(FX.line({ text: g.page, size: 10.5, x: M, w: T, y: y + 16, al: 'l', c: '#66666B' }, m)); } }];
+      g.sides.forEach(q => { const c = q.k ? '#1E7A3C' : '#B4201B', bg = q.k ? '#E8F4EC' : '#FBECEB', X = M + 10, w = T - 24, row = (h, f) => ({ h, d: (s, y) => { s.push({ t: 'rect', x: M, y, w: T, h: h + .4, fill: bg }, { t: 'rect', x: W - M - 3, y, w: 3, h: h + .4, fill: c }); f && f(s, y); } }), add = (t, z, h, o) => lines(t, z, w).forEach(l => B.push(row(h, (s, y) => s.push(FX.line({ text: l, size: z, x: X, w, y: y + h * .72, ...o }, m)))));
+        B.push(row(4)); add(q.name, 9.5, 15, { c }); if (q.im) { const k = Math.min(w / q.im.w, 220 / q.im.h, 1), iw = q.im.w * k, ih = q.im.h * k; B.push(row(ih + 6, (s, y) => s.push({ t: 'img', src: q.im.id, x: X + w - iw, y: y + 3, w: iw, h: ih }))); } else { add(q.hit, 13, 21, { c, b: true }); if (q.all !== q.hit) add(q.all, 11, 18); } B.push(row(5), gap(6)); });
+      B.push(gap(10)); const h = B.reduce((a, q) => a + q.h, 0); if (y + h > H - M - 16 && h < H - 2 * M - 16) page(); put(B);
+    });
+    P.forEach((p, i) => p.s.push(FX.line({ text: `صفحة ${i + 1} من ${P.length}`, size: 9, x: M, w: T, y: H - 24, al: 'c', c: '#66666B' }, m))); return P.map(p => ({ ...p, size: [W, H] }));
+  }
+};
 /* قطعة من الصفحة حول الفرق، وعليه إطار */
 async function cmpCrop(p, L, col) {
   const box = L.length ? [Math.min(...L.map(w => w.x)), Math.min(...L.map(w => w.y)), Math.max(...L.map(w => w.x + w.w)), Math.max(...L.map(w => w.y + w.h))] : [0, 0, p.w, p.h], W = Math.min(p.w, Math.max(box[2] - box[0] + 40, 300)), H = Math.min(p.h, Math.max(box[3] - box[1] + 34, 56)), x = Math.max(0, Math.min(p.w - W, (box[0] + box[2] - W) / 2)), y = Math.max(0, Math.min(p.h - H, (box[1] + box[3] - H) / 2)), s = Math.min(3, 900 / W), c = await renderPage(p.pg, s), o = document.createElement('canvas'); o.width = Math.round(W * s); o.height = Math.round(H * s); const g = o.getContext('2d'); g.drawImage(c, -x * s, -y * s); freeCv(c); g.lineWidth = 3; g.strokeStyle = col; g.fillStyle = col + '1f';
-  /* الكلمات المتجاورة في السطر إطار واحد */
-  const R = []; L.slice().sort((a, b) => Math.round((a.y - b.y) / 6) || a.x - b.x).forEach(w => { const q = R[R.length - 1]; if (q && Math.abs(q.y - w.y) < 6 && w.x - q.x - q.w < 14) { q.w = Math.max(q.w, w.x + w.w - q.x); q.h = Math.max(q.h, w.h); } else R.push({ x: w.x, y: w.y, w: w.w, h: w.h }); });
-  R.forEach(w => { const r = [(w.x - x) * s - 4, (w.y - y) * s - 3, w.w * s + 8, w.h * s + 6]; g.fillRect(...r); g.strokeRect(...r); }); const u = o.toDataURL('image/jpeg', .8); freeCv(o); return u;
+  CMV.rows(L).forEach(w => { const r = [(w.x - x) * s - 4, (w.y - y) * s - 3, w.w * s + 8, w.h * s + 6]; g.fillRect(...r); g.strokeRect(...r); }); const b = await cvBlob(o, 'image/jpeg', .8); freeCv(o); return { b, w: W, h: H };
 }
 async function openCompare(idA) {
   let a = idA; if (!a) { const r = await pickOne('اختر النسخة القديمة'); if (!r) return; a = r.id; } const r2 = await pickOne(idA ? 'اختر النسخة الثانية' : 'اختر النسخة الجديدة'); if (!r2) return; if (r2.id === a) return tell('الملف نفسه', 'اختر ملفاً آخر للمقارنة.');
@@ -5559,15 +5601,46 @@ async function openCompare(idA) {
     res = await busy('جارٍ المقارنة…', async say => {
       A = await CMP.doc(RA, i => say('الأولى: صفحة ' + i)); B = await CMP.doc(RB, i => say('الثانية: صفحة ' + i)); const D = CMP.diff(A.W.map(w => w.k), B.W.map(w => w.k)), out = { L: [], notes: [], far: !D, scan: [], miss: false }; if (D) out.L = CMP.group(D, A.W, B.W).map(g => ({ t: 'txt', ...g }));
       const dirtyA = new Set(out.L.flatMap(g => [...g.a.map(w => w.p), g.pa])), dirtyB = new Set(out.L.flatMap(g => [...g.b.map(w => w.p), g.pb])), skip = [], n = Math.min(A.P.length, B.P.length);
-      if (A.P.length !== B.P.length) out.notes.push(`عدد الصفحات مختلف: ${nPages(A.P.length)} في الأولى، و${nPages(B.P.length)} في الثانية.`);
       if (D) for (let i = 0; i < n; i++) { const p = A.P[i], q = B.P[i]; if ((p.words && dirtyA.has(i)) || (q.words && dirtyB.has(i))) continue; say('الصور: صفحة ' + (i + 1)); const x = await CMP.pix(p, q); if (x.size || x.far) { if (!p.words || !q.words) skip.push(i + 1); else if (x.size) out.notes.push(`مقاس الصفحة ${i + 1} مختلف.`); } else if (x.R.length) out.L.push({ t: 'img', pa: i, pb: i, R: x.R }); await wait(0); }
       out.scan = A.P.filter((p, i) => i < n && !skip.includes(i + 1) && (!p.words || !B.P[i].words)).map(p => p.n + 1); if (out.scan.length) out.notes.push(`صفحات مصورة قورن شكلها فقط: ${out.scan.join('، ')}. قد يفوت فرق صغير، فراجع الأرقام المهمة فيها بنفسك.`); out.miss = !!skip.length || A.P.length !== B.P.length; if (skip.length) out.notes.push(`صفحات مصورة تعذّرت مقارنتها لأن وضع الورقة أو شكلها مختلف: ${skip.join('، ')}. راجعها بنفسك.`); out.L.sort((x, y) => x.pb - y.pb || x.pa - y.pa); return out;
     });
   } catch (e) { if (A) pdfClose(A.d); if (B) pdfClose(B.d); if (e && e.cancel) return; console.warn('cmp', e); return tell('لم تكتمل المقارنة', errText(e)); }
-  const N = res.L.length, say = w => esc(w.map(x => x.t).join(' ').slice(0, 400)), head = res.far ? 'الملفان مختلفان كثيراً' : N ? 'الاختلافات: ' + N : res.miss ? 'لم تكتمل المقارنة' : res.notes.length ? 'لم يظهر اختلاف' : 'لا يوجد اختلاف';
-  const T = openTool({ title: 'مقارنة نسختين', ok: 'تم', go: () => Nav.close(T.layer), onClose() { pdfClose(A.d); pdfClose(B.d); }, html: `<div class="cmH ${N || res.far || res.notes.length ? '' : 'okk'}"><b>${head}</b><span class="note" style="padding:4px 0 0">${res.far ? 'لا يفيد عرض الفروق كلمة كلمة. تأكد أنك اخترت نسختين من الملف نفسه.' : N ? 'الأحمر كان في الأولى، والأخضر جديد في الثانية.' : res.notes.length ? '' : 'النص والصور في الصفحات متطابقة.'}</span></div><div class="cmN"><span><i style="background:#B4201B"></i>الأولى: <bdi>${esc(RA.meta.name)}</bdi></span><span><i style="background:#1E7A3C"></i>الثانية: <bdi>${esc(RB.meta.name)}</bdi></span></div>${res.notes.map(x => `<p class="err">${x}</p>`).join('')}${res.L.slice(0, 80).map((g, i) => `<div class="cmC" data-c="${i}"><div class="cmP">${i + 1}. صفحة <bdi>${g.pb + 1}</bdi>${g.pa !== g.pb ? ` (في الأولى: <bdi>${g.pa + 1}</bdi>)` : ''}</div>${g.t === 'img' ? '<div>فرق في الصورة أو التوقيع أو الرسم</div>' : `${g.a.length ? `<div dir="auto"><b class="cr">حُذف:</b> ${say(g.a)}</div>` : ''}${g.b.length ? `<div dir="auto"><b class="cg">أُضيف:</b> ${say(g.b)}</div>` : ''}`}<div class="cmI"></div></div>`).join('')}${N > 80 ? `<p class="note">وغيرها (${N - 80}).</p>` : ''}` });
+  const same = RA.meta.name === RB.meta.name, urls = [], url = b => { const u = URL.createObjectURL(b); urls.push(u); return u; }; let D = [A, B], nm = [RA.meta.name, RB.meta.name], L = res.L, io = null;
+  const N = L.length, C = ['#B4201B', '#1E7A3C'], full = k => nm[k] + (same ? k ? ' (الجديدة)' : ' (القديمة)' : ''), nameOf = (k, n) => same ? CMV.cut(nm[k], n - 10) + (k ? ' (الجديدة)' : ' (القديمة)') : CMV.cut(nm[k], n), side = (g, k) => k ? g.b : g.a, pn = (g, k) => k ? g.pb : g.pa, main = g => g.t === 'img' || g.b.length ? 1 : 0;
+  const notes = (f = full) => [...(A.P.length !== B.P.length ? [`عدد الصفحات مختلف: ${nPages(D[0].P.length)} في «${f(0)}»، و${nPages(D[1].P.length)} في «${f(1)}».`] : []), ...res.notes], pageT = g => { const k = main(g); return `صفحة ${pn(g, k) + 1}` + (g.pa !== g.pb && (g.t === 'img' || g.a.length && g.b.length) ? ` (في القديمة: ${g.pa + 1})` : ''); }, NT = notes().length;
+  const head = res.far ? 'الملفان مختلفان كثيراً' : N ? CMV.head(L) : res.miss ? 'لم تكتمل المقارنة' : NT ? 'لم يظهر اختلاف' : 'لا يوجد اختلاف', sub = res.far ? 'لا يفيد عرض الفروق كلمة كلمة. تأكد أنك اخترت نسختين من الملف نفسه.' : N || NT ? '' : 'النص والصور في الصفحات متطابقة.';
+  const T = openTool({ title: 'مقارنة نسختين', ok: N ? `${ic('send')}${SEND_WORD} تقرير المقارنة` : 'تم', go: () => N ? report() : Nav.close(T.layer), onClose() { io && io.disconnect(); pdfClose(A.d); pdfClose(B.d); setTimeout(() => urls.forEach(u => URL.revokeObjectURL(u)), 400); }, html: '' });
   if (!T) { pdfClose(A.d); pdfClose(B.d); return; }
-  const io = new IntersectionObserver(E => E.forEach(async e => { if (!e.isIntersecting) return; io.unobserve(e.target); const g = res.L[+e.target.dataset.c], box = e.target.querySelector('.cmI'), im = async (d, pn, L, c, t) => `<img alt="${t}" src="${await cmpCrop(d.P[pn], L, c)}">`; try { const x = g.t === 'img' ? await im(A, g.pa, g.R, '#B4201B', 'النسخة الأولى') + await im(B, g.pb, g.R, '#1E7A3C', 'النسخة الثانية') : (g.a.length ? await im(A, g.pa, g.a.filter(w => w.p === g.pa), '#B4201B', 'النسخة الأولى') : '') + (g.b.length ? await im(B, g.pb, g.b.filter(w => w.p === g.pb), '#1E7A3C', 'النسخة الثانية') : ''); if (TV === T) box.innerHTML = x; } catch (x) {} }), { root: $('tvS'), rootMargin: '300px' }); $('tvB').querySelectorAll('.cmC').forEach(c => io.observe(c));
+  const row = (g, k) => { const W = side(g, k); if (g.t !== 'img' && !W.length) return ''; if (g.t === 'img') return `<div class="cmV ${k ? 'g' : 'r'}"><small><bdi>${esc(nameOf(k, 38))}</bdi></small><div class="cmI" data-k="${k}"></div></div>`; const s = CMV.sent(D[k].W, W); return `<div class="cmV ${k ? 'g' : 'r'}"><small><bdi>${esc(nameOf(k, 38))}</bdi></small><p dir="${TextEngine.baseDir(CMV.join(s.L), 'rtl')}">${CMV.html(s, k ? 'g' : 'r')}</p></div>`; };
+  const draw = () => {
+    if (io) io.disconnect();
+    T.q('#cmA').innerHTML = `<div class="cmH ${N || res.far || NT ? '' : 'okk'}"><b>${head}</b>${sub ? `<span class="note" style="padding:4px 0 0">${sub}</span>` : ''}</div><div class="cmN">${[0, 1].map(k => `<span><i style="background:${C[k]}"></i>${k ? 'الجديدة' : 'القديمة'}: <bdi>${esc(CMV.cut(nm[k], 44))}</bdi></span>`).join('')}</div>${N ? `<button class="btn ghost cmS" data-sw>${ic('conv')}تبديل القديم والجديد</button>` : ''}${notes(k => nameOf(k, 44)).map(x => `<p class="err">${esc(x)}</p>`).join('')}${L.slice(0, 80).map((g, i) => { const K = CMV.kind(g); return `<div class="cmC" data-c="${i}" role="button" tabindex="0"><div class="cmP">${ic(K[0])}<b>${K[1]}</b><small>${pageT(g)}</small>${ic('go')}</div>${row(g, 0)}${row(g, 1)}</div>`; }).join('')}${N > 80 ? `<p class="note">وغيرها (${N - 80}).</p>` : ''}`;
+    io = new IntersectionObserver(E => E.forEach(async e => { if (!e.isIntersecting) return; io.unobserve(e.target); const g = L[+e.target.closest('.cmC').dataset.c], k = +e.target.dataset.k; try { const x = await cmpCrop(D[k].P[pn(g, k)], g.R, C[k]); if (TV === T && e.target.isConnected) e.target.innerHTML = `<img alt="${esc(full(k))}" src="${url(x.b)}">`; } catch (x) {} }), { root: $('tvS'), rootMargin: '300px' }); T.q('#cmA').querySelectorAll('.cmI').forEach(c => io.observe(c));
+  };
+  /* الورقة نفسها، والفرق عليها */
+  const paper = g => {
+    let k = main(g), run = 0, dead = false; const mine = []; const l = openSheet({ title: CMV.kind(g)[1], html: `<div class="seg cmG" role="group" aria-label="الوثيقة">${[0, 1].map(k => `<button data-k="${k}"><bdi>${esc(nameOf(k, 24))}</bdi></button>`).join('')}</div><p class="note cmX"></p><div class="cpv pv pdv cmZ"></div>`, onClose: () => { dead = true; setTimeout(() => mine.forEach(u => URL.revokeObjectURL(u)), 400); } }), Z = zoomBox(l.q('.cpv'), { pan: true });
+    const show = async () => {
+      const me = ++run, n = pn(g, k), p = D[k].P[n], R = g.t === 'img' ? g.R : CMV.rows(side(g, k).filter(w => w.p === n)); l.el.querySelectorAll('[data-k]').forEach(b => { const on = +b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      l.q('.cmX').textContent = `صفحة ${n + 1}` + (g.t !== 'img' && !side(g, k).length ? '. النص غير موجود في هذه الوثيقة.' : '. كبّر الصفحة بإصبعين.');
+      const svg = u => { Z.z = 1; Z.box.innerHTML = `<svg viewBox="0 0 ${p.w} ${p.h}" style="aspect-ratio:${p.w}/${p.h}" role="img" aria-label="صفحة ${n + 1} من ${esc(full(k))}">${u ? `<image href="${u}" width="${p.w}" height="${p.h}"/>` : ''}${R.map(r => `<rect x="${r.x - 3}" y="${r.y - 2}" width="${r.w + 6}" height="${r.h + 4}" rx="2" fill="${C[k]}" fill-opacity=".14" stroke="${C[k]}" stroke-width="1.6"/>`).join('')}</svg>`; Z.apply(); }; svg('');
+      try { const c = await renderPage(p.pg, Math.min(4, 2200 / Math.max(p.w, p.h))), b = await cvBlob(c, 'image/jpeg', .9); freeCv(c); if (dead || me !== run) return; const u = URL.createObjectURL(b); mine.push(u); svg(u); } catch (e) { if (dead || me !== run) return; console.warn('cmp page', e); toast('تعذّر عرض هذه الصفحة'); }
+    }; l.q('.cmG').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b && +b.dataset.k !== k) { k = +b.dataset.k; show(); } }); show();
+  };
+  const report = async () => {
+    if (T.busy) return; T.busy = true; try {
+      const G = L.slice(0, 300), m = await busy('جارٍ إنشاء التقرير…', async say => {
+        await loadFont('sans'); await loadCore(); const imgs = {}, X = []; for (let i = 0; i < G.length; i++) { const g = G[i], sides = []; for (const k of [0, 1]) { const S = side(g, k); if (g.t === 'img') { const x = await cmpCrop(D[k].P[pn(g, k)], g.R, C[k]), id = 'c' + i + k; imgs[id] = { type: 'image/jpeg', bytes: await blobBytes(x.b) }; sides.push({ k, name: full(k), im: { id, w: x.w, h: x.h } }); say(i + 1 + ' من ' + G.length); } else if (S.length) { const s = CMV.sent(D[k].W, S); sides.push({ k, name: full(k), hit: CMV.join(S.slice(0, 60)) + (S.length > 60 ? ' …' : ''), all: CMV.text(s) }); } } X.push({ kind: CMV.kind(g)[1], page: pageT(g), sides }); }
+        const r = { date: longDay(isoDay(new Date())), names: [0, 1].map(k => (k ? 'الجديدة: ' : 'القديمة: ') + nm[k]), head, notes: [...notes(), ...(N > G.length ? [`في التقرير أول ${G.length} اختلاف من ${N}.`] : [])], L: X };
+        /* رمز لا يوجد في خط التقرير يُكتب مكانه شرطة */
+        const all = JSON.stringify(r), lost = new Set(await Core.unsup(all, 'sans')), fix = t => [...t].map(c => lost.has(c) ? '-' : c).join(''); if (lost.size) { r.names = r.names.map(fix); r.notes = r.notes.map(fix); r.L.forEach(g => g.sides.forEach(q => { q.name = fix(q.name); if (q.hit) { q.hit = fix(q.hit); q.all = fix(q.all); } })); }
+        const P = CMV.build(r, mIn('sans')); return { name: cleanName('تقرير مقارنة - ' + nm[1]), bytes: (await Core.compile(await Core.blank(P.map(p => p.size)), P, imgs, 'sans')).bytes };
+      }); if (TV !== T) return; await pvEnd(await previewDocs({ files: [m], send: m.name, edit: false }), { stay: true });
+    } catch (e) { console.warn('cmp report', e); tell('لم يكتمل التقرير', errText(e)); } finally { T.busy = false; }
+  };
+  $('tvB').innerHTML = '<div id="cmA"></div>'; draw();
+  const hit = e => { if (e.target.closest('[data-sw]')) { D = [D[1], D[0]]; nm = [nm[1], nm[0]]; L = L.map(g => g.t === 'img' ? { ...g, pa: g.pb, pb: g.pa } : { ...g, a: g.b, b: g.a, pa: g.pb, pb: g.pa }).sort((x, y) => x.pb - y.pb || x.pa - y.pa); draw(); return toast('بُدّل القديم والجديد'); } const c = e.target.closest('.cmC'); if (c) paper(L[+c.dataset.c]); };
+  T.q('#cmA').addEventListener('click', hit); T.q('#cmA').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.cmC')) { e.preventDefault(); hit(e); } });
 }
 
 /* ===== قفل التطبيق: كلمة سر، ومعها بصمة الوجه إن توفرت ===== */
